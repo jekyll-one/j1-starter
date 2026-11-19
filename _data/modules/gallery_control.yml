@@ -112,7 +112,7 @@ settings:
         preload:                        false                                   # jgMegaCities.json
 
       manage:
-        enabled:                        false                                    # opt-in (default: false)
+        enabled:                        false                                   # opt-in (default: false)
         title:                          Mega Cities                             # header title (default: gallery id)
         dropSettingsMenu:               true                                    # toggle menu (top right) to change image_base_url|dropBasePath at runtime
         dropBasePath:                   none
@@ -123,14 +123,14 @@ settings:
       lightbox:
         type:                           ps                                      # ps | lb | lg
 
-      # lightGallery:
-      #   plugins:                        lgFullscreen, lgRotate, lgThumbnail, lgZoom
+      lightGallery:
+        plugins:                        lgFullscreen, lgRotate, lgThumbnail, lgZoom
 
-      #   options:
-      #     animateThumb:                 false                                   # override (default: true)
-      #     addClass:                     lg-uno-thumbnails                       # customized thumbnails
-      #     appendThumbnailsTo:           .lg-outer                               # required for customized thumbnails
-      #     allowMediaOverlap:            true                                    # required for customized thumbnails
+        options:
+          animateThumb:                 false                                   # override (default: true)
+          addClass:                     lg-uno-thumbnails                       # customized thumbnails
+          appendThumbnailsTo:           .lg-outer                               # required for customized thumbnails
+          allowMediaOverlap:            true                                    # required for customized thumbnails
 
       # ------------------------------------------------------------------------
       # CSS filter options
@@ -140,7 +140,7 @@ settings:
 
 
     # ==========================================================================
-    # Video Galleries
+    # Video Galleries over lightGallery (lg)
     # --------------------------------------------------------------------------
 
     # --------------------------------------------------------------------------
@@ -215,6 +215,8 @@ settings:
       image_base_url:                   /assets/video/poster/html5
       thumb_base_path:                  /assets/video/poster/html5
 
+      # image_base_url:                 http://localhost:11000
+
       # ------------------------------------------------------------------------
       # STORAGE settings
       #
@@ -229,6 +231,13 @@ settings:
         enabled:                        false
         title:                          Local Video
         showItemTools:                  true
+
+        # listSource:                   auto                                    # default: auto (store | dom)
+        # videoCategories:              [Animation, Movies, Music]              # default: null (built-in video list)
+        # dropSettingsMenu:             true                                    # default: true
+        # dropSettingsPersist:          true                                    # default: true
+        # itemDelete:                   true                                    # default: true
+        # itemDeleteConfirm:            true                                    # default: true (ask before removing)
         dropSettingsMenu:               true                                    # toggle menu (top right) to change image_base_url|dropBasePath at runtime
 
         dropBasePath:                                                           # relative to image_base_url

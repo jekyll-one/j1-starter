@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="0 0 1920 1080"
+   id="svg11"
+   sodipodi:docname="arte-default.svg"
+   width="1920"
+   height="1080"
+   inkscape:export-filename="D:\arte.default.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview11"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="false"
+     inkscape:deskcolor="#d1d1d1"
+     showguides="true"
+     showgrid="true"
+     inkscape:clip-to-page="false"
+     inkscape:zoom="0.53851966"
+     inkscape:cx="960.03923"
+     inkscape:cy="539.44177"
+     inkscape:window-width="1143"
+     inkscape:window-height="1211"
+     inkscape:window-x="26"
+     inkscape:window-y="26"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg11"
+     inkscape:export-bgcolor="#e0e0e000">
+    <sodipodi:guide
+       position="86.486486,561.08108"
+       orientation="0,-1"
+       id="guide11"
+       inkscape:locked="false" />
+    <inkscape:grid
+       id="grid12"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <sodipodi:guide
+       position="178.73874,1203.003"
+       orientation="1,0"
+       id="guide13"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="178.26647,1256.4095"
+       orientation="1,0"
+       id="guide14"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs3">
+    <linearGradient
+       id="a"
+       x1="8.0178003"
+       x2="39.029999"
+       y1="40.556999"
+       y2="6.9731002"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#009fd9"
+         offset="0"
+         id="stop1" />
+      <stop
+         stop-color="#007abb"
+         offset=".31725"
+         id="stop2" />
+      <stop
+         stop-color="#014b94"
+         offset="1"
+         id="stop3" />
+    </linearGradient>
+  </defs>
+  <g
+     transform="matrix(1.4610699,0,0,2.0408947,176.75597,257.1627)"
+     fill="#fd4600"
+     stroke-width="1.25"
+     id="g4">
+    <path
+       d="m 146.05,41.501 c 56.281,0.15466 125.56,15.385 125.56,71.449 v 133.96 h -99.284 v -57.792 c -0.0589,-0.173 -24.096,8.5163 -42.557,14.193 -12.428,3.4209 -21.836,10.436 -22.586,23.11 -0.96908,10.676 11.15,20.48 11.032,20.489 H 21.024 C 20.90102,246.9 -0.648,239.1316 0.016,215.899 2.0176,171.623 36.5,155.335 121.376,145.523 c 45.727,-5.6424 50.895,-10.055 50.954,-21.541 -0.0589,-9.4258 -5.6224,-20.098 -31.521,-20.493 -37.33,0.0134 -34.723,25.281 -34.678,25.216 H 11.046 c -0.20016,-0.0351 0.91885,-87.111 135.01,-87.207"
+       id="path1" />
+    <path
+       d="M 449.32,43.603 A 59.154,59.154 0 0 0 404.671,75.652 V 47.278 h -92.46 v 199.63 h 100.86 v -95.622 c 0.11816,-16.886 4.8493,-24.462 11.031,-30.466 6.9646,-7.1569 19.178,-12.165 32.575,-12.078 h 28.365 V 47.274 c -0.0234,-0.08644 -14.566,-6.7679 -35.724,-3.6755"
+       id="path2" />
+    <path
+       d="m 650.53,0 h -99.807 v 47.28 h -41.506 v 61.466 h 41.506 v 81.431 c 0.082,17.56 -0.29147,31.889 12.601,45.682 11.272,11.536 26.048,10.991 43.608,11.055 h 43.598 v -138.17 h 59.893 V 47.278 H 650.53 Z"
+       id="path3" />
+    <path
+       d="m 858.08,43.08 c 167.42,1.8441 140.34,153.19 140.26,153.4 H 819.72 v 50.435 h -73.027 c 0.228,-0.01 -29.965,-27.167 -29.409,-80.902 1.0824,-125.21 135.53,-123.05 140.79,-122.93 m 43.589,102.96 c -0.10887,-0.17159 4.1851,-40.911 -43.589,-40.97 -46.06,-0.23664 -41.01,40.798 -40.987,40.97 h 84.576"
+       id="path4" />
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+---
+title:                                  HTTP Live Streaming 
+title_extention:                        German TV
+tagline:                                German TV
+
+date:                                   2026-11-19
+#last_modified:                         2026-11-19
+
+description: >
+                                        MultiPlayer is a complete player engine built
+                                        on top of VideoJS. VideoJS supports HTTP Live Streaming
+                                        (HLS), an adaptive bitrate video streaming protocol
+                                        developed by Apple.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap,
+                                        audio, video, player, videojs, hls
+
+categories:                             [ Tools ]
+tags:                                   [ hls, video, multiPlayer ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-launch.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+permalink:                              /pages/public/tools/HLS/manager/
+
+resources:                              [
+                                          gallery, photoswipejs,
+                                          multiPlayer, videojs
+                                        ]
+resource_options:
+  - toccer:
+      collapseDepth:                    3
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/page/skipad/skipad-promo.0.jpg
+          alt:                          AI Generated
+          badge:
+            type:                       ai
+            author:                     AI Generated
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/multiPlayer/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/multiPlayer/icons/player/light/playlist-show.svg
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+MultiPlayer is a full-featured player engine based on VideoJS. Starting with
+VJS version 7, HTTP Live Streaming (HLS) is supported by default. This means
+VJS based players can stream video using *m3u8 files* right away.
+
+[role="mt-4"]
+== German TV live
+
+All German TV stations offer HLS endpoints for streaming their programs
+online. The player below is loaded with a playlist, making it easy to
+access all available providers.
+
+.TV Player
+multiplayer::player_hls[role="mb-5"]

@@ -789,5 +789,63 @@ settings:
               prefix:                   filters
               scope:                    player
 
+        # --------------------------------------------------------------------------
+
+    # --------------------------------------------------------------------------
+    # Player 10
+    #
+    - player:
+
+      # GENERAL settings
+      #
+      enabled:                          true      
+      id:                               player_hls
+      description:                      VideoJS HLS-Player
+
+      ui_elements:
+        edit_playlist_button:           false
+        playlist_download_button:       false
+        playlist_download_all_button:   false
+        playlist_edit_button:           false
+        playlist_delete_button:         false        
+        audioOnlySwitch:                false
+
+        mergeSwitch:                    false        
+
+      # PLAYLIST settings
+      #
+      playlist:
+        preload:                        [tv-germany.json]
+
+      # VJS settings
+      #
+      videoJS:
+        crossOrigin:                    anonymous
+
+        playbackRates:
+          enabled:                      true
+          values:                       [ 0.5, 0.75, 0.9, 1 ]
+
+        # PLUGIN settings
+        #
+        plugins:
+          enabled:                      true
+
+          hotKeys:
+            enabled:                    true
+
+          playlist:
+            enabled:                    true
+
+          videoFilters:
+            enabled:                    true
+
+            position:                   bottom-left
+            techs:                      [ html5 ]
+
+            persist:
+              prefix:                   filters
+              scope:                    player
+
 # ------------------------------------------------------------------------------
 # END config

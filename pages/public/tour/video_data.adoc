@@ -31,9 +31,8 @@ regenerate:                             false
 permalink:                              /pages/public/tour/video_data/
 
 resources:                              [
-                                          gallery,
-                                          masonry, photoswipejs,
-                                          multiPlayer, videojs
+                                          gallery, masonry, multiPlayer,
+                                          photoswipejs, videojs
                                         ]
 resource_options:
   - toccer:
@@ -71,8 +70,11 @@ resource_options:
 
 // Attribute settings for section control
 //
-:masonry:                               false
-:justifiedGallery:                      true
+:maGalleryVideoHTMLPs:                  false
+:jgGalleryVideoHTMLPs:                  true
+
+:maGalleryVideoYoutubePs:               true
+:jgGalleryVideoYoutubePs:               false
 
 
 //  Load Liquid procedures
@@ -280,11 +282,15 @@ modern MP4 encoder you can fit:
 * up to *10 minutes* of HD 720p video (1280 x 720 pixels).
 ====
 
-// .Justified Gallery (lightGallery lightbox)
-// gallery::jg_video_html5[role="mb-4"]
+ifeval::[{maGalleryVideoHTMLPs} == true]
+.Masonry Gallery (lightGallery lightbox)
+masonry::maVideoHTMLPs[role="mb-4"]
+endif::[]
 
+ifeval::[{jgGalleryVideoHTMLPs} == true]
 .Justified Gallery (PhotoSwipe lightbox)
-gallery::jg_video_html5_pswp[role="mb-4"]
+gallery::jgVideoHTMLPs[role="mb-4"]
+endif::[]
 
 
 [role="mt-5"]
@@ -296,11 +302,15 @@ video platform on the Internet. With the J1 Template, you can pick a
 selection of YouTube videos and show them as a single gallery on your
 page -- great for music collections, tutorials, or interviews.
 
-// .Justified Gallery (PhotoSwipe lightbox)
-// gallery::jg_video_youtube_pswp[role="mb-4"]
+ifeval::[{jgGalleryVideoYoutubePs} == true]
+.Justified Gallery (PhotoSwipe lightbox)
+gallery::jgVideoYoutubePs[role="mb-4"]
+endif::[]
 
+ifeval::[{maGalleryVideoYoutubePs} == true]
 .Masonry Gallery (PhotoSwipe lightbox)
-masonry::youtube[role="mb-4"]
+masonry::maVideoYouTubePs[role="mb-4"]
+endif::[]
 
 
 [role="mt-5"]

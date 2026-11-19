@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="0 0 1920 1080"
+   id="svg11"
+   sodipodi:docname="wdr.default.svg"
+   width="1920"
+   height="1080"
+   inkscape:export-filename="D:\wdr.default.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview11"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="false"
+     inkscape:deskcolor="#d1d1d1"
+     showguides="true"
+     showgrid="true"
+     inkscape:clip-to-page="false"
+     inkscape:zoom="0.5203125"
+     inkscape:cx="909.06907"
+     inkscape:cy="539.0991"
+     inkscape:window-width="1143"
+     inkscape:window-height="1211"
+     inkscape:window-x="866"
+     inkscape:window-y="66"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg11"
+     inkscape:export-bgcolor="#e0e0e000">
+    <sodipodi:guide
+       position="-247.92793,138.25826"
+       orientation="0,-1"
+       id="guide11"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="571.92802,-762.57069"
+       orientation="0,-1"
+       id="guide12"
+       inkscape:locked="false" />
+    <inkscape:grid
+       id="grid12"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <sodipodi:guide
+       position="178.73874,1203.003"
+       orientation="1,0"
+       id="guide13"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="1758.5586,-194.23423"
+       orientation="1,0"
+       id="guide14"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="-11.531532,539.93994"
+       orientation="0,-1"
+       id="guide1"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="-2004.5646,1058.8589"
+       orientation="1,0"
+       id="guide2"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="-2091.0511,1099.2192"
+       orientation="1,0"
+       id="guide3"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="-236.3964,920.48048"
+       orientation="0,-1"
+       id="guide4"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs3">
+    <linearGradient
+       id="a"
+       x1="8.0178003"
+       x2="39.029999"
+       y1="40.556999"
+       y2="6.9731002"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#009fd9"
+         offset="0"
+         id="stop1" />
+      <stop
+         stop-color="#007abb"
+         offset=".31725"
+         id="stop2" />
+      <stop
+         stop-color="#014b94"
+         offset="1"
+         id="stop3" />
+    </linearGradient>
+  </defs>
+  <g
+     id="g1"
+     transform="matrix(1.0659096,0,0,1.0558745,-235.28975,54.409277)">
+    <path
+       d="m 1612.7354,778.54108 h -277.491 l 149.2321,-619.14761 h 277.491 z"
+       fill="#ed2727"
+       id="path1-8"
+       style="stroke-width:8.57014" />
+    <path
+       d="m 1303.7873,539.09829 c -15.3267,-29.13672 -28.2332,-44.61476 -37.9122,-53.72054 v -0.91196 c 28.2332,-10.92605 58.0802,-37.33058 58.0802,-92.87272 0,-67.37698 -42.7537,-101.97851 -118.5802,-101.97851 h -129.0652 v 106.5314 11.8364 h -0.8079 C 1060.1753,336.96217 1007.7427,291.43773 910.94232,291.43773 H 731.05619 L 702.823,428.01552 c -5.64664,28.22703 -11.29328,63.73601 -11.29328,63.73601 h -0.8067 c 0,0 -5.64664,-40.06187 -12.1,-68.2889 L 655.22935,290.52804 h -99.22014 l -23.39367,132.93459 c -5.64664,28.2248 -12.09999,68.2889 -12.09999,68.2889 h -0.80672 c 0,0 -4.83992,-35.50898 -11.29328,-63.73601 l -28.2332,-137.48748 h -88.73318 l 79.86006,336.89605 h 90.34702 l 32.26679,-154.78712 c 6.45336,-30.95832 12.90652,-61.00472 12.90652,-61.00472 h 0.80672 c 0,0 5.64664,30.0464 12.90652,61.00472 l 32.26679,153.87743 h 88.73318 l 66.14544,-278.6137 h 0.80672 c 0,0 -0.80672,10.92627 -0.80672,25.49574 v 253.12911 h 101.6399 c 97.60629,0 151.65289,-50.98925 166.97939,-122.00943 h 0.808 v 11.83684 111.99397 h 82.2798 V 507.24941 h 6.4532 c 9.6798,0 33.0727,-0.91194 45.9794,22.76222 l 50.013,95.60401 h 88.7332 z m -387.20148,10.92626 h -25.0075 V 367.0104 h 22.58576 c 54.85256,0 79.05216,27.31511 79.05216,90.14143 0,60.09503 -24.1996,92.87272 -76.63239,92.87272 M 1203.7553,437.1209 h -45.1735 v -74.66116 h 41.9459 c 28.2332,0 39.526,12.74698 39.526,37.33058 0.808,22.76222 -11.2934,37.33058 -36.3003,37.33058"
+       fill="#18365b"
+       stroke-width="8.57014"
+       id="path2-8" />
+  </g>
+</svg>

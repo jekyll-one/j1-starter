@@ -162,6 +162,30 @@ settings:
         #      
         doubleTap:                      none                                    # default: none
 
+    # Claude - Fix J1 multiPlayer snapshotButton #1
+    # --------------------------------------------------------------------------
+    # snapshotButton: a camera button in the control bar that saves the frame
+    # currently shown as an image file.
+    #
+    # ROOT CAUSE of "the snapshot button is never shown": this block was
+    # missing. The defaults (_data/modules/defaults/videojs.yml) ship the
+    # plugin with `enabled: false`, and no other file switched it on -- neither
+    # this one nor the MultiPlayer chain (multiPlayer.yml,
+    # multiPlayer_control.yml). J1 MultiPlayer (player.js) calls the plugin
+    # only when `enabled` is true, so no player ever got the button.
+    #
+    # SCOPE NOTE. Unlike zoomButtons and videoFilters, J1 MultiPlayer READS
+    # this block: it is the base for ALL MultiPlayer instances. One player can
+    # be given other values, or `enabled: false`, in multiPlayer_control.yml
+    # under videoJS.plugins.snapshotButton; a key declared there wins.
+    #
+    # Every other key (type, quality, filename, maxWidth, ...) keeps the value
+    # of the defaults. The button shows for native (mp4) video only; it hides
+    # itself for YouTube entries and in audio-only playback.
+    #
+    snapshotButton:
+      enabled:                          true
+
     # Fix videoFilters plugin für VideoJS #1
     # --------------------------------------------------------------------------
     # videoFilters: brightness, contrast and saturation of the picture, set by

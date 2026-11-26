@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/j1_navigator_menu.yml
+# ~/_data/modules/j1_navigator_menu.yml (runtime)
 # Configuration of the J1 NAV Module for the main navigation bar
 #
 # Product/Info:
@@ -67,6 +67,54 @@
       href:                             /pages/public/tour/site_search/
       icon:                             magnify
 
+
+# ------------------------------------------------------------------------------
+# Menu X-TOOLS
+#
+- item:                                 xTools
+  sublevel:
+
+    - title:                            About xTools
+      href:                             /pages/public/xtools/about/
+      icon:                             alpha-x-box
+
+    - title:                            xGallery
+      icon:                             alpha-x-box
+      dropdown:
+
+        - title:                        Creator Instance
+          href:                         /pages/public/xtools/xgallery/creator/
+          icon:                         view-dashboard-variant
+
+    - title:                            xVideo
+      icon:                             alpha-x-box
+      dropdown:
+
+        - title:                        Creator Instance
+          href:                         /pages/public/xtools/xvideo/creator/
+          icon:                         video
+
+        - title:                        Live TV
+          icon:                         ip
+          dropdown:
+
+            - title:                    German Broadcasters
+              href:                     /pages/public/xtools/xstream/de/player/
+              icon:                     youtube-tv
+
+    - title:                            User Guides
+      icon:                             alpha-u-box
+      dropdown:
+
+        - title:                        xVideo
+          href:                         /pages/public/manual/modules/xVideo/user_guide/
+          icon:                         video
+
+        - title:                        xGallery
+          href:                         /pages/public/manual/modules/xGallery/user_guide/
+          icon:                         view-dashboard-variant
+
+
 # ------------------------------------------------------------------------------
 # Menu LEARN
 #
@@ -76,6 +124,42 @@
     - title:                            Where to go
       href:                             /pages/public/learn/where_to_go/
       icon:                             foot-print
+
+#   - title:                            Core Web Vitals
+#     href:                             /pages/public/learn/core_web_vitals/
+#     icon:                             quadcopter
+#
+#   - title:                            BS Sass Variables
+#     href:                             /pages/public/learn/bs_sass_variables/
+#     icon:                             code-tags
+
+    # --------------------------------------------------------------------------
+    # Collections
+    #
+    # - title:                          Collections
+    #   icon:                           application
+    #   dropdown:
+
+    #     - title:                      Jekyll Collections
+    #       href:                       /pages/public/learn/bookshelf/jekyll_collections/
+    #       icon:                       head-question
+
+    #     - title:                      Bookshelf
+    #       href:                       /pages/public/learn/bookshelf/viewer_all_books/
+    #       icon:                       book-marker
+
+    #     - title:                      Bookshelf Collection
+    #       icon:                       eye
+    #       dropdown:
+    #         - title:                  Biography
+    #           href:                   /pages/public/learn/bookshelf/article_previewer/biography/
+    #           icon:                   book-marker
+    #         - title:                  Fantasy
+    #           href:                   /pages/public/learn/bookshelf/article_previewer/fantasy/
+    #           icon:                   book-marker
+    #         - title:                  Romance
+    #           href:                   /pages/public/learn/bookshelf/article_previewer/romance/
+    #           icon:                   book-marker
 
     # --------------------------------------------------------------------------
     # Tutorials
@@ -142,34 +226,17 @@
 
 
 # ------------------------------------------------------------------------------
-# Menu TOOLS
+# TopLevel item FEATURES
 #
-- item:                                 Tools
-  sublevel:
+# - item:                               Features
+#   href:                               /#panel_home_intro
 
-    - title:                            Multi Gallery
-      href:                             /pages/public/tools/multiGallery/manager/
-      icon:                             view-dashboard-variant
 
-    - title:                            Multi Player
-      href:                             /pages/public/tools/multiPlayer/manager/
-      icon:                             video
-
-    - title:                            TV Streaming
-      icon:                             ip
-      dropdown:
-
-        - title:                        German TV live
-          href:                         /pages/public/tools/hls/manager/
-          icon:                         video
-
-    - title:                            User Guide
-      icon:                             alpha-m-box
-      dropdown:
-
-        - title:                        Multi Gallery
-          href:                         /pages/public/manual/modules/gallery/multiGallery/user_guide/
-          icon:                         view-dashboard-variant
+# ------------------------------------------------------------------------------
+# TopLevel item BLOG
+#
+# - item:                               Blog
+#   href:                               /#home_news_panel
 
 
 # ------------------------------------------------------------------------------
@@ -190,6 +257,22 @@
     - title:                            Archive
       href:                             /pages/public/blog/navigator/archive/allview/
       icon:                             archive
+
+
+# ------------------------------------------------------------------------------
+# Menu TEST
+#
+# - item:                               Test
+#   sublevel:
+
+#     - title:                          Video player
+#       href:                           /pages/public/tools/test/videoPlayer/
+#       icon:                           video
+
+#     - title:                          VideoJS Playlist Test Tool
+#       href:                           /pages/public/tools/test/videojs-playlist/
+#       icon:                           video
+
 
 # ------------------------------------------------------------------------------
 # Menu ONLINE
@@ -326,16 +409,15 @@
           href:                         //aliciaramirez.com/closing-tags-checker/
           target:                       _blank
           icon:                         language-html5
-
         - title:                        Convert CSS to Sass
           href:                         //cssportal.com/css-to-scss/
           target:                       _blank
           icon:                         language-css3
+
         - title:                        CSS Matic Tools
           href:                         //www.cssmatic.com
           target:                       _blank
           icon:                         language-css3
-
         - title:                        JSON Editor
           href:                         //jsoneditoronline.org/
           target:                       _blank
@@ -357,6 +439,7 @@
           target:                       _blank
           icon:                         regex
 
+
 # ------------------------------------------------------------------------------
 # Menu Themes
 #
@@ -372,6 +455,34 @@
     - bootswatch_themes:                enabled
       title:                            Bootswatch
       icon:                             bootstrap
+
+
+# ------------------------------------------------------------------------------
+# Menu CLAUDE AI
+#
+- item:                                 Chat
+  sublevel:
+
+    - title:                            ChatBot
+      icon:                             robot
+      href:                             /pages/public/tools/claudeAI/chat/
+
+    - title:                            Knowledge Base
+      icon:                             cog
+      href:                             /pages/public/tools/claudeAI/kb/
+
+    - title:                            User Guides
+      icon:                             alpha-g-box
+      dropdown:
+
+        - title:                        Chat
+          icon:                         information-variant
+          href:                         /pages/public/tools/claudeAI/chatHelp/
+
+        - title:                        Knowledge Base
+          icon:                         information-variant
+          href:                         /pages/public/tools/claudeAI/kbHelp/
+
 
 # ------------------------------------------------------------------------------
 # Menu ABOUT

@@ -1628,14 +1628,14 @@ resources:
   #       init_function:                  [ j1.adapter.audioPlayer.init ]
 
   # ----------------------------------------------------------------------------
-  # MultiPlayer
+  # xVideo
   #
-  - name:                               J1 multiPlayer
+  - name:                               J1 xVideo
     resource:
       enabled:                          true
 
-      id:                               multiPlayer
-      comment:                          Module multiPlayer
+      id:                               xVideo
+      comment:                          Module xVideo
       region:                           head
       layout:                           [ page ]
       required:                         ondemand
@@ -1644,13 +1644,13 @@ resources:
       pass_init_data:                   false
 
       data:
-        css:                            [ modules/multiPlayer/css/player ]
-        js:                             [ modules/multiPlayer/js/player ]
+        css:                            [ modules/xVideo/css/player ]
+        js:                             [ modules/xVideo/js/player ]
         files:                          [
-                                          adapter/js/multiPlayer.js,
-                                          modules/multiPlayer/js/playlistCards.mjs
+                                          adapter/js/xVideo.js,
+                                          modules/xVideo/js/playlistCards.mjs
                                         ]
-        init_function:                  [ j1.adapter.multiPlayer.init ]
+        init_function:                  [ j1.adapter.xVideo.init ]
 
   # ----------------------------------------------------------------------------
   # Speak2Me

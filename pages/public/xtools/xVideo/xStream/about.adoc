@@ -1,0 +1,121 @@
+---
+title:                                  Live Streaming
+title_extention:                        About HLS
+tagline:                                About HLS
+
+date:                                   2026-11-19
+#last_modified:                         2026-11-19
+
+description: >
+                                        xVideo is a complete player engine built
+                                        on top of VideoJS. VideoJS supports HTTP Live Streaming
+                                        (HLS), an adaptive bitrate video streaming protocol
+                                        developed by Apple.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap,
+                                        audio, video, player, videojs, hls
+
+categories:                             [ Tools ]
+tags:                                   [ hls, video, xVideo ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-launch.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+permalink:                              /pages/public/xtools/xstream/about/
+
+resources:                              [
+                                          gallery, photoswipejs,
+                                          xVideo, videojs
+                                        ]
+resource_options:
+  - toccer:
+      collapseDepth:                    3
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/page/skipad/skipad-promo.0.jpg
+          alt:                          AI Generated
+          badge:
+            type:                       ai
+            author:                     AI Generated
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-show.svg
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xVideo is a full-featured player engine based on VideoJS. Starting with
+VJS version 7, HTTP Live Streaming (HLS) is supported by default. This means
+VJS based players, like the xVideo players, can stream video content using
+standard video *playlist* files (m3u8) right away.
+
+
+[role="mt-4"]
+== GeoIP blocking
+
+TV broadcasters in Europe use GeoIP blocking. The main reason is how TV
+rights are bought and paid for, not technology.
+
+TV rights are licensed for each country. Broadcasters usually don't own all
+the content they show. Films, series, and especially sports are licensed
+from studios, distributors, or leagues, often for just one territory at
+a time, like Germany or the German-speaking region.
+
+Rights holders make more money by selling the same content separately in
+each market, sometimes to different buyers at different prices. When ZDF or
+RAI streams a licensed film online, their contract usually says they must
+stop viewers outside the licensed area from watching. GeoIP blocking is how
+they show they are following the rules. If they didn't block, they would
+break their own market's deal and hurt the rights holder's deal in the next
+country.
+
+Sports have the strictest rules. Leagues and federations sell exclusive
+national rights for a lot of money. For example, a German pay-TV operator
+that buys Bundesliga or Champions League rights expects that people in Germany
+can't watch the same match for free on an Austrian or Swiss public broadcaster's
+stream. This is why public broadcasters often block live sports, even if the
+rest of their content is available.
+
+Funding is linked to each country. Public broadcasters get money from national
+licence fees or taxes, like the Rundfunkbeitrag or the BBC licence fee. This
+means they are supposed to serve the people who pay, and they have a reason
+to stop foreign viewers from using a service they don't pay for. Commercial
+broadcasters sell ads in each national market, so foreign viewers don't bring
+in money and can cause issues with advertisers.
+
+

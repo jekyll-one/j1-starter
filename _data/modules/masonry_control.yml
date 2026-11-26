@@ -78,7 +78,7 @@ settings:
       # 
       enabled:                          true
 
-      id:                               youtube
+      id:                               maVideoYouTubePs
       type:                             video
       gutters:                          2
 

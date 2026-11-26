@@ -1,0 +1,150 @@
+---
+title:                                  Cross Tools
+title_extention:                        About xTools
+tagline:                                About xTools
+
+date:                                   2026-11-19
+last_modified:                          2026-11-25
+
+description: >
+                                        xTools (spoken: cross tools) are a group of applications for ptocessing multimedia files
+                                        in web pages to be implemented for the upcoming
+                                        J1 Template version of v2027.1.x.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap,
+                                        audio, video, player, videojs, hls
+
+categories:                             [ Tools ]
+tags:                                   [ xTools ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-launch.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+permalink:                              /pages/public/xtools/about/
+
+resources:                              []
+resource_options:
+  - toccer:
+      collapseDepth:                    3
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/page/skipad/skipad-promo.0.jpg
+          alt:                          AI Generated
+          badge:
+            type:                       ai
+            author:                     AI Generated
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-show.svg
+
+// Set (local) page attributes here
+// -----------------------------------------------------------------------------
+:time-value--string:                    5
+:time-unit--string:                     Minutes
+:time-todo--description:                to read
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xTools (spoken: cross tools) are a group of applications for processing
+multimedia files in web pages to be implemented for the upcoming J1 Template
+version of v2027.1.x.
+
+[role="mb-4"]
+mdi:clock-time-five-outline[24px, md-gray mt-4 mb-5 mr-2]
+*{time-value--string}* {time-unit--string} {time-todo--description}
+
+The xTools suite will replace the existing modules:
+
+* J1 Slider
+* J1 Gallery
+* J1 Audio players
+* J1 Video players
+
+by their xTool conterparts:
+
+* J1 xSlider
+* J1 xGallery
+* J1 xAudio
+* J1 xVideo
+
+
+[role="mt-5"]
+== Multimedia files
+
+Multimedia files hold content other than plain text, such as images, audio,
+video, or animation. Some combine several of these, for example, a video
+file that carries both picture and sound.
+
+Here are the main types and their common formats:
+
+* Images: JPEG, PNG, GIF, WebP, AVIF, SVG (vector graphics)
+* Audio: MP3, AAC/M4A, OGG/Opus, WAV, FLAC
+* Video: MP4, WebM, MOV, MKV
+* Streaming formats include HLS (which uses .m3u8 playlists that link to many
+  small segment files) and DASH (which uses .mpd files). Instead of a single
+  large file, the media is divided into chunks. The player can change quality
+  levels as it plays.
+* Supporting files include subtitles and captions (like WebVTT .vtt and SRT),
+  poster or thumbnail images, and chapter files.
+
+[role="mt-4"]
+.HTML5 Multimedia support
+[NOTE]
+====
+On the web, browsers play some of these formats natively through *<img>*,
+*<audio>*, and *<video>*. Others need a JavaScript player. HLS is the usual
+example: outside Safari, it needs a library like Video.js with its buildin
+VHS engine.
+====
+
+
+[role="mt-5"]
+== Benefits of xTools
+
+All current modules for multimedia processing in J1 Template version v2026
+need a complete set of *static YAML* configuration. In addition to player
+settings, you also have to set up the media file you want to process.
+
+There can be a large number of media files. Setting up long lists by hand
+takes a lot of time and is *prone to errors*. To make this easier, xTools
+offers online, web-based editing features for your app's media files.
+
+With xTools' online editors, setting up media is much easier, and you can
+avoid mistakes. Updating existing media lists (playlists) is simple and takes
+only a few minutes.

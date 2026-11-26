@@ -471,7 +471,7 @@ defaults:
   # OFF here so no gallery changes behaviour until it opts in by name in
   # ~/_data/modules/gallery_control.yml.
   #
-  # The feature mirrors the J1 MultiPlayer: the player keeps its playlist as
+  # The feature mirrors the J1 xVideo: the player keeps its playlist as
   # JSON records in localStorage and offers a header bar (toggle list | title
   # | edit) plus an edit screen (paste URL, import from server, export |
   # import | clear). The gallery gets the same for its ENTRIES.
@@ -489,7 +489,7 @@ defaults:
   #                     $('#id').justifiedGallery('storeExport'))
   #   autoRestore       a store the USER changed (import|add|delete) replaces
   #                     the static entries of the data file on the next page
-  #                     load — the persistence the MultiPlayer playlist has.
+  #                     load — the persistence the xVideo playlist has.
   #                     An untouched store (meta_data.modified: false) never
   #                     wins over the static HTML; it is simply rewritten.
   #                     Set false to keep the data file authoritative always.
@@ -513,7 +513,7 @@ defaults:
   #
   #   preload           list of JSON item files merged into the store on every
   #                     page load — the counterpart of `playlist.preload` of
-  #                     the J1 MultiPlayer (multiPlayer_control.yml, Player 6).
+  #                     the J1 xVideo (xVideo_control.yml, Player 6).
   #                     Applies to galleries WITHOUT static entries (empty
   #                     'images' key in gallery_media.yml) only; a gallery with
   #                     entries skips it with a console warning. The merge is
@@ -552,9 +552,9 @@ defaults:
   #   listUrl           index file of the server-side galleries offered by the
   #                     import <select> of the editor (#serverGallerySelect_<id>),
   #                     shape [{ "name": "Mega Cities", "file": "mega-cities.json" }]
-  #                     — the shape of the MultiPlayer playlist index.
+  #                     — the shape of the xVideo playlist index.
   #                     null  = <listUrlBase>/index.json
-  #                     (default; same convention as the MultiPlayer, which
+  #                     (default; same convention as the xVideo, which
   #                     always reads <playlists>/index.json)
   #                     false = no index, the select stays at its placeholder
   #                     Selecting an entry and pressing 'Import' loads the
@@ -611,8 +611,8 @@ defaults:
   #                     default: 430px
   #   icons             override the four header icons by name
   #                     (playlist-show, playlist-hide, playlist-edit,
-  #                     playlist-edit-close); default: the MultiPlayer set
-  #                     /assets/theme/j1/modules/multiPlayer/icons/player/dark
+  #                     playlist-edit-close); default: the xVideo set
+  #                     /assets/theme/j1/modules/xVideo/icons/player/dark
   #
   #   itemRating        star button per gallery item (list rows + tiles):
   #                     opens the 'Set Media Rating' dialog (1..5 stars),

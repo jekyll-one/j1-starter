@@ -1,0 +1,421 @@
+////
+claude - Update xGallery manual #1
+------------------------------------------------------------------------------
+Rewrote this page. The previous version was largely COPIED from the Masonry
+manual and described the wrong module:
+
+  * "The Masonry API is the set of options ..."         -> xGallery
+  * config files masonry.yml / masonry_control.yml /    -> gallery.yml /
+    masonry_media.yml                                       gallery_control.yml /
+                                                            gallery_media.yml
+  * grid types image | video | post | collection        -> the Gallery module
+                                                            supports image | video
+                                                            ONLY (verified in
+                                                            gallery.html /
+                                                            gallery_control.yml)
+  * the "Cascading grid" feature (a Masonry feature)    -> justified-rows feature
+  * the Initialization example used $('.grid').masonry()-> $(...).justifiedGallery()
+  * "Get the Masonry instance with $('#id').data('masonry')"
+                                                        -> $('#id').data('jg.controller')
+  * a made-up "initTimeout, 1200 ms" option that the
+    gallery adapter does NOT have                       -> removed; the adapter's
+                                                            real behaviour is
+                                                            described instead
+
+All facts below were checked against the shipped module files:
+gallery.js (adapter), gallery.html (HTML data-file generator),
+justifiedGallery.js (library v3.8.x), gallery.yml (defaults),
+gallery_control.yml and gallery_media.yml (user config + content).
+------------------------------------------------------------------------------
+
+Update Justified Gallery manual #2
+------------------------------------------------------------------------------
+Checked this page again against the CURRENT module files (adapter gallery.js,
+include gallery.html, library justifiedGallery.js 3.8.19, justifiedGallery.css,
+gallery.yml, gallery_control.yml, gallery_media.yml). Changes:
+
+  * "Videos are played with lightGallery" is no longer true: a video gallery
+    can also use PhotoSwipe (lightbox.type: ps, e.g. jg_video_html5_pswp).
+  * the keys every gallery needs (id, type, image_base_url, video_base_path)
+    are explained. image_base_url is the image key used by the include and
+    the adapter since "Gallery modify drag-drop file calculation errors #1";
+    image_base_path is only a fallback for old files.
+  * the "enabled" rule is stated correctly: only the `enabled` of
+    gallery_control.yml counts, the `enabled` of gallery_media.yml is
+    ignored (gallery.html and gallery.js, errors #1).
+  * the J1 start-up steps are corrected: the data file is
+    <xhr_data_path>/index.html and is generated at BUILD time (YAML changes
+    need a rebuild); the adapter also hands storage, manage, search and the
+    image base to the library; lightGallery is attached by the adapter, while
+    PhotoSwipe and Lightbox2 bind themselves from the generated markup.
+  * the features table lists the J1 extensions of the library.
+  * NEW section "A minimal gallery" with a complete, correctly indented
+    control + media example and the page macro.
+------------------------------------------------------------------------------
+////
+
+[role="mt-5"]
+[[api-jg-intro]]
+== Overview
+
+The xGallery module arranges images in *evenly aligned rows* as a
+block. Each row has the *same height*, but the images inside a row can have
+*different widths*. Because every image keeps its original shape, landscape
+and portrait photos sit together without being cropped, and each row is
+stretched so it fills the full width of the page. This is the layout style
+you see on photo sites like *Flickr* or *Google Photos*.
+
+.xGallery
+gallery::jgMegaCities[]
+
+The xGallery *API* is the set of *options*, *methods* and *events*
+you can use from JavaScript to build and control a gallery. In the J1
+Template you normally do *not* call this API yourself. Instead, you write a
+few *YAML* settings and the J1 *Gallery adapter* turns them into the correct
+JavaScript for every gallery on the page. Reading this manual is still
+useful, because the options you set in YAML use the *same names* as the API
+options described on the following pages.
+
+In J1, a gallery is configured with *three* YAML files. They are merged
+together in the order shown below, and later files override earlier ones
+(this is called the _inheritance chain_). A key you leave out of a higher
+file is simply inherited from the file above it:
+
+`_data/modules/defaults/gallery.yml`::
+The built-in *default* settings that apply to every gallery (for example the
+default `rowHeight`, the lightbox type, and the video player options). You
+normally do not edit this file.
+
+`_data/modules/gallery_control.yml`::
+Your *own* settings, one entry per gallery (the gallery `id`, its `type`, the
+row height and gutters, the lightbox, and so on). Here you only need to write
+the values that *differ* from the defaults.
+
+`_data/modules/gallery_media.yml`::
+The *content* of each gallery (the list of images or videos). Content is
+matched to a gallery by its `id`.
+
+[NOTE]
+====
+This three-file layout mirrors the Masonry module
+(`masonry_control.yml` / `masonry_media.yml`). The important idea is the
+*split between configuration and content*: `gallery_control.yml` says _how_ a
+gallery should look and behave, `gallery_media.yml` says _what_ it shows.
+====
+
+Every gallery has a `type` that decides what it shows:
+
+`image`::
+A gallery of photos, optionally opened in a lightbox when clicked.
+
+////
+Update Justified Gallery manual #2
+Original (deprecated, preserved for reference):
+
+`video`::
+A gallery of videos. The extra key `video` chooses the source: `html5` for
+self-hosted video files, or `youtube` for videos hosted on YouTube. Videos
+are played with *lightGallery*.
+////
+`video`::
+A gallery of videos. The extra key `video` chooses the source: `html5` for
+self-hosted video files, or `youtube` for videos hosted on YouTube. The
+videos open in a lightbox and play in a *VideoJS* player. The lightbox is
+*lightGallery* by default, or *PhotoSwipe* when the gallery sets
+`lightbox.type: ps`.
+
+A few keys tell J1 *where the files are*. They are set per gallery in
+`gallery_control.yml`:
+
+`id`::
+The unique name of the gallery. The same `id` is used in
+`gallery_media.yml` (to find the content) and on the page (to place the
+gallery).
+
+`image_base_url`::
+The *folder* of the images. The address of an image is built as
+`<image_base_url>/<file>`. For a video gallery this is the folder of the
+*poster* images (the still pictures shown on the tiles).
++
+[CAUTION]
+====
+Give the full folder, for example `/assets/image/my_gallery`, not only a
+server address like `http://localhost:40000`. If the folder part is
+missing, every image address is wrong and the gallery stays *empty*. The
+browser console then shows a warning that names the gallery.
+====
++
+Older files may still use the key `image_base_path`. It works as a
+fallback, but `image_base_url` is the key to use.
+
+`video_base_path`::
+The *folder* of the video files (only for `video: html5`). YouTube
+videos are written as full addresses in `gallery_media.yml` and need no
+folder.
+
+`enabled`::
+Switches a gallery on or off. Only the value in `gallery_control.yml`
+counts. The `enabled` key in `gallery_media.yml` is *ignored*, so it cannot
+switch on a gallery that the control file switches off.
+
+
+[role="mt-5"]
+[[api-jg-intro--features]]
+=== Features
+
+The xGallery module for J1 provides the following key features:
+
+[cols="4a,8a", options="header", width="100%", role="table-striped rtable"]
+|===
+|Name |Description
+
+|`Justified rows`
+|Images are placed into rows of equal height. Each row is stretched to fill
+the full page width, so there are no ragged edges on the right.
+
+|`Keeps aspect ratio`
+|Every image keeps its original shape. Landscape and portrait photos can be
+mixed freely without being cropped.
+
+|`Responsive`
+|When the browser window is resized, the gallery rebuilds itself to fit the
+new width.
+
+|`Captions`
+|An optional caption can appear over an image when the mouse is over it.
+
+|`Lightbox support`
+|A gallery can open its images or videos in a lightbox. J1 supports
+*PhotoSwipe* (`ps`), *Lightbox2* (`lb`) and *lightGallery* (`lg`).
+
+|`Image and video galleries`
+|The same module builds galleries of photos, of self-hosted HTML5 videos, or
+of YouTube videos.
+
+|`CSS filters`
+|Optional CSS effects (grayscale, contrast, brightness) can be applied to the
+gallery images.
+
+// Update Justified Gallery manual #2
+// The rows below are NEW: the J1 extensions of the library (3.8.19).
+
+|`Manage bar` (J1 extension)
+|A bar above the gallery with a title, the number of items, a button that
+opens a *list* of all items, and a button that opens an *editor*. Switched on
+with `manage.enabled`.
+
+|`Save in the browser` (J1 extension)
+|The gallery items can be saved in the browser (_localStorage_). Changes a
+visitor makes (add, edit, remove) are still there after a page reload. The
+items can also be *exported* to a JSON file and *imported* again.
+
+|`Search and sort` (J1 extension)
+|A search field and a sort list above the gallery. Only the matching items are
+shown, in the chosen order. Switched on with `search.enabled`.
+
+|`Rate, edit and remove items` (J1 extension)
+|Small buttons on every tile (and in the item list) open dialogs to give an
+item 1 to 5 *stars*, to change its *title, description, category and tags*,
+or to *remove* it. This works for images and for videos.
+
+|`Drag-and-drop import` (J1 extension)
+|In the editor, image files, whole folders, or image links from another page
+can be dropped onto a drop area to add many items at once.
+
+|===
+
+
+[role="mt-5"]
+[[api-jg-intro--init]]
+== Initialization
+
+When the gallery's HTML is on the page, xGallery is started by
+calling `justifiedGallery()` on the gallery element and passing the options
+you want:
+
+[source, js]
+----
+// init xGallery
+$('#myGallery').justifiedGallery({
+  rowHeight: 150,
+  margins:   1,
+  lastRow:  'nojustify'
+});
+----
+
+You can also react to the moment the layout is finished by listening for the
+`jg.complete` event:
+
+[source, js]
+----
+$('#myGallery')
+  .justifiedGallery({ rowHeight: 150 })
+  .on('jg.complete', function () {
+    // the gallery layout is ready
+  });
+----
+
+[role="mt-5"]
+[[api-jg-intro--init-j1-template]]
+=== Initialisation in J1 Template
+
+In a J1 site you do *not* write the call above yourself. The J1 Gallery
+adapter (`gallery.js`) builds it for you from your YAML configuration.
+
+////
+Update Justified Gallery manual #2
+Original (deprecated, preserved for reference):
+
+The adapter:
+
+. reads the merged settings for every gallery from the three YAML files
+  described above (defaults <- control <- media),
+. loads the HTML for each gallery *on demand* using AJAX. The HTML is not
+  written into the page directly; it is generated into a data file and
+  fetched from the path set by `xhr_data_path` (default
+  `/assets/data/gallery`),
+. waits until the page is ready and the gallery's HTML has been inserted,
+. starts xGallery for every gallery whose `enabled` key is `true`,
+  passing the keys from that gallery's `gallery_options` block,
+. once the layout is finished (the `jg.complete` event), attaches the
+  lightbox on top of the gallery. The kind of lightbox (PhotoSwipe,
+  Lightbox2 or lightGallery) is chosen by `lightbox.type`.
+
+You can still reach a running gallery from JavaScript. xGallery
+stores its controller on the gallery element, so you can get it with jQuery
+using `$('#<your_gallery_id>').data('jg.controller')`.
+////
+This is what happens, step by step:
+
+. *When the site is built*, J1 merges the three YAML files for every gallery
+  (defaults, then your control settings, then the media content) and writes
+  the HTML of *all* enabled galleries into one data file:
+  `<xhr_data_path>/index.html` (default `/assets/data/gallery/index.html`).
+. *On the page*, the macro `gallery::<id>[]` only places an empty
+  placeholder (`<id>_parent`). When the page loads, the adapter fetches the
+  HTML of that one gallery from the data file (AJAX) and puts it into the
+  placeholder.
+. The adapter waits until the page is ready and the HTML has arrived.
+. It starts the library for every gallery whose `enabled` key is `true` in
+  `gallery_control.yml`. It passes the keys of the `gallery_options` block
+  (`gutters` becomes `margins`) and, when they are set, the J1 extension
+  blocks `storage`, `manage` and `search` and the image folder
+  `image_base_url`.
+. When the layout is finished (the `jg.complete` event), the lightbox takes
+  over the clicks:
+  * *lightGallery* (`lightbox.type: lg`, the default) is attached by the
+    adapter.
+  * *PhotoSwipe* (`ps`) and *Lightbox2* (`lb`) attach themselves, because
+    the generated HTML already carries the attributes they look for. For
+    PhotoSwipe galleries the adapter only *checks* that this worked and
+    writes a warning to the browser console if it did not.
+
+[IMPORTANT]
+====
+The gallery HTML is created when the site is *built*, not when the page is
+opened. After you change `gallery_control.yml` or `gallery_media.yml`,
+*rebuild* (regenerate) the site, or the browser still shows the old data.
+
+The J1 extensions (manage bar, search bar, dialogs) are different: they are
+built in the browser at runtime and need no rebuild of the data file.
+====
+
+You can still reach a running gallery from JavaScript. The library stores
+its _controller_ (the object that runs the gallery) on the gallery element,
+so you can get it with jQuery using
+`$('#<your_gallery_id>').data('jg.controller')`.
+
+To see the *final* settings a gallery runs with (after all three files are
+merged), type this in the browser console:
+
+[source, js]
+----
+j1.adapter.gallery.getInstanceOptions('jgMegaCities')
+----
+
+
+[role="mt-5"]
+[[api-jg-intro--minimal-example]]
+=== A minimal gallery
+
+// Update Justified Gallery manual #2
+// NEW section: a complete, correctly indented example for beginners.
+
+To add a new image gallery to a J1 site you need *three* small steps.
+
+*Step 1* -- describe the gallery in `_data/modules/gallery_control.yml`.
+Add a new entry to the list `settings.galleries`:
+
+[source, yaml]
+----
+settings:
+  galleries:
+
+    - gallery:
+      enabled:                  true
+      id:                       myGallery
+      type:                     image
+      image_base_url:           /assets/image/my_gallery
+
+      gallery_options:
+        rowHeight:              200
+        gutters:                3
+
+      lightbox:
+        type:                   ps
+----
+
+[NOTE]
+====
+Watch the indentation. The keys of one entry (`enabled`, `id`, `type`, ...)
+start in the *same column* as the word `gallery` after the dash. If you
+indent them further, YAML puts them *inside* `gallery:` and J1 cannot find
+the `id`. The shipped files all use this style.
+====
+
+*Step 2* -- list the images in `_data/modules/gallery_media.yml`, using the
+*same* `id`:
+
+[source, yaml]
+----
+settings:
+  galleries:
+
+    - gallery:
+      id:                       myGallery
+
+      images:
+        - image:
+          file:                 photo_1.jpg
+          width:                1920
+          height:               1280
+          caption_text:         My first photo
+          description:          <h3>My first photo</h3>
+
+        - image:
+          file:                 photo_2.jpg
+          width:                1280
+          height:               1920
+          caption_text:         My second photo
+          description:          <h3>My second photo</h3>
+----
+
+The image files must be in the folder named by `image_base_url`
+(here: `/assets/image/my_gallery/photo_1.jpg`, ...). The `caption_text` is
+shown on the tile, the `description` in the lightbox.
+
+*Step 3* -- place the gallery on a page with the AsciiDoc macro and load
+the needed resources in the front matter of that page:
+
+[source, asciidoc]
+----
+---
+resources: [ gallery, photoswipejs ]
+---
+
+.My Gallery
+gallery::myGallery[]
+----
+
+Use `lightgallery` instead of `photoswipejs` for galleries that keep the
+default lightbox (`lg`). Then rebuild the site.

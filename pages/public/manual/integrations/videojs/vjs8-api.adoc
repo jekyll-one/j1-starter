@@ -1,0 +1,121 @@
+---
+title:                                  VideoJS V8
+title_extention:                        User Guide
+tagline:                                User Guide
+
+date:                                   2026-11-04
+last_modified:                          2026-11-26
+
+description: >
+                                        VideoJS is an Open Source JavaScript framework
+                                        for building HTML5 based video players on the web.
+                                        It provides a customizable and extensible platform
+                                        for embedding and controlling video playback within
+                                        web applications.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap,
+                                        html, html5, video, support, flash player,
+                                        quicktime, silverlight, videojs, api,
+                                        plugin, plugins, hotkeys, skipbuttons,
+                                        nextprevbuttons, zoombuttons
+
+categories:                             [ Manual ]
+tags:                                   [ API, Plugin, VideoJS ]
+
+image:
+  path:                                 assets/image/module/attic/1920x1280/j1-user-guide.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             true
+personalization:                        true
+permalink:                              /pages/public/manual/integrations/videojs/vjs8_api/
+
+resources:                              [ videojs ]
+resource_options:
+  - toccer:
+      collapseDepth:                    2
+  - attic:
+      opacity:                          .5
+      padding_top:                      600  
+      slides:
+        - url:                          /assets/image/module/attic/1920x1280/j1-user-guide.jpg
+          alt:                          AI Modified
+          badge:
+            type:                       ai
+            author:                     AI Modified
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Set (local) page attributes here
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+:autocaption_plugin:                    true
+:hotkeys_plugin:                        true
+:skipbuttons_plugin:                    true
+:zoombuttons_plugin:                    true
+:nextprevbuttons_plugin:                true
+
+
+//  Load Liquid procedures
+// -----------------------------------------------------------------------------
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{%endcapture%}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// https://videojs.com/guides/options/
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+The J1 Template supports playing video on web pages using the new standard
+of HTML5 to show videos on webpages natively. HTML5 Video opens the doors
+to your way of presenting video content. All modern browsers support the
+"video" tag for playing videos. All current Browsers have a built-in
+multimedia framework already for decoding and displaying video content.
+No need to use proprietary software components anymore.
+
+Addionally, the Template supports _VideoJS_, the *player engine* behind all
+*custom video* players on your pages. The template ships the player library
+together with a set of *plugins* , a custom *theme* named `Uno`, and a
+J1 *adapter* that configures everything from simple YAML settings -- so in
+most cases you can use the player *without writing any JavaScript* or
+complex *HTML code* at all.
+
+All supported plugins are described in section <<videojs-plugins>>, so all
+information about the player is kept on *one* page.
+
+mdi:clock-time-five-outline[24px, md-gray mt-4 mb-5 mr-2]
+*30-60 Minutes* to read
+
+[NOTE]
+====
+The VideoJS API documentation pages are based on Video.js version *v8.23.x*
+for the current J1 template version 2026.x. The idea of providing this
+documentation is *not* to simply copy the original VideoJS pages as
+duplicates. For better readability and usability, all pages are
+restructured and enhanced by code examples or improved description texts.
+====
+
+// Include sub-documents
+// -----------------------------------------------------------------------------
+
+include::{documentdir}/000_videojs_api_intro.asciidoc[]
+include::{documentdir}/100_videojs_options.asciidoc[]
+include::{documentdir}/110_videojs_components.asciidoc[]
+include::{documentdir}/120_videojs_methods.asciidoc[]
+include::{documentdir}/130_videojs_events.asciidoc[]
+include::{documentdir}/140_videojs_j1_module.asciidoc[]
+include::{documentdir}/150_videojs_plugins.asciidoc[]

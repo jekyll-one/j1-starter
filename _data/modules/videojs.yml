@@ -47,11 +47,11 @@ settings:
   #
   # VideoJS - Extend plugin zoom #4
   # SCOPE NOTE. This file configures the J1 VideoJS module; its values end up
-  # in j1.modules.videojs.options (adapter/js/videojs.js). J1 MultiPlayer does
-  # NOT read them: a MultiPlayer takes every videoJS.* value from its own chain
-  # defaults/multiPlayer.yml <- multiPlayer.yml <- multiPlayer_control.yml.
-  # preferFullWindow below therefore has no effect on MultiPlayer pages; the
-  # MultiPlayer setting lives in multiPlayer.yml (settings.videoJS.players.
+  # in j1.modules.videojs.options (adapter/js/videojs.js). J1 xVideo does
+  # NOT read them: a xVideo takes every videoJS.* value from its own chain
+  # defaults/xVideo.yml <- xVideo.yml <- xVideo_control.yml.
+  # preferFullWindow below therefore has no effect on xVideo pages; the
+  # xVideo setting lives in xVideo.yml (settings.videoJS.players.
   # native.preferFullWindow). The key is kept here unchanged.
   #
   players:
@@ -103,10 +103,10 @@ settings:
 
       # VideoJS - Extend plugin zoom #4
       # SCOPE NOTE. Same as for players.native above: gestureHandler and
-      # gestures below are NOT read by J1 MultiPlayer. With this block as the
+      # gestures below are NOT read by J1 xVideo. With this block as the
       # only place they were declared, player.js passed gestureHandler as
       # undefined, zoom.js kept its default false and never created the
-      # ZoomGesture component. The MultiPlayer switches live in multiPlayer.yml
+      # ZoomGesture component. The xVideo switches live in xVideo.yml
       # (settings.videoJS.plugins.zoomButtons). The keys are kept here unchanged.
       #
 
@@ -162,7 +162,7 @@ settings:
         #      
         doubleTap:                      none                                    # default: none
 
-    # Claude - Fix J1 multiPlayer snapshotButton #1
+    # Claude - Fix J1 xVideo snapshotButton #1
     # --------------------------------------------------------------------------
     # snapshotButton: a camera button in the control bar that saves the frame
     # currently shown as an image file.
@@ -170,13 +170,13 @@ settings:
     # ROOT CAUSE of "the snapshot button is never shown": this block was
     # missing. The defaults (_data/modules/defaults/videojs.yml) ship the
     # plugin with `enabled: false`, and no other file switched it on -- neither
-    # this one nor the MultiPlayer chain (multiPlayer.yml,
-    # multiPlayer_control.yml). J1 MultiPlayer (player.js) calls the plugin
+    # this one nor the xVideo chain (xVideo.yml,
+    # xVideo_control.yml). J1 xVideo (player.js) calls the plugin
     # only when `enabled` is true, so no player ever got the button.
     #
-    # SCOPE NOTE. Unlike zoomButtons and videoFilters, J1 MultiPlayer READS
-    # this block: it is the base for ALL MultiPlayer instances. One player can
-    # be given other values, or `enabled: false`, in multiPlayer_control.yml
+    # SCOPE NOTE. Unlike zoomButtons and videoFilters, J1 xVideo READS
+    # this block: it is the base for ALL xVideo instances. One player can
+    # be given other values, or `enabled: false`, in xVideo_control.yml
     # under videoJS.plugins.snapshotButton; a key declared there wins.
     #
     # Every other key (type, quality, filename, maxWidth, ...) keeps the value
@@ -184,6 +184,23 @@ settings:
     # itself for YouTube entries and in audio-only playback.
     #
     snapshotButton:
+      enabled:                          true
+
+    # xVideo add qualityMenu for HLS media #1
+    # --------------------------------------------------------------------------
+    # qualityMenu: a menu button (cog icon) in the control bar to pick the
+    # playback quality of an HLS stream (.m3u8) by hand, or 'Auto'.
+    #
+    # SCOPE NOTE. J1 xVideo READS this block (as for snapshotButton): it
+    # is the base for ALL xVideo instances. The button is shown for HLS
+    # sources with two or more qualities only. One player can be given other
+    # values, or `enabled: false`, in xplayer_control.yml under
+    # videoJS.plugins.qualityMenu; a key declared there wins.
+    #
+    # Every other key (useResolutionLabels, sdBitrateLimit, ...) keeps the
+    # value of the defaults (_data/modules/defaults/videojs.yml).
+    #
+    qualityMenu:
       enabled:                          true
 
     # Fix videoFilters plugin für VideoJS #1

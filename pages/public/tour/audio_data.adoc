@@ -29,7 +29,7 @@ permalink:                              /pages/public/tour/audio_data/
 
 resources:                              [
                                           amplitudePlayer, amplitudejs,
-                                          multiPlayer, videojs
+                                          xVideo, videojs
                                         ]
 resource_options:
   - toccer:
@@ -256,7 +256,7 @@ mp3 audio files and two kinds of video: native videos (mp4) and YouTube videos.
 
 [role="mt-4"]
 .Emancipator · Dusk To Dawn
-multiplayer::emancipator_audio[role="mb-4"]
+xVideo::emancipator_audio[role="mb-4"]
 
 
 [role="mt-5"]

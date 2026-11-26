@@ -108,12 +108,12 @@ defaults:
     #
     # ACTIVATION NOTE. A VideoJS plugin is switched on by CALLING its method
     # on the player; this block is only data until a script does that. With
-    # this fix J1 MultiPlayer (player.js) does: it calls
+    # this fix J1 xVideo (player.js) does: it calls
     # player.snapshotButton({...}) when `enabled` is true.
     #
-    # SCOPE NOTE. Unlike zoomButtons and videoFilters, J1 MultiPlayer READS
+    # SCOPE NOTE. Unlike zoomButtons and videoFilters, J1 xVideo READS
     # this block (defaults here <- user settings in _data/modules/videojs.yml).
-    # A MultiPlayer chain (multiPlayer.yml / multiPlayer_control.yml) may
+    # A xVideo chain (xVideo.yml / xVideo_control.yml) may
     # override single keys under videoJS.plugins.snapshotButton; it wins
     # where it declares a key. The PhotoSwipe video galleries do not use the
     # plugin (OPEN POINT).
@@ -142,6 +142,59 @@ defaults:
       download:                         true                                    # true: the browser saves the file; false = event 'snapshot' only (API use)
       button:                           true                                    # false: no button (API only)
       insertBefore:                     FullscreenToggle                        # control bar child the button is placed in front of
+
+    # xVideo add qualityMenu for HLS media #1
+    # --------------------------------------------------------------------------
+    # qualityMenu: a menu button (cog icon) in the control bar to pick the
+    # playback quality of an HLS stream (.m3u8) by hand, or 'Auto' (the
+    # player chooses the quality from the network speed, the default).
+    #
+    # Plugin: videojs-contrib-quality-menu (qualityMenu.js, qualityMenu.css),
+    # loaded with the `videojs` resource. The list of qualities comes from
+    # the HLS engine of video.js (VHS); nothing else has to be loaded.
+    #
+    # HLS ONLY. J1 xVideo shows the button for HLS sources only. For
+    # mp4, webm, mp3 and YouTube it is hidden, also in a playlist that mixes
+    # them. A stream with only ONE quality shows no button either (nothing
+    # to choose). Safari and iOS play HLS with their own engine and report
+    # no qualities, so the button is not shown there.
+    #
+    # SCOPE NOTE. Like snapshotButton, J1 xVideo READS this block (two
+    # layers: defaults here <- user settings in _data/modules/videojs.yml).
+    # A player can be given other values, or `enabled: false`, in the
+    # per-player chain (xplayer_control.yml, videoJS.plugins.qualityMenu);
+    # a key declared there wins.
+    #
+    # Every key may be left out; it then keeps the plugin default shown in
+    # the comment. Empty keys count as left out.
+    #
+    qualityMenu:
+      enabled:                          false
+
+      # Labels of the menu entries.
+      #
+      #   true    one entry per resolution: 1080p, 720p, 480p, ...
+      #           with a small 'HD' (from 720p) or '4K' (from 2160p) mark
+      #   false   two entries only: HD and SD, split by sdBitrateLimit
+      #
+      # A stream that carries no resolution info always gets HD/SD.
+      #
+      useResolutionLabels:              true                                    # default: true
+      resolutionLabelBitrates:          false                                   # default: false, true: '720p @ 2500 kbps'
+
+      # Border between SD and HD in bits per second (HD/SD labels only).
+      #
+      sdBitrateLimit:                   2000000                                 # default: 2000000 (2 Mbit/s)
+
+      # Quality picked when a stream starts. Matched against the entry
+      # labels, e.g. 720 picks '720p'. 'none' starts with 'Auto'.
+      #
+      defaultResolution:                none                                    # default: none
+
+      # J1 key: control bar child the button is placed in front of. An
+      # unknown name leaves the place the plugin chooses itself.
+      #
+      insertBefore:                     FullscreenToggle                        # default: FullscreenToggle
 
     zoomButtons:
       enabled:                          false
@@ -287,9 +340,9 @@ defaults:
     # block may be shortened to the keys that differ.
     #
     # SCOPE NOTE. Same as for zoomButtons above: these values end up in
-    # j1.modules.videojs.options and are NOT read by J1 MultiPlayer or by the
-    # PhotoSwipe video galleries. The MultiPlayer takes the block from its
-    # own chain (multiPlayer.yml <- multiPlayer_control.yml), a gallery from
+    # j1.modules.videojs.options and are NOT read by J1 xVideo or by the
+    # PhotoSwipe video galleries. The xVideo takes the block from its
+    # own chain (xVideo.yml <- xVideo_control.yml), a gallery from
     # photoswipe.videoOptions.videojs.plugins in gallery_control.yml.
     #
     # Fix videoFilters plugin für VideoJS #2
@@ -297,7 +350,7 @@ defaults:
     # on the player (player.videoFilters({...})); a block in a YAML file is
     # only data until a script does that. With this fix two callers do:
     #
-    #   J1 MultiPlayer            player.js                   (own chain)
+    #   J1 xVideo            player.js                   (own chain)
     #   PhotoSwipe video gallery  photoswipe-video-plugin.js  (gallery chain)
     #
     # THIS block is read by neither of them (see the SCOPE NOTE). It takes

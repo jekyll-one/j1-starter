@@ -1,0 +1,130 @@
+---
+title:                                  xVideo
+title_extention:                        Creator Instance
+tagline:                                Creator Instance
+
+date:                                   2026-10-19
+last_modified:                          2026-11-25
+
+description: >
+                                        xVideo (spoken: Cross Video) is a complete player
+                                        engine built on top of VideoJS. It gives every audio
+                                        and video the same good-looking, skinnable player,
+                                        and it adds a full playlist on top: a searchable,
+                                        sortable list of media items that the viewer can play,
+                                        rate, and continue from where they left off.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap,
+                                        audio, video, xVideo
+
+categories:                             [ Tools ]
+tags:                                   [ audio, video, xVideo ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-launch.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+permalink:                              /pages/public/xtools/xvideo/creator/
+
+resources:                              [
+                                          gallery, photoswipejs,
+                                          xVideo, videojs
+                                        ]
+resource_options:
+  - toccer:
+      collapseDepth:                    2
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/page/skipad/skipad-promo.0.jpg
+          alt:                          AI Generated
+          badge:
+            type:                       ai
+            author:                     AI Generated
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Attribute settings for section control
+//
+:xvideo-manual:                         /pages/public/manual/modules/xVideo/user_guide/
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-show.svg
+
+// Set (local) page attributes here
+// -----------------------------------------------------------------------------
+:time-value--string:                    10-15
+:time-unit--string:                     Minutes
+:time-todo--description:                to read
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xVideo (spoken: Cross Video) is a complete multi-media engine built on top
+of VideoJS. It gives every audio and video the same good-looking, skinnable
+player, and it adds a full playlist on top: a searchable, sortable list of
+media items that the viewer can play, rate, and continue from where they
+left off. It plays native mp3 audio files, three kinds of video: native video
+(mp4), YouTube video and HLS for streaming video data.
+
+[role="mb-4"]
+mdi:clock-time-five-outline[24px, md-gray mt-4 mb-5 mr-2]
+*{time-value--string}* {time-unit--string} {time-todo--description}
+
+
+[role="mt-4"]
+== Creator Instance
+
+A creator instance of xVideo lets you create, load, and edit playlists
+with all available features. Usually, you set up *only one xVideo creator*
+(read-write instance) per website to handle playlist management.
+
+The Creator starts out empty. Everything you add appears in the browser and
+stays there using the browser’s localStorage, not in the site’s YAML files.
+This makes it a good place to try out the module without  changing any files.
+
+.Viewer instances
+[NOTE]
+====
+In contrast, all other xVideo instances are set up as read-only viewers.
+They can play video sources but cannot make any changes.
+====
+
+.Creator Instance
+xVideo::xVideoCreator[role="mb-5"]
+
+// Include sub-documents
+// -----------------------------------------------------------------------------
+include::{documentdir}/100_setup_guide.asciidoc[]
+

@@ -1,0 +1,178 @@
+////
+claude - Update Justified Gallery manual #1
+------------------------------------------------------------------------------
+Corrected this page:
+
+  * replaced the "lorem:sentences[5]" placeholder with a real introduction;
+  * REMOVED the NOTE about "core Swiper events" / "autoplayStart,
+    navigationNext, paginationRender ...". That was copied from the Swiper
+    manual and does not apply to Justified Gallery;
+  * added a J1 note explaining that the adapter itself listens for
+    `jg.complete` to attach the lightbox once the layout is ready
+    (verified in gallery.js: .on('jg.complete', ...) -> lightGallery(...)).
+
+Events verified in justifiedGallery.js (header comment of
+$.fn.justifiedGallery and the triggerEvent default):
+  jg.complete  -> when the whole gallery layout has been built
+  jg.resize    -> when the gallery has been resized
+  jg.rowflush  -> when a new row appears
+------------------------------------------------------------------------------
+
+Update Justified Gallery manual #2
+------------------------------------------------------------------------------
+  * the NOTE said the adapter attaches "the configured lightbox (PhotoSwipe,
+    Lightbox2 or lightGallery)" on jg.complete. gallery.js attaches ONLY
+    lightGallery there; for PhotoSwipe it checks the binding, and PhotoSwipe
+    and Lightbox2 bind themselves from the generated markup. Corrected.
+  * `jg.destroy` was missing from the table (triggered by destroy()).
+  * NEW sections, appended at the end: the eight events of the J1 extensions
+    (jg.storeRender, jg.storePreload, jg.storeIndex, jg.storeItemUpdate,
+    jg.storeItemDelete, jg.viewChange, jg.storeDrop, jg.storeDropBase) with
+    the values they carry, and "Listening to events in J1": the gallery
+    element exists only after its HTML was loaded, and the adapter stops
+    every event at the gallery element (stopPropagation), so a listener
+    on document or a parent element never sees them.
+------------------------------------------------------------------------------
+////
+
+[role="mt-5"]
+[[api-jg-events]]
+== Events
+
+Events let your own code react to things that happen inside the gallery, such
+as the layout being finished. You listen for an event with jQuery's `.on()`
+on the gallery element:
+
+[source, javascript]
+----
+$('#myGallery')
+  .justifiedGallery({ rowHeight: 150 })
+  .on('jg.complete', function (e) {
+    // runs when the gallery layout is ready
+  });
+----
+
+////
+Update Justified Gallery manual #2
+Original (deprecated, preserved for reference):
+
+[NOTE]
+====
+The J1 Gallery adapter uses the `jg.complete` event internally: once a
+gallery's layout is ready, the adapter attaches the configured lightbox
+(PhotoSwipe, Lightbox2 or lightGallery). So in a normal J1 site you do not
+need to handle these events yourself.
+====
+////
+[NOTE]
+====
+The J1 Gallery adapter uses the `jg.complete` event internally: once a
+gallery's layout is ready, the adapter attaches *lightGallery* (for galleries
+with `lightbox.type: lg`). PhotoSwipe and Lightbox2 attach themselves from
+the generated HTML; for PhotoSwipe galleries the adapter only checks that
+this worked. So in a normal J1 site you do not need to handle these events
+yourself.
+====
+
+[cols="4,8", options="header", width="100%", role="table-striped rtable"]
+|===
+|Event |Description
+
+|`jg.complete`
+|Fired when the whole gallery layout has been built.
+
+|`jg.resize`
+|Fired when the gallery has been resized (for example after the browser window
+changed width).
+
+|`jg.rowflush`
+|Fired each time a new row is ready.
+
+// Update Justified Gallery manual #2: jg.destroy was missing
+|`jg.destroy`
+|Fired after the gallery was removed with the command `destroy`.
+
+|===
+
+
+// Update Justified Gallery manual #2
+// -----------------------------------------------------------------------------
+// NEW sections below: events of the J1 extensions, and how to listen in J1.
+// -----------------------------------------------------------------------------
+
+[role="mt-5"]
+[[api-jg-events--j1]]
+=== J1 events (J1 extension)
+
+The J1 extensions fire their own events on the gallery element. Most of
+them carry extra values, which you read from the event object (`e`).
+
+[cols="4,8", options="header", width="100%", role="table-striped rtable"]
+|===
+|Event |Description
+
+|`jg.storeRender`
+|The items of the gallery were replaced (after an import, add, edit or
+remove). The adapter uses it to refresh lightGallery.
+
+|`jg.storePreload`
+|The files of `storage.preload` were loaded.
+
+|`jg.storeIndex`
+|The import list of the editor was filled from the index file.
+
+|`jg.storeItemUpdate`
+|One item was rated or edited. +
+Values: `e.itemId`, `e.itemType` (`image` or `video`), `e.fields` (the
+changed fields).
+
+|`jg.storeItemDelete`
+|One item was removed. +
+Values: `e.itemId`, `e.href`.
+
+|`jg.viewChange`
+|The search text or the sort order changed. +
+Values: `e.query`, `e.sort`, `e.count` (number of items shown).
+
+|`jg.storeDrop`
+|A drop (or a file picker selection) in the editor was processed. +
+Values: `e.added`, `e.skipped` (already in the gallery), `e.failed` (not
+found on the server), `e.ignored` (not an image), `e.source`.
+
+|`jg.storeDropBase`
+|The folder for dropped files changed (drop menu, method call, reset). +
+Values: `e.base` (the folder now used), `e.override` (`true` when changed
+at runtime), `e.source`.
+
+|===
+
+
+[role="mt-5"]
+[[api-jg-events--listen-j1]]
+=== Listening to events in J1
+
+Two things are different in a J1 site:
+
+. The gallery element is created *after* the page has loaded, when its HTML
+  has arrived. Add your listener only when the gallery is running.
+. The adapter stops every gallery event at the gallery element. A listener on
+  `document` or on a parent element therefore *never* receives it. Always
+  listen on the gallery element itself.
+
+This small script waits until the gallery `jgMegaCities` is running and then
+reports every search:
+
+[source, javascript]
+----
+var waitForGallery = setInterval(function () {
+  var $gallery = $('#jgMegaCities');
+
+  if ($gallery.data('jg.controller')) {
+    clearInterval(waitForGallery);
+
+    $gallery.on('jg.viewChange', function (e) {
+      console.log('search: ' + e.query + ', items shown: ' + e.count);
+    });
+  }
+}, 100);
+----

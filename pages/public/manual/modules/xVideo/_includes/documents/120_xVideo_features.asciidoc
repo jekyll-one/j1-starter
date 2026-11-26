@@ -1,0 +1,368 @@
+[role="mt-5"]
+[[xVideo-features]]
+== Playback features
+
+The features in this section are *optional*. Each one is switched on with a
+single YAML key, and most of them can also be set for *one media item only*
+through the _Edit Media Settings_ dialog. A player that uses none of them
+behaves like a plain VideoJS player with a playlist.
+
+[role="mt-4"]
+[[feature-audio-only]]
+=== Audio only
+
+Some YouTube items are worth listening to but not worth watching -- a concert
+recording, a podcast, an audio book. *Audio only* plays such an item without
+showing the video: the poster image stays on screen, the control bar keeps
+working, and YouTube is asked for the lowest video quality so far less data is
+loaded.
+
+The feature applies to *YouTube items only*. Native `mp3` and `mp4` items are
+never touched -- an `mp3` has no video to hide anyway.
+
+Three settings work together:
+
+.Audio control
+[cols="4,2,2,4", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Type |Default |Description
+
+|`audio_only`
+|boolean
+|`false`
+|The *starting* state of the switch. Once the viewer has used the switch, the
+viewer's choice is remembered and wins over this value.
+
+|`set_audio_only`
+|boolean
+|not set
+|A *fixed* state for players that show no switch. It is ignored while the
+switch is on the page, and ignored completely when the key is absent.
+
+|`ui_elements.audioOnlySwitch`
+|boolean
+|`true`
+|Show the switch at all. Set to `false` to hide it.
+
+|===
+
+[source, yaml, role="noclip"]
+----
+settings:
+  # start with audio only, but let the viewer change it
+  audio_only:                           true
+
+  # ... or: no switch at all, always audio only
+  set_audio_only:                       true
+  ui_elements:
+    audioOnlySwitch:                    false
+----
+
+[NOTE]
+====
+The switch appears in the playlist title bar and is *self-hiding*: it is only
+shown when the current list holds at least one YouTube item.
+====
+
+
+[role="mt-4"]
+[[feature-playback-window]]
+=== Playing a section
+
+Sometimes only a *part* of a media item is interesting -- the song inside a
+long concert recording, or a chapter of a podcast. `startAt` and `endAt`
+define a *playback window*: playback begins at `startAt` and stops at `endAt`.
+
+Both values accept several shapes, so you can write whatever is convenient:
+
+.Section control
+[cols="4,8", options="header", width="100%", role="table-striped rtable"]
+|===
+|Value |Meaning
+
+|`00:01:30`
+|One minute and thirty seconds (hours:minutes:seconds).
+
+|`01:30`
+|One minute and thirty seconds (minutes:seconds).
+
+|`90`
+|Ninety seconds.
+
+|`` (empty)
+|Not set -- the feature is off for this item.
+
+|===
+
+Where the values may be set, most specific first:
+
+. the media item itself (`startAt` / `endAt` in the playlist record, edited in
+  the _Edit Media Settings_ dialog or shipped in a playlist file);
+. the YAML chain (`startAt` / `endAt` as normal settings keys), which applies
+  to *every* item of the player;
+. not set -- the whole item plays.
+
+[source, yaml, role="noclip"]
+----
+settings:
+  startAt:                              00:00:12
+  endAt:                                00:04:45
+----
+
+[IMPORTANT]
+====
+An `endAt` that is *earlier than or equal to* `startAt` would define a window
+that can never play. Such a value is treated as a mistake and ignored; the
+item plays to its normal end.
+====
+
+Resuming still wins where it makes sense: when the viewer stopped *inside* the
+window last time, playback continues from there instead of jumping back to
+`startAt`. A stop position *outside* the window is discarded.
+
+When the item is part of a playlist and `endAt` is reached, the player
+*stops*. With *loop* mode or the *autoadvance* option of the playlist plugin
+switched on, the next item takes over from there.
+
+
+[role="mt-4"]
+[[feature-fade-in]]
+=== Fading the sound in
+
+`audioFadeIn` ramps the sound up from silence to the player's volume when an
+item starts, instead of starting at full volume. It works for *all* kinds of
+media -- YouTube, `mp3` and `mp4`.
+
+[NOTE]
+====
+The fade follows the volume control of the player, so the viewer sees the
+volume rise. A player that is *muted* is left alone -- no fade is applied.
+====
+
+.Fading control
+[cols="3,3,6", options="header", width="100%", role="table-striped rtable"]
+|===
+|Value |Steps |Description
+
+|`default`
+|150
+|The shortest, most subtle fade.
+
+|`slow`
+|250
+|A slightly longer fade.
+
+|`slower`
+|350
+|A long fade.
+
+|`slowest`
+|500
+|The longest and smoothest fade.
+
+|`off`
+|-
+|No fade. Used on one item to opt out when the player-wide setting is on.
+
+|===
+
+[source, yaml, role="noclip"]
+----
+settings:
+  audioFadeIn:                          slow
+----
+
+As with the playback window, a value set on the *media item* wins over the
+YAML setting, and `off` on an item is a deliberate opt-out.
+
+
+[role="mt-4"]
+[[feature-expiry]]
+=== Expiry dates
+
+Some media is only licensed for a limited period. The optional `expiryDate`
+field of a media item states the day access *ends*. An empty value -- the
+default for every item -- means unlimited.
+
+[NOTE]
+====
+The expiry date is the moment access *ends*, so an item whose expiry date is
+*today* is already expired. Dates are compared at local midnight, so the state
+never flips because of the time of day or a timezone difference.
+====
+
+The module colours the _Expiry Date_ field of the edit dialog like a traffic
+light and blocks playback once the date is reached:
+
+.Expiry dates
+[cols="4,3,5", options="header", width="100%", role="table-striped rtable"]
+|===
+|Days left |State |What happens
+
+|more than 28
+|`ok`
+|Nothing. No colouring.
+
+|28 or fewer
+|`warning`
+|The field turns *yellow*. Playback is normal.
+
+|14 or fewer
+|`critical`
+|The field turns *red*. Playback is normal.
+
+|0 or fewer
+|`expired`
+|The field stays *red*, playback is *refused*, and the viewer sees a notice
+naming the item and its expiry date.
+
+|===
+
+[source, json, role="noclip"]
+----
+{
+  "videoId":    "licensed-clip-01",
+  "title":      "Licensed Clip",
+  "src":        "/assets/video/licensed-clip.mp4",
+  "expiryDate": "2026-12-31"
+}
+----
+
+
+[role="mt-5"]
+[[feature-download]]
+=== Downloading media
+
+A viewer can save plain media files to the download folder -- one item at a
+time with the *download* button on the item, or the whole list at once with
+the *Download* button in the playlist title bar.
+
+What can be downloaded is decided by the file extension:
+
+.Downloading media
+[cols="4,8", options="header", width="100%", role="table-striped rtable"]
+|===
+|Source |Downloadable
+
+|`.mp3`
+|Yes -- saved as `audio/mpeg`.
+
+|`.mp4`
+|Yes -- saved as `video/mp4`.
+
+|YouTube items
+|No. There is no plain file behind them.
+
+|Streaming addresses (`.m3u8`, `.mpd`) and other extensions
+|No.
+
+|===
+
+The buttons are *self-hiding*: a YouTube-only playlist shows no download UI at
+all. They can also be switched off per player with
+`ui_elements.playlist_download_button` and
+`ui_elements.playlist_download_all_button`.
+
+Every export shows a small *toast* notification: when it starts, for each file
+of a batch, and for the final result.
+
+[CAUTION]
+====
+Files hosted on *another* site can only be downloaded when that site allows it
+(it must send CORS headers). If it does not, the browser refuses, and
+xVideo falls back to opening the file in a new tab so the viewer can save
+it manually. This is a browser rule, not a limitation of the module.
+
+Files on *your own* site always download without a problem.
+====
+
+
+// [role="mt-4"]
+// [[feature-cross-page-sync]]
+// === One page plays at a time
+
+// When a visitor opens your site in several tabs, two players can end up playing
+// at the same time. *Cross-page synchronization* prevents that: as soon as
+// playback starts on one page, the players on all other pages of the same site
+// stop. Only one page plays.
+
+// [NOTE]
+// ====
+// Merely *loading* a page never stops the music elsewhere. Only a playback that
+// is still running a moment after it started is announced to the other pages.
+
+// On the same page, xVideo and the *AmplitudeJS* module already pause each
+// other automatically -- no configuration needed.
+// ====
+
+// The feature is *off* by default.
+
+// [cols="4,2,2,5", options="header", width="100%", role="table-striped rtable"]
+// |===
+// |Key |Type |Default |Description
+
+// |`enabled`
+// |boolean
+// |`false`
+// |Master switch for the feature.
+
+// |`on_play`
+// |boolean
+// |`true`
+// |Starting playback on one page pauses all other pages.
+
+// |`on_pause`
+// |boolean
+// |`true`
+// |Stopping playback on one page also pauses the other pages.
+
+// |`same_page`
+// |boolean
+// |`false`
+// |Also apply the rule to the *other players of the same page*.
+
+// |`channel`
+// |string
+// |`j1.xVideo.crossPageSync`
+// |The internal name of the message channel. Change it only if you want two
+// groups of players to work independently.
+
+// |===
+
+// [source, yaml, role="noclip"]
+// ----
+// settings:
+//   cross_page_sync:
+//     enabled:                            true
+//     on_play:                            true
+//     on_pause:                           true
+//     same_page:                          false
+// ----
+
+
+[role="mt-4"]
+[[feature-poster]]
+=== Poster images
+
+A poster is the still image shown before an item plays. xVideo fills it
+in for you:
+
+YouTube items::
+The poster is taken from YouTube's own thumbnail service. Images are loaded
+from the cookieless host `i.ytimg.com`, so no YouTube cookies are set on your
+page. The quality is chosen with `videoJS.players.youtube.poster`.
+
+Native items::
+If the item has no poster of its own, the module can *create one* by grabbing
+a frame from the video and shrinking it. This is controlled by
+`videoJS.poster.autoGenerate` (see <<config-poster>>).
+
+No poster available::
+The fallback image `default_poster` is shown.
+
+[TIP]
+====
+An `mp3` has no picture to grab, so give audio items a `poster` of their own
+-- an album cover or a podcast logo. Without one they fall back to the default
+poster image.
+====

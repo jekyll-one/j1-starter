@@ -31,7 +31,7 @@ regenerate:                             false
 permalink:                              /pages/public/tour/video_data/
 
 resources:                              [
-                                          gallery, masonry, multiPlayer,
+                                          gallery, masonry, xVideo,
                                           photoswipejs, videojs
                                         ]
 resource_options:
@@ -198,7 +198,7 @@ youtube::brEXrQBIj68[poster="//img.youtube.com/vi/brEXrQBIj68/mqdefault.jpg" rol
 [[j1-video]]
 == J1 Multi Player
 
-MultiPlayer is a playlist-friendly player built using VideoJS. It lets every
+xVideo is a playlist-friendly player built using VideoJS. It lets every
 video use the same attractive, customizable player and adds a full playlist
 feature. Viewers can search, sort, play, rate videos, and pick up right where
 they left off.
@@ -234,7 +234,7 @@ Her international career started in 2026 with the album "The Art of Loving."
 
 [role="mt-4"]
 .The Art Of Loving (2026)
-multiplayer::player_olivia_dean_video[role="mb-4"]
+xVideo::player_olivia_dean_video[role="mb-4"]
 
 
 [role="mt-5"]

@@ -33,7 +33,7 @@ permalink:                              /pages/public/features/theme_features/
 
 resources:                              [
                                           amplitudePlayer, amplitudejs,
-                                          multiPlayer, videojs,                           
+                                          xVideo, videojs,                           
                                           lightbox3, masonry,
                                           gallery, photoswipejs, swiperjs
                                         ]
@@ -148,14 +148,14 @@ amplitude::emancipator_large[role="mb-4"]
 [role="mt-5"]
 === Video Player
 
-J1 MultiPlayer is a playlist-friendly player built using VideoJS. It lets
+J1 xVideo is a playlist-friendly player built using VideoJS. It lets
 every video use the same attractive, customizable player and adds a full
 playlist feature. Viewers can search, sort, play, rate videos, and pick up
 right where they left off.
 
 [role="mt-4"]
 .The Art Of Loving (2026)
-multiplayer::player_olivia_dean_video[role="mb-4"]
+xVideo::player_olivia_dean_video[role="mb-4"]
 
 
 [role="mt-5"]

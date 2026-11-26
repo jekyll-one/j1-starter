@@ -1,0 +1,113 @@
+---
+title:                                  Live TV
+title_extention:                        Live TV
+tagline:                                German Broadcasters 
+
+date:                                   2026-11-19
+last_modified:                          2026-11-25
+
+description: >
+                                        xVideo (spoken: Cross Video) is a complete player
+                                        engine built on top of VideoJS. VideoJS supports
+                                        HTTP Live Streaming (HLS), an adaptive bitrate video
+                                        streaming protocol eveloped by Apple.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap,
+                                        audio, video, player, videojs, hls
+
+categories:                             [ Tools ]
+tags:                                   [ hls, video, xStream, xVideo ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-launch.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+permalink:                              /pages/public/xtools/xstream/de/player/
+
+resources:                              [
+                                          gallery, photoswipejs,
+                                          xVideo, videojs
+                                        ]
+resource_options:
+  - toccer:
+      collapseDepth:                    3
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/page/skipad/skipad-promo.0.jpg
+          alt:                          AI Generated
+          badge:
+            type:                       ai
+            author:                     AI Generated
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-show.svg
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xVideo (spoken: Cross Video) is a full-featured player engine based on
+VideoJS (VJS). Starting with VJS version 7, HTTP Live Streaming (HLS) is
+supported by default. This means VJS based players can stream video using
+*m3u8 files* right away.
+
+[role="mt-4"]
+== German TV live
+
+In Germany, ARD, ZDF, and Deutschlandradio make up the public broadcasting
+system. This system is funded by the broadcasting fee and provides a wide
+variety of programs, including some for smaller audiences.
+
+[role="mt-4 mb-4"]
+.GeoIP blocking
+[WARNING]
+====
+Most broadcasters in Europe use GeoIP blocking because their licensing
+contracts require it. Since their funding is national and EU law still
+allows it for TV and video, they block access based on IP address.
+
+For legal reasons, the 24/7 continuous live streams of Das Erste, ZDF, the
+third programs, as well as phoenix, 3sat, and arte are available in
+*Germany only*, because they also contain licensed third-party content
+around the clock.
+====
+
+German public broadcasters provide HLS endpoints so you can stream their
+programs live online. The player below loads a playlist, which lets you
+easily access all available providers.
+
+.Live TV Player
+xVideo::player_hls[role="mb-5"]

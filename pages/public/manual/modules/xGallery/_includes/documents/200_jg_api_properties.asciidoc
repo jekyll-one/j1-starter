@@ -1,0 +1,821 @@
+////
+claude - Update xGallery manual #1
+------------------------------------------------------------------------------
+Corrected and completed this page:
+
+  * replaced the "lorem:sentences[5]" placeholder with a real introduction;
+  * added a J1 note: in gallery_control.yml these options go under
+    gallery_options, and the spacing option is written as `gutters` (the
+    adapter maps gutters -> the library option `margins`, verified in
+    gallery.js);
+  * fixed default values that did NOT match the shipped library
+    (justifiedGallery.js, JustifiedGallery.prototype.defaults):
+      - justifyThreshold  0.75 -> 0.90
+      - refreshTime       250  -> 200
+      - selector          'a, div:not(.spinner)' -> 'a'
+      - imgSelector       '> img, > a > img' -> '> img, > a > img, > svg, > a > svg'
+  * fixed the broken row header for `selector` (a missing back-tick made the
+    whole row render wrong);
+  * simplified the wording of several descriptions for beginners and split
+    off the rarely-used options into an "Advanced options" table so the first
+    table stays short and approachable;
+  * added the `triggerEvent` option (present in the library, previously
+    undocumented).
+
+Note on rowHeight: the library default is 120, but the J1 module default in
+gallery.yml is 150 (gallery_options.rowHeight). Both are stated below.
+------------------------------------------------------------------------------
+
+Update Justified Gallery manual #2
+------------------------------------------------------------------------------
+The two tables of #1 describe the options of the ORIGINAL library and are
+kept unchanged. They were the only settings documented, while a J1 gallery
+is configured with many more keys. NEW sections, appended at the end:
+
+  * "Gallery settings in J1"   the per-gallery keys of gallery_control.yml
+                               (id, type, image_base_url, video,
+                               video_base_path, gallery_options, lightbox,
+                               filters, photoswipe, lightGallery)
+  * "CSS filters"              filters.enabled is REQUIRED for any filter
+                               to show (gallery.html); several shipped
+                               galleries set grayscale|contrast|brightness
+                               without it, so their values have no effect
+  * "Storage settings"         the storage block (J1 extension)
+  * "Manage bar settings"      the manage block (J1 extension): bar and
+                               screens, item tools and dialogs, drop area
+  * "Search settings"          the search block (J1 extension)
+  * "Item file format"         the JSON shape of export|import|preload files
+                               and of the server index file
+
+All defaults are the J1 defaults of _data/modules/defaults/gallery.yml.
+Where that file and the library defaults differ, the YAML value wins (the
+adapter always hands it over), so the YAML value is the one stated:
+
+  manage.listUrl            index.json (library: null), resolved against
+                            manage.listUrlBase -> same file in the end
+  manage.dropMaxDataUrlSize 100000     (library: 262144)
+  manage.dropSettingsMenu   false      (library: true)
+  storage.preload           false      (library: [])  -> "no files"
+
+Keys that are no longer read are listed as retired, not as settings:
+manage.screenMinHeight (replaced by manageScreenHeight) and
+manage.tileButtons (replaced by showItemTools).
+
+Checked against: justifiedGallery.js (JustifiedGallery.prototype.defaults,
+initStore, GalleryStore, galleryIOHandler, initSearch), gallery.js
+(initGallery), gallery.html, gallery.yml, gallery_control.yml.
+------------------------------------------------------------------------------
+////
+
+[role="mt-5"]
+[[api-jg-properties]]
+== Properties
+
+Properties (also called _options_) control how a gallery is built and how it
+behaves. You set them once, when the gallery is created. In J1 you write them
+as YAML under the `gallery_options` key of a gallery in
+`gallery_control.yml`; the adapter passes them on to xGallery.
+
+[NOTE]
+====
+Two small J1 details to keep in mind:
+
+* In J1 the spacing between images is written as `gutters`, not `margins`.
+The adapter maps `gutters` to the library option `margins` for you.
+* The library default for `rowHeight` is `120`, but the J1 default (set in
+`gallery.yml`) is `150`. A gallery that does not set `rowHeight` gets `150`.
+====
+
+The table below lists the options you will use most often.
+
+[cols="3,3,6", options="header", width="100%", role="table-striped rtable"]
+|===
+|Property |Default |Description
+
+|`rowHeight`
+|150
+|The preferred height of each row, in pixels. Justification may change the
+real height a little, so treat this as your target height rather than an exact
+value.
+
+|`maxRowHeight`
+|false
+|An upper limit for the row height. Use false (or a negative value) to turn
+it off. A number sets the limit in pixels (e.g. `200`). A percentage string
+sets it relative to `rowHeight` (e.g. `"200%"` means a row can be at most
+`2 * rowHeight`).
+
+[NOTE]
+====
+This option can *crop* images if they would need to be taller to be
+justified.
+====
+
+|`maxRowsCount`
+|0
+|Limits how many rows are shown. Extra rows are hidden; if the page is made
+wider or narrower, more or fewer images fit and the number shown changes.
+`0` means no limit. This option does *not* make images smaller to fit more
+rows.
+
+|`margins` (J1: `gutters`)
+|1
+|The space between images, in pixels.
+
+|`border`
+|-1
+|The size of the border around the whole gallery. A negative value uses the
+same size as `margins`; `0` disables the border; any other number sets it in
+pixels.
+
+|`lastRow`
+|nojustify
+|What to do with the last row when it cannot fill the width. Use `'justify'`
+to stretch it anyway, or `'hide'` to hide it. With `'nojustify'` the images
+keep their size and are aligned left; you can also use `'center'` or
+`'right'`.
+
+|`captions`
+|true
+|Show a caption over an image when the mouse is over it.
+
+|`randomize`
+|false
+|Show the photos in a random order.
+
+|`filter`
+|false
+|Show only some of the entries. Can be:
+
+* false: no filtering (show everything).
+* a string: an entry is kept if `entry.is(filter string)` is `true` (see
+link://api.jquery.com/is/[jQuery's .is(), {browser-window--new}]).
+* a function: called with `(entry, index, array)`; return `true` to keep the
+entry (see
+link://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/filter[Array.prototype.filter, {browser-window--new}]).
+
+|`sort`
+|false
+|Sort the photos before showing them. Use false for no sorting, or a
+comparator function (see
+link://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort[Array.prototype.sort(), {browser-window--new}]).
+
+|`rtl`
+|false
+|Right-to-left mode (lay the images out from right to left).
+
+|===
+
+
+[role="mt-5"]
+[[api-jg-properties--advanced]]
+=== Advanced settings
+
+These options are useful in special cases. Most galleries never need them.
+
+[cols="3,3,6", options="header", width="100%", role="table-striped rtable"]
+//[cols="3a,3a,6a", options="header", width="100%", role="table-striped rtable"]
+|===
+|Property |Default |Description
+
+|`justifyThreshold`
+|0.90
+|Controls when the last row is justified even though `lastRow` is
+`nojustify`. If `row width` (available space) is greater than this value
+(between `0` and `1`), the row is justified anyway.
+
+|`cssAnimation`
+|true
+|Use CSS animations to fade the images in. With CSS animations it is easier to
+change the effect by overriding the CSS rules of xGallery. When
+`true`, the two options below are ignored.
+
+|`imagesAnimationDuration`
+|500
+|How long the image fade-in takes, in milliseconds. Ignored when
+`cssAnimation` is `true`.
+
+|`captionSettings`
+|{ animationDuration: 500, visibleOpacity: 0.7, nonVisibleOpacity: 0.0 }
+|Fine control over captions: the fade duration (ms), the caption opacity when
+visible (mouse over), and the opacity when not visible. Ignored when
+`cssAnimation` is `true`.
+
+|`waitThumbnailsLoad`
+|true
+|Wait for the thumbnails to load before building the layout. If your
+thumbnails have `width` and `height` attributes you can set this to false
+to build the layout immediately; the images then appear one by one as they
+load.
+
+|`selector`
+|a
+|Which direct children of the gallery are treated as entries. For performance
+reasons, entries must be direct children of the gallery element.
+
+|`imgSelector`
+|
+'> img', +
+'> a > img', +
+'> svg', +
+'> a > svg' +
+|Given an entry, how to find its thumbnail image inside it.
+
+|`extension`
+|/\.[^.\\/]+$/
+|A regular expression that matches an image's file extension. It is used when
+rebuilding a filename (for example together with `sizeRangeSuffixes`). Change
+it only if you need to match a specific extension.
+
+|`refreshTime`
+|200
+|How often (in milliseconds) the plugin checks whether the page width has
+changed. If it has, the layout is rebuilt.
+
+|`refreshSensitivity`
+|0
+|How many pixels the width may change without rebuilding the gallery.
+
+|`rel`
+|null
+|Rewrites the `rel` attribute of every link to this value. Often used to group
+images for a lightbox.
+
+|`target`
+|null
+|Rewrites the `target` attribute of every link. For example, with `'_blank'`
+(and no lightbox) images open in a new tab.
+
+|`sizeRangeSuffixes`
+|{ }
+|Filename suffixes for different thumbnail sizes, so the plugin can pick the
+best size automatically. Off by default. See
+<<api-jg-getting-started--thumbnails, Loading different thumbnail sizes>>.
+
+|`thumbnailPath`
+|undefined
+|A function that returns the thumbnail path for a given size, for full control
+over which file is loaded. It receives the current path, the target width and
+height, and the image element. If this is set, `sizeRangeSuffixes` is ignored.
+
+[source, javascript]
+----
+$("#myGallery").justifiedGallery({
+  thumbnailPath: function (currentPath, width, height, image) {
+    if (Math.max(width, height) < 250) {
+      return currentPath.replace(/(.*)(_[a-z]+)(\..*)/, "$1_small$2");
+    } else {
+      return currentPath.replace(/(.*)(_[a-z]+)(\..*)/, "$1_medium$2");
+    }
+  }
+});
+----
+
+|`triggerEvent`
+|function
+|How the plugin fires its events (`jg.complete`, `jg.resize`, `jg.rowflush`).
+By default it calls `$.trigger` on the gallery element. You rarely need to
+change this.
+
+|===
+
+
+// Update Justified Gallery manual #2
+// -----------------------------------------------------------------------------
+// NEW sections below: the J1 settings of a gallery and the J1 extensions.
+// -----------------------------------------------------------------------------
+
+[role="mt-5"]
+[[api-jg-properties--j1-gallery]]
+=== Gallery settings in J1
+
+The options above are only *one* part of a J1 gallery: they live in the
+`gallery_options` block. Every gallery entry in `gallery_control.yml` has a
+few more keys around it. The table shows them with their J1 default.
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`enabled`
+|false
+|Shows the gallery (`true`) or not (`false`). Set it to `true` for every
+gallery you want to use. Only the value in `gallery_control.yml` counts.
+
+|`id`
+|-
+|The unique name of the gallery. It must be the same in
+`gallery_control.yml`, in `gallery_media.yml`, and in the page macro
+`gallery::<id>[]`.
+
+|`type`
+|-
+|`image` for a photo gallery, `video` for a video gallery.
+
+|`image_base_url`
+|-
+|The *folder* of the images (image galleries) or of the poster images (video
+galleries). Every image address is built as `<image_base_url>/<file>`.
+Use the full folder, for example `/assets/image/my_gallery`. YouTube
+galleries use `//img.youtube.com/vi`.
+
+|`video`
+|-
+|Video galleries only: `html5` for your own video files, `youtube` for
+YouTube videos.
+
+|`video_base_path`
+|-
+|Video galleries with `video: html5` only: the folder of the video files.
+
+|`gallery_options`
+|rowHeight: 150, +
+gutters: 1
+|The layout options of the library, described in the tables above.
+
+|`lightbox.enabled`
+|true
+|Opens a lightbox when an item is clicked. Leave it at `true`.
+
+[WARNING]
+====
+With `false`, the current version renders *no images at all* for an image
+gallery (the gallery stays empty). Video galleries fall back to the
+lightGallery markup.
+====
+
+
+|`lightbox.type`
+|lg
+|Which lightbox to use: `lg` (lightGallery), `ps` (PhotoSwipe) or `lb`
+(Lightbox2, image galleries only). Load the matching resource on the page:
+`lightgallery` for `lg`, `photoswipejs` for `ps`.
+
+|`filters`
+|see below
+|CSS effects for the images, see <<api-jg-properties--filters, CSS filters>>.
+
+|`photoswipe`
+|see `gallery.yml`
+|Settings for galleries with `lightbox.type: ps`, for example the video
+player options (`photoswipe.videoOptions`). See the PhotoSwipe manual for
+all keys.
+
+|`lightGallery`
+|see `gallery.yml`
+|Settings for galleries with `lightbox.type: lg`: the plugins
+(`lightGallery.plugins`), the lightbox options (`lightGallery.options`) and
+the VideoJS player options (`lightGallery.videojsOptions`).
+
+|`storage`, `manage`, `search`
+|all off
+|The J1 extensions, described in the next sections.
+
+|===
+
+[TIP]
+====
+You only need to write a key when its value is *different* from the default.
+Everything you leave out is taken from `_data/modules/defaults/gallery.yml`.
+Blocks are merged *key by key*: if you set only `lightbox.type`, the default
+`lightbox.enabled: true` is kept.
+====
+
+
+[role="mt-5"]
+[[api-jg-properties--filters]]
+=== CSS filters
+
+The `filters` block adds CSS effects to the images of a gallery.
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`enabled`
+|false
+|Switches the effects on. *Without* `enabled: true` none of the values below
+is used.
+
+|`grayscale`
+|1
+|Turns colors to gray. `0` = full color, `1` = completely gray.
+
+|`contrast`
+|0.8
+|The contrast. `1` = unchanged, smaller = less contrast.
+
+|`brightness`
+|0.4
+|The brightness. `1` = unchanged, smaller = darker.
+
+|===
+
+[source, yaml]
+----
+filters:
+  enabled:      true
+  grayscale:    0.5
+  contrast:     1
+  brightness:   0.9
+----
+
+
+[role="mt-5"]
+[[api-jg-properties--storage]]
+=== Storage settings (J1 extension)
+
+The `storage` block saves the items of a gallery in the browser
+(_localStorage_, key `jg_gallery_<id>`). Saved items survive a page reload.
+This is useful when visitors add, edit or remove items with the manage bar,
+or when a gallery gets its items from JSON files instead of
+`gallery_media.yml`.
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`enabled`
+|false
+|Saves the gallery items automatically every time the layout is finished.
+A gallery with the manage bar (`manage.enabled: true`) can save items
+*without* this key; then the items are saved only when the visitor changes
+something.
+
+|`key`
+|null
+|The name of the browser storage entry. `null` means `jg_gallery_<id>`.
+
+|`exportOnComplete`
+|true
+|`false` = never save automatically; the items are saved only on request.
+
+|`autoRestore`
+|true
+|When the visitor *changed* the items (added, edited, rated, removed), the
+saved items replace the items of `gallery_media.yml` on the next page load.
+Set `false` to always show the items of `gallery_media.yml`.
+
+|`mergeMode`
+|false
+|How *Import* works: `false` replaces all items, `true` adds only the items
+that are not in the gallery yet.
+
+|`reloadOnClear`
+|true
+|After *Clear Gallery* the page is reloaded, so the gallery is built from
+`gallery_media.yml` again.
+
+|`addClasses`
+|[]
+|CSS classes given to items that are added by the editor. A gallery with
+lightGallery (`lightbox.type: lg`) needs `[lg-item]` here, so the new items
+open in the lightbox. PhotoSwipe galleries need nothing.
+
+|`preload`
+|false
+|JSON item files that are loaded into the gallery on every page load. Use
+a single file name or a list. Works only for a gallery whose `images` list
+in `gallery_media.yml` is *empty*. Items are never loaded twice, and items
+the visitor added are kept.
+
+|`preloadUrlBase`
+|/assets/data/apps/ +
+xGallery/playlists/ +
+lists
+|The folder of the preload files. File names that start with `/` or
+`http(s)://` are used as they are.
+
+|===
+
+[TIP]
+====
+The easiest way to create a preload file: build the gallery in the browser
+with the editor, press *Export Gallery*, and save the downloaded file into
+the preload folder.
+====
+
+
+[role="mt-5"]
+[[api-jg-properties--manage]]
+=== Manage bar settings (J1 extension)
+
+The `manage` block builds a *manage bar* above the gallery. The bar shows a
+title with the number of items, a button on the left that opens the *item
+list*, and a button on the right that opens the *editor*. While the list or
+the editor is open, the gallery itself is hidden. Press the button again,
+click the title, or press *Esc* to close it.
+
+The editor offers:
+
+* a *drop area* for image files, folders and image links,
+* a field to *paste* the link of one image,
+* a list of galleries on the server to *import*,
+* the buttons *Export Gallery*, *Import Gallery* and *Clear Gallery*
+  (Clear Gallery first downloads a backup file).
+
+[source, yaml]
+----
+manage:
+  enabled:          true
+  title:            My Photos
+  showItemTools:    true
+----
+
+==== Bar and screens
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`enabled`
+|false
+|Builds the manage bar, the item list and the editor.
+
+|`title`
+|null
+|The title in the bar. `null` shows the gallery `id`.
+
+|`showCount`
+|true
+|Adds the number of items to the title, for example `My Photos (12)`.
+
+|`showListButton`
+|true
+|Shows the left button (open or close the item list).
+
+|`editButton`
+|true
+|Shows the right button (open or close the editor).
+
+|`listDeleteButton`
+|true
+|Shows a remove button in every row of the item list. It removes the item
+at once, without asking.
+
+|`listSource`
+|auto
+|Where the item list (and the number in the title) comes from. `auto` = the
+saved items, or the items on the page while nothing is saved yet. `store` =
+saved items only. `dom` = items on the page only.
+
+|`manageScreenHeight`
+|535px
+|The height of the item list and the editor. A number means pixels; you may
+also write units like `px`, `rem`, `em` or `vh` (for example `60vh`).
+Percent values are not supported. Longer content scrolls.
+
+|`listUrl`
+|index.json
+|The index file of the galleries offered by the *import* list of the editor.
+A plain file name is looked up in `listUrlBase`. `false` = no import list.
+
+|`listUrlBase`
+|/assets/data/apps/ +
+xGallery/playlists/ +
+lists
+|The folder of the index file and of the gallery files it names.
+
+|`icons`
+|{}
+|Replaces the four bar icons by name: `playlist-show`, `playlist-hide`,
+`playlist-edit`, `playlist-edit-close`. By default the icons of the J1
+xVideo are used.
+
+|===
+
+==== Item tools and dialogs
+
+Every item can be *rated* (1 to 5 stars), *edited* (category, title,
+description, info link, image or video link, thumbnail or poster, issue
+date, tags) and *removed*. The buttons for this are shown in the rows of the
+item list and -- when `showItemTools` is `true` -- as small round buttons on
+every tile (on mouse over; always visible on touch devices). A new title is
+shown as the caption of the tile.
+
+For *video* items the edit dialog shows *Video Link*, *Poster Image* and
+*Video Size* (for example `1280-720`) instead of the image fields.
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`showItemTools`
+|false
+|Shows the rate, edit and remove buttons on every tile of the gallery.
+
+|`itemRating`
+|true
+|Offers the *Set Media Rating* dialog (star button).
+
+|`itemEdit`
+|true
+|Offers the *Edit Media Settings* dialog (edit button).
+
+|`itemDelete`
+|true
+|Offers the remove button on the tiles.
+
+|`itemDeleteConfirm`
+|true
+|Asks before an item is removed (dialog *Remove Media Item*). `false`
+removes at once.
+
+|`categories`
+|null
+|The choices of the *Category* list for images. `null` = a built-in list
+(Animals, Architecture, Art, Events, Family, Food, Landscape, Nature, People,
+Sports, Technology, Travel, Vehicles).
+
+|`videoCategories`
+|null
+|The same for video items. `null` = a built-in list (Animation, Comedy,
+Concert, Documentary, Education, Events, Family, Gaming, Movies, Music,
+Nature, News, Sports, Technology, Travel).
+
+|===
+
+[NOTE]
+====
+Rating, editing or removing an item marks the saved items as *changed by
+the visitor*. With `storage.autoRestore: true` (the default) the saved items
+are shown from the next page load on. *Clear Gallery* in the editor brings
+back the items of `gallery_media.yml`.
+====
+
+==== Drop area
+
+The drop area at the top of the editor adds many images at once. You can
+drop image *files*, whole *folders*, or image *links* dragged from another
+browser tab. The *browse ...* button opens a file picker instead.
+
+A browser never tells a web page where a dropped file lives on your disk. So
+J1 *maps* a dropped file by its name to an address on your web server:
+
+----
+<image_base_url>/<dropBasePath>/<file>
+<image_base_url>/<dropBasePath>/<folder>/<file>     (a whole folder dropped)
+----
+
+J1 then tries to load every address. Only images the server really delivers
+are added; the others are reported as "not found" below the drop area. In
+short: copy the image files into that folder on the server *first*, then
+drop them.
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`dropArea`
+|true
+|Shows the drop area in the editor.
+
+|`dropBasePath`
+|null
+|An optional *sub folder* below `image_base_url` for dropped files, for
+example `sets/summer`. `null` = the files are in `image_base_url` itself.
+`false` = local files are not mapped (only links can be dropped).
+
+|`dropKeepFolders`
+|true
+|When a folder is dropped, its name becomes part of the address.
+
+|`dropMaxFiles`
+|100
+|The maximum number of images per drop. `0` = no limit.
+
+|`dropFallback`
+|none
+|What happens to a file that is *not* found on the server. `none` = skip
+it. `dataUrl` = store the image itself inside the saved items (only for
+small images: the browser storage holds about 5 MB per site).
+
+|`dropMaxDataUrlSize`
+|100000
+|The largest file (in bytes) that `dataUrl` may store.
+
+|`dropCloseOnSuccess`
+|true
+|Closes the editor after a drop that added items without errors.
+
+|`dropSettingsMenu`
+|false
+|Shows a menu button (three dots) in the drop area. The menu lets you change
+`image_base_url` and `dropBasePath` for this gallery *while the page is
+open*, without editing the YAML files. *Reset* in the menu returns to the
+YAML values.
+
+|`dropSettingsPersist`
+|true
+|Remembers the values of that menu in the browser (key
+`jg_dropbase_<id>`) for the next visit.
+
+|===
+
+
+[role="mt-5"]
+[[api-jg-properties--search]]
+=== Search settings (J1 extension)
+
+The `search` block adds a *search field* and a *sort list* above the gallery
+(below the manage bar, when there is one). Only the matching items are
+shown. The search looks at the title, description, category, tags, type,
+caption and alt text of every item. Several words must *all* match; words in
+quotes, like `"New York"`, are searched together. The search bar is hidden
+while the editor is open.
+
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Key |Default |Description
+
+|`enabled`
+|false
+|Shows the search bar. It works for every gallery, also without the manage
+bar.
+
+|`placeholder`
+|(help text)
+|The gray help text inside the empty search field.
+
+|`sort`
+|true
+|Shows the sort list.
+
+|`sortOptions`
+|null
+|Which sort choices are offered, and in which order. `null` = all of them.
+The choices are: `none` (original order), `addDate`, `addDateAsc`,
+`issueDate`, `issueDateAsc`, `title`, `category`, `description`, `rating`,
+`type`.
+
+|`defaultSort`
+|none
+|The sort order on the first page load.
+
+|`rememberSort`
+|true
+|Remembers the chosen sort order in the browser for the next visit. The
+search text is *not* remembered.
+
+|`showCount`
+|true
+|Shows "n items found" while a search is active.
+
+|`debounce`
+|300
+|How long (in milliseconds) to wait after the last key press before
+searching. *Enter* searches at once, *Esc* clears the search.
+
+|===
+
+[source, yaml]
+----
+search:
+  enabled:        true
+  sortOptions:    [ none, title, rating ]
+  defaultSort:    title
+----
+
+
+[role="mt-5"]
+[[api-jg-properties--item-files]]
+=== Item file format (J1 extension)
+
+*Export Gallery*, *Import Gallery*, `storage.preload` and the import list of
+the editor all use the same JSON format. A file is either a plain list of
+items, or an object with an `items` list (this is what *Export Gallery*
+writes):
+
+[source, json]
+----
+{
+  "meta_data": { "galleryId": "myGallery", "version": 1 },
+  "items": [
+    {
+      "href":        "/assets/image/my_gallery/photo_1.jpg",
+      "thumb":       "/assets/image/my_gallery/photo_1.jpg",
+      "alt":         "My first photo",
+      "width":       1920,
+      "height":      1280,
+      "title":       "Sunset",
+      "category":    "Landscape",
+      "rating":      4,
+      "tags":        [ "sun", "sea" ]
+    }
+  ]
+}
+----
+
+Only `href` is really needed; `thumb` defaults to `href`. Give `width` and
+`height` whenever you can -- the layout needs the shape of the image.
+
+The *index file* of the import list (`listUrl`) is a plain list of names and
+files:
+
+[source, json]
+----
+[
+  { "name": "Mega Cities", "file": "mega-cities.json" },
+  { "name": "Old Times",   "file": "old-times.json" }
+]
+----

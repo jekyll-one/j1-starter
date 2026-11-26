@@ -1,0 +1,461 @@
+[role="mt-5"]
+[[xVideo-playlists]]
+== Playlists and media items
+
+A playlist is simply a *list of items*, and each item is a small block of
+information about one audio file, one video file, or one YouTube video.
+
+[role="mt-4"]
+[[playlist-item-fields]]
+=== Media item fields
+
+When you write a playlist file by hand, or read one that was exported, this is
+the shape of each item. Only `videoId` is truly required; every other field
+has a sensible default and can be left out.
+
+[role="mt-3"]
+==== Identity and description
+
+// Claude - J1 xVideo manual #2
+// Original (deprecated, preserved for reference):
+////
+lorem:sentences[5]
+////
+These fields say *what* an item is. `videoId` is the key the module works
+with: it looks an item up by this id, and an id that is already in the list
+is never added a second time. The other fields are the text a viewer reads
+in the playlist -- and, except for the id itself, the text the search box
+looks through. See <<playlist-search>>.
+
+.Identity and description
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Field |Type |Description
+
+|`videoId`
+|text
+|*Required.* A unique id for this item. For YouTube this is usually the
+video's id; for native audio and video any unique string works.
+
+|`title`
+|text
+|The title, shown in the playlist and in the player header while the item
+plays.
+
+|`author`
+|text
+|The channel, artist or author name.
+
+|`description`
+|text
+|A longer description. It is searchable.
+
+|`category`
+|text
+|A category label used for grouping and search.
+
+|`tags`
+|list
+|A list of tag words, for example `[ music, live ]`.
+
+|===
+
+[role="mt-3"]
+==== Where the media lives
+
+// Claude - J1 xVideo manual #2
+// Original (deprecated, preserved for reference):
+////
+lorem:sentences[5]
+////
+These fields tell the player *where* the media is and what kind of media it
+is. For a native `mp3` or `mp4` you put the address of the file in `src`; for
+a YouTube video you leave `src` empty and give the YouTube address in
+`videoLink`. If you leave `type` out, the item is treated as `video/mp4`, and
+if you leave `videoLink` out, the module falls back to the value of `src`.
+
+.Where the media lives
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Field |Type |Description
+
+|`type`
+|text
+|The media's MIME type, for example `audio/mpeg`, `video/mp4` or
+`video/youtube`. Defaults to `video/mp4`.
+
+|`src`
+|text
+|The address of the native audio or video file. Leave empty for YouTube
+items.
+
+|`videoLink`
+|text
+|The canonical link. For YouTube this is the YouTube URL; for native media it
+is usually the same as `src`.
+
+|`infoLink`
+|text
+|An optional link to a page with more information.
+
+|`poster`
+|text
+|The preview image URL. For YouTube it is filled in automatically; for native
+media it can be generated (see <<feature-poster>>).
+
+|===
+
+[role="mt-3"]
+==== Timing and playback
+
+// Claude - J1 xVideo manual #2
+// Original (deprecated, preserved for reference):
+////
+lorem:sentences[5]
+////
+These fields control *when* an item starts, when it stops, and how the sound
+comes in. Every one of them may be left out: `duration` is measured the first
+time the item plays, `lastPosition` is written by the player itself, and an
+empty `startAt`, `endAt` or `audioFadeIn` simply means "no opinion" -- the
+YAML setting of the player then applies. Times are written as `hh:mm:ss`, and
+a value set here on the item always wins over the YAML setting.
+
+.Timing and playback
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Field |Type |Description
+
+|`duration`
+|number
+|The length of the media in seconds. If it is missing or wrong, the module
+measures it the next time the item plays.
+
+|`startAt`
+|text
+|Start playback at this point instead of at the beginning, for example
+`00:01:30`. See <<feature-playback-window>>.
+
+|`endAt`
+|text
+|Stop playback at this point, for example `00:04:45`. See
+<<feature-playback-window>>.
+
+|`audioFadeIn`
+|text
+|Fade the sound in when the item starts: `default`, `slow`, `slower`,
+`slowest`, or `off`. See <<feature-fade-in>>.
+
+|`lastPosition`
+|number
+|The second the viewer last stopped at, so playback can resume there. Set
+automatically.
+
+|===
+
+[role="mt-3"]
+==== Dates, series and rating
+
+// Claude - J1 xVideo manual #2
+// Original (deprecated, preserved for reference):
+////
+lorem:sentences[5]
+////
+These fields place an item in time and in a series, and they are what the
+sort control and the expiry check work on. Dates are stored as `YYYY-MM-DD`;
+a date written in another form is converted for you. `series` and `episode`
+belong together -- as soon as *one* item of a list carries both, the whole
+list is sorted by episode automatically. `rating`, `watchDate` and
+`createDate` are normally written by the player, not by you.
+
+.Dates, series and rating
+[cols="3,2,7", options="header", width="100%", role="table-striped rtable"]
+|===
+|Field |Type |Description
+
+|`issueDate`
+|text
+|The publish date, normalised to `YYYY-MM-DD`.
+
+|`expiryDate`
+|text
+|The date access *ends*. An empty value means unlimited. See
+<<feature-expiry>>.
+
+|`episode`
+|number
+|An episode number, if the item is part of a series.
+
+|`series`
+|number
+|A series number.
+
+|`rating`
+|number
+|A star rating from `0` to `5`. The viewer can set this in the panel.
+
+|`watchDate`
+|text
+|When the item was last watched. Set automatically.
+
+|`createDate`
+|text
+|When the item was added. Set automatically.
+
+// Claude - J1 xVideo manual #2
+// Original (deprecated, preserved for reference):
+// |`creator`
+// |text
+// |Always `xVideo` for items the module creates itself.
+//
+// Corrected: both createEntry() and addEntry() store the literal string
+// 'videoPlayer' (player.js), and every record of a shipped playlist file
+// carries that value. Preserved as LINE comments, not as a //// block,
+// because the site sits inside a table (|=== ... |===).
+|`creator`
+|text
+|Always `videoPlayer` for items the module creates itself. The name is kept
+from the module's former name (_VideoPlayer_) so that playlist files written
+by earlier versions stay valid.
+
+|===
+
+[NOTE]
+====
+Older playlist files stay valid. When a file is read, every missing field is
+filled in with its default, so a file written before `expiryDate`, `startAt`,
+`endAt` or `audioFadeIn` existed keeps working exactly as before.
+====
+
+
+[role="mt-4"]
+[[playlist-files]]
+=== Playlist files
+
+Ready-made playlist files are ordinary `.json` files kept in the folder set by
+`playlist_url_base` (by default
+`/assets/data/apps/xVideo/playlists`). A single item looks like this:
+
+[source, json, role="noclip"]
+----
+{
+  "videoId":     "abcXYZ12345",
+  "title":       "Tiny Desk Concert",
+  "author":      "NPR Music",
+  "description": "A short live set recorded at the office.",
+  "category":    "music",
+  "tags":        [ "live", "acoustic" ],
+  "type":        "video/youtube",
+  "videoLink":   "https://www.youtube.com/watch?v=abcXYZ12345",
+  "poster":      "",
+  "duration":    920,
+  "rating":      0
+}
+----
+
+
+[NOTE]
+====
+A playlist file may be either a plain *array* of items
+(`[ { ... }, { ... } ]`) or an object with a `playlist` key
+(`{ "playlist": [ { ... } ] }`). The module reads both shapes.
+====
+
+A playlist file mixing one YouTube video, one native video and one audio
+track:
+
+[source, json, role="noclip"]
+----
+[
+  {
+    "videoId":   "abcXYZ12345",
+    "title":     "Live at the Tiny Desk",
+    "author":    "NPR Music",
+    "type":      "video/youtube",
+    "videoLink": "https://www.youtube.com/watch?v=abcXYZ12345",
+    "duration":  920
+  },
+  {
+    "videoId":   "promo-clip-01",
+    "title":     "Product Tour",
+    "author":    "Our Team",
+    "type":      "video/mp4",
+    "src":       "/assets/video/product-tour.mp4",
+    "videoLink": "/assets/video/product-tour.mp4",
+    "duration":  140
+  },
+  {
+    "videoId":   "podcast-ep-07",
+    "title":     "Episode 7 - Static Sites",
+    "author":    "Our Team",
+    "type":      "audio/mpeg",
+    "src":       "/assets/audio/podcast-07.mp3",
+    "videoLink": "/assets/audio/podcast-07.mp3",
+    "poster":    "/assets/image/podcast/cover-07.jpg",
+    "series":    1,
+    "episode":   7,
+    "duration":  2410
+  }
+]
+----
+
+[TIP]
+====
+The easiest way to create a playlist file is to build the list in the browser
+-- add items with the edit panel -- and then use *Export Playlist*. The
+exported file can be dropped straight into your `playlist_url_base` folder and
+referenced from a `preload` list.
+====
+
+
+[role="mt-4"]
+[[playlist-preloading]]
+=== Preloading a playlist
+
+To have a player load one or several playlist files on page load, list the
+file names under that player's `playlist.preload` key:
+
+[source, yaml, role="noclip"]
+----
+playlist:
+  preload:                              [ tinydesk-concerts.json ]
+----
+
+How a name is resolved:
+
+.Playlist preloading
+[cols="4,8", options="header", width="100%", role="table-striped rtable"]
+|===
+|Value |Resolved to
+
+|`tinydesk-concerts.json`
+|A short file name is looked up in `playlist_url_base`.
+
+|`/assets/data/my-lists/rock.json`
+|A path starting with `/` is used as it is.
+
+|`https://example.com/lists/rock.json`
+|A full web address is used as it is.
+
+|===
+
+[IMPORTANT]
+====
+Preloading is *safe to repeat*. On every page load the module *merges* the
+file into the player's playlist: it adds items that are not there yet and
+leaves everything else -- including the viewer's own additions, ratings and
+stop positions -- untouched. Nothing is ever duplicated or overwritten. This
+is why it is safe to keep a `preload` list in your configuration permanently.
+====
+
+Preloading only *fills* the list; it does not start playing on its own. On a
+first visit the module loads the *first* item into the player in the paused
+state as soon as the preload has arrived, so the viewer sees a poster instead
+of an empty box. On later visits the first stored item is loaded the same way.
+
+
+[role="mt-4"]
+[[playlist-search]]
+=== Searching
+
+The search box above the playlist filters the list as you type. The search
+runs over an *index* the module builds from the playlist, so it is fast even
+for long lists.
+
+These fields are searched, in order of importance:
+
+.Searching
+[cols="4,3,5", options="header", width="100%", role="table-striped rtable"]
+|===
+|Field |Weight |Note
+
+|`title`
+|10
+|The strongest match.
+
+|`author`
+|5
+|Channel or artist name.
+
+|`category`, `tags`
+|3
+|Grouping labels.
+
+|`description`
+|2
+|Free text.
+
+|`infoLink`, `videoLink`, `issueDate`, `type`
+|1
+|Searched, but not boosted.
+
+|===
+
+The index is rebuilt automatically whenever the playlist changes -- after an
+import, an edit, a delete, or a preload.
+
+
+[role="mt-4"]
+[[playlist-sorting]]
+=== Sorting
+
+The sort control offers the following orders:
+
+.Sort control
+[cols="4,8", options="header", width="100%", role="table-striped rtable"]
+|===
+|Option |Sorts by
+
+|`Date (newest)` / `Date (oldest)`
+|When the item was last watched.
+
+|`Issue Date (newest)` / `Issue Date (oldest)`
+|The publish date of the item.
+
+|`Duration (longest)` / `Duration (shortest)`
+|The length of the item.
+
+|`Title`
+|The title, A to Z.
+
+|`Author`
+|The author or channel, A to Z.
+
+|`Category`
+|The category label.
+
+|`Description`
+|The description text.
+
+|`Rating`
+|The star rating, best first.
+
+|`Episode`
+|The episode number. Useful for a series.
+
+|`Type`
+|The media type, so audio, video and YouTube items are grouped.
+
+|===
+
+[NOTE]
+====
+Both numbers are needed. A list that gives every item a `series` number but
+leaves `episode` at `0` would sort into a single bucket -- no visible order at
+all -- so for such a list the date order is used instead.
+====
+
+The module also picks a *sensible starting order* for you. As soon as *one*
+item of a list carries both a `series` and an `episode` number, the whole list
+is sorted by *episode* automatically; otherwise the most recently watched item
+comes first. As soon as the viewer picks an order by hand, that choice wins.
+
+[NOTE]
+====
+Sort options that cannot do anything useful are hidden. A list where nothing
+is rated offers no `Rating` option, and a list where no item carries a
+`series` number offers no `Episode` option.
+
+If the option a viewer picked earlier loses its data -- a `Rating` order on a
+list that no longer holds a rated item -- the list quietly falls back to the
+automatic starting order described above.
+====

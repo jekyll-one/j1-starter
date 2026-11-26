@@ -1,0 +1,98 @@
+[role="mt-4"]
+== Player Events
+
+Available events for VideoJS players a listener can be bound to.
+
+[role="mt-4"]
+[[player-event-ended]]
+=== ended
+
+Fired when video playback ends.
+
+[role="mt-4"]
+[[player-event-error]]
+=== error
+
+Fired when an error occurs.
+
+[role="mt-4"]
+[[player-event-loadstart]]
+=== loadstart
+
+Fired when the player starts to *load* a video. This is the first event
+of a new video, sent before any data has arrived.
+
+[role="mt-4"]
+[[player-event-loadeddata]]
+=== loadeddata
+
+Fired when the player has downloaded data at the current playback
+position.
+
+[role="mt-4"]
+[[player-event-loadedmetadata]]
+=== loadedmetadata
+
+Fired when the player has initial duration and dimension information.
+
+[role="mt-4"]
+[[player-event-ready]]
+=== ready
+
+Fired when the player is *ready to use*.
+
+[role="mt-4"]
+[[player-event-timeupdate]]
+=== timeupdate
+
+Fired when the current playback position has changed during *playback*.
+This is fired every *15-250 milliseconds*, depending on the playback
+technology in use.
+
+[role="mt-4"]
+[[player-event-useractive]]
+=== useractive
+
+Fired when the user is active, e.g. moves the mouse over the player.
+
+[role="mt-4"]
+[[player-event-userinactive]]
+=== userinactive
+
+Fired when the user is inactive, e.g. a short delay after the last mouse
+move or control interaction.
+
+[role="mt-4"]
+[[player-event-volumechange]]
+=== volumechange
+
+Fired when the volume changes.
+
+
+[role="mt-5"]
+[[playlist-events]]
+== Playlist Events
+
+The events below are *not* part of the VideoJS core. They are sent by the
+*playlist* plugin (`videojs-playlist`) over the player object as soon as a
+player is driven by a playlist. The `nextPrevButtons` plugin listens to
+these events to enable or disable its buttons (see
+<<plugin-nextprevbuttons>>).
+
+[role="mt-4"]
+[[playlist-event-playlistitem]]
+=== playlistitem
+
+Fired when another item (video) of the playlist was selected.
+
+[role="mt-4"]
+[[playlist-event-playlistchange]]
+=== playlistchange
+
+Fired when the playlist was *replaced* by a new list of videos.
+
+[role="mt-4"]
+[[playlist-event-playlistsorted]]
+=== playlistsorted
+
+Fired when the *order* of the videos in the playlist was changed.

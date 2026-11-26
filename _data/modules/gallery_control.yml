@@ -48,7 +48,7 @@ settings:
       # ------------------------------------------------------------------------
       # GALLERY settings
       #
-      id:                               galleryManager
+      id:                               galleryCreator
       type:                             image
       image_base_url:                   /assets/image                           # http://localhost:11000
 
@@ -64,7 +64,7 @@ settings:
       #
       manage:
         enabled:                        true
-        title:                          Gallery Manager
+        title:                          Gallery Creator
         showItemTools:                  true
         dropSettingsMenu:               true
         dropBasePath:                   module/gallery
@@ -112,7 +112,7 @@ settings:
         preload:                        false                                   # jgMegaCities.json
 
       manage:
-        enabled:                        false                                   # opt-in (default: false)
+        enabled:                        false                                    # opt-in (default: false)
         title:                          Mega Cities                             # header title (default: gallery id)
         dropSettingsMenu:               true                                    # toggle menu (top right) to change image_base_url|dropBasePath at runtime
         dropBasePath:                   none
@@ -123,14 +123,14 @@ settings:
       lightbox:
         type:                           ps                                      # ps | lb | lg
 
-      lightGallery:
-        plugins:                        lgFullscreen, lgRotate, lgThumbnail, lgZoom
+      # lightGallery:
+      #   plugins:                        lgFullscreen, lgRotate, lgThumbnail, lgZoom
 
-        options:
-          animateThumb:                 false                                   # override (default: true)
-          addClass:                     lg-uno-thumbnails                       # customized thumbnails
-          appendThumbnailsTo:           .lg-outer                               # required for customized thumbnails
-          allowMediaOverlap:            true                                    # required for customized thumbnails
+      #   options:
+      #     animateThumb:                 false                                   # override (default: true)
+      #     addClass:                     lg-uno-thumbnails                       # customized thumbnails
+      #     appendThumbnailsTo:           .lg-outer                               # required for customized thumbnails
+      #     allowMediaOverlap:            true                                    # required for customized thumbnails
 
       # ------------------------------------------------------------------------
       # CSS filter options
@@ -140,16 +140,16 @@ settings:
 
 
     # ==========================================================================
-    # Video Galleries over lightGallery (lg)
+    # Video Galleries
     # --------------------------------------------------------------------------
 
     # --------------------------------------------------------------------------
-    # HTML5 VIDEO (jg_video_html5)
+    # HTML5 VIDEO (jgVideoHTMLPs)
     #
     - gallery:
       enabled:                          true
 
-      id:                               jg_video_html5
+      id:                               jgVideoHTMLPs
       type:                             video
       video:                            html5
       video_base_path:                  /assets/video/html5
@@ -162,6 +162,57 @@ settings:
       gallery_options:
         rowHeight:                      250                                     # override (default: 150)
         gutters:                        3                                       # override (default: 1)
+
+      # ------------------------------------------------------------------------
+      # LIGHTBOX settings
+      #
+      lightbox:
+        type:                           ps                                      # ps | lb | lg
+
+      # ------------------------------------------------------------------------
+      # PhotoSwipe settings
+      #
+      photoswipe:
+
+        plugin:
+          fullscreen:                   false                                   # per-gallery opt-in|out (site-wide default: defaults/photoswipe.yml)
+          caption:                      true                                    # per-gallery opt-in|out (site-wide default: defaults/photoswipe.yml)
+
+        # captionOptions:
+        #   type:                       below
+        #   portraitPadding:            50
+
+        # fullscreenOptions:
+        #   enabled:                    true
+        #   fullscreenTitle:            Toggle fullscreen
+        #   fullscreenOnDoubleTap:      false                                   # opt-in (default: false)
+        #   doubleClickDelay:           300                                     # ms, 0..2000 (default: 300)
+
+        videoOptions:
+          enabled:                      true                                    # opt-in (default: false)
+
+          autoplay:                     startOnFirst                            # restated (default: startOnFirst)
+
+          videoAttributes:
+            muted:                      false                                   # override (default: '' = muted)
+
+          videojs:
+            plugins:
+              skipButtons:
+                options:
+                  forward:              5                                       # override (default: 15)
+                  backward:             5                                       # override (default: 15)
+
+              zoomButtons:
+                enabled:                true                                    # restated (default: true)
+
+              videoFilters:
+                enabled:                true                                    # net-new (plugin not active by default)
+                options:
+                  persist:
+                    scope:              player                                  # override (default: page)
+                    key:                jgVideoHTMLPs                     # override (default: player id)
+
 
       # ------------------------------------------------------------------------
       # Lightbox|lightGallery settings
@@ -203,19 +254,15 @@ settings:
         brightness:                     1                                       # override (default: 0.4)
 
     # --------------------------------------------------------------------------
-    # HTML5 VIDEO over PhotoSwipe (jg_video_html5_pswp)
+    # YOUTUBE VIDEO over PhotoSwipe (jgVideoYoutubePs)
     #
     - gallery:
       enabled:                          true
 
-      id:                               jg_video_html5_pswp
+      id:                               jgVideoYoutubePs
       type:                             video
-      video:                            html5
-      video_base_path:                  /assets/video/html5
-      image_base_url:                   /assets/video/poster/html5
-      thumb_base_path:                  /assets/video/poster/html5
-
-      # image_base_url:                 http://localhost:11000
+      video:                            youtube
+      image_base_path:                  //img.youtube.com/vi
 
       # ------------------------------------------------------------------------
       # STORAGE settings
@@ -231,13 +278,6 @@ settings:
         enabled:                        false
         title:                          Local Video
         showItemTools:                  true
-
-        # listSource:                   auto                                    # default: auto (store | dom)
-        # videoCategories:              [Animation, Movies, Music]              # default: null (built-in video list)
-        # dropSettingsMenu:             true                                    # default: true
-        # dropSettingsPersist:          true                                    # default: true
-        # itemDelete:                   true                                    # default: true
-        # itemDeleteConfirm:            true                                    # default: true (ask before removing)
         dropSettingsMenu:               true                                    # toggle menu (top right) to change image_base_url|dropBasePath at runtime
 
         dropBasePath:                                                           # relative to image_base_url
@@ -297,7 +337,7 @@ settings:
                 options:
                   persist:
                     scope:              player                                  # override (default: page)
-                    key:                jg_video_html5_pswp                     # override (default: player id)
+                    key:                jgVideoHTMLPs                     # override (default: player id)
 
       # ------------------------------------------------------------------------
       # CSS filter options

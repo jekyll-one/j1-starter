@@ -1,0 +1,135 @@
+---
+title:                                  xVideo
+title_extention:                        User Guide
+tagline:                                User Guide
+
+date:                                   2026-08-22
+last_modified:                          2026-11-25
+
+description: >
+                                        J1 xVideo is a complete player engine
+                                        for the J1 Template built on top
+                                        of VideoJS. It plays native audio (mp3),
+                                        native video (mp4) and YouTube videos,
+                                        and manages one playlist per player.
+                                        You set everything up in simple YAML
+                                        files - no scripting knowledge is
+                                        needed for normal use.
+keywords: >
+                                        open source, free, template, jekyll, jekyllone, web,
+                                        sites, static, jamstack, bootstrap, html, html5,
+                                        audio, video, mp3, mp4, videojs, youtube, playlist,
+                                        xVideo, video, player
+
+categories:                             [ Manual ]
+tags:                                   [ Module, xVideo, VideoJS ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-user-guide.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+personalization:                        true
+permalink:                              /pages/public/manual/modules/xVideo/user_guide/
+
+resources:                              [ xVideo, videojs ]
+resource_options:
+  - toccer:
+      collapseDepth:                    2
+  - attic:
+      opacity:                          .5
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/module/attic/1920x1280/j1-user-guide.jpg
+          alt:                          AI Modified
+          badge:
+            type:                       ai
+            author:                     AI Modified
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Set (local) page attributes here
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+:time-value--string:                    30-60
+:time-unit--string:                     Minutes
+:time-todo--description:                to read
+
+
+//  Load Liquid procedures
+// -----------------------------------------------------------------------------
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{%endcapture%}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// See: https://videojs.com/
+// See: https://github.com/videojs/videojs-playlist
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xVideo (formerly: VideoPlayer) is a complete player engine built on
+top of _VideoJS_. It gives every audio and video on your site the same
+good-looking, skinnable player, and it adds a full *playlist* on top: a
+searchable, sortable list of media items that the viewer can play, rate, and
+continue from where they left off. It plays native *audio* files (`mp3`) and
+two kinds of *video*: native videos (`mp4`) and *YouTube* videos.
+
+You do *not* need to write any JavaScript to use it. You describe your players
+in a few simple *YAML* files and J1 builds the HTML for you. You can put
+*multiple players on one page*, and each one keeps its own separate playlist
+and its own settings.
+
+[role="mb-4"]
+mdi:clock-time-five-outline[24px, md-gray mt-4 mb-5 mr-2]
+*{time-value--string}* {time-unit--string} {time-todo--description}
+
+[NOTE]
+====
+xVideo is built on the *VideoJS* module of the J1 Template. Everything
+the player engine itself can do -- options, components, methods, events and
+plugins -- is described in the manual
+link:/pages/public/manual/integrations/videojs/vjs8_api/[VideoJS V8, {browser-window--new}].
+This manual describes the *xVideo module*: how it is configured, what a
+playlist is, and what the viewer sees on the page.
+====
+
+// Include sub-documents
+// -----------------------------------------------------------------------------
+
+////
+--------------------------------------------------------------------------------
+
+Sub-documents:
+
+  000_xVideo_intro.asciidoc          Overview
+  100_xVideo_configuration.asciidoc  Configuration (YAML)
+  110_xVideo_playlists.asciidoc      Playlists and media items
+  120_xVideo_features.asciidoc       Playback features
+  130_xVideo_ui.asciidoc             The player on the page
+  140_xVideo_methods.asciidoc        Methods (JavaScript API)
+  150_xVideo_notes.asciidoc          Notes, styles and examples
+
+--------------------------------------------------------------------------------
+////
+
+include::{documentdir}/000_xVideo_intro.asciidoc[]
+include::{documentdir}/100_xVideo_configuration.asciidoc[]
+include::{documentdir}/110_xVideo_playlists.asciidoc[]
+include::{documentdir}/120_xVideo_features.asciidoc[]
+include::{documentdir}/130_xVideo_ui.asciidoc[]
+include::{documentdir}/140_xVideo_methods.asciidoc[]
+include::{documentdir}/150_xVideo_notes.asciidoc[]
+

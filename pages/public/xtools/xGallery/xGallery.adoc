@@ -1,0 +1,120 @@
+---
+title:                                  xGallery
+title_extention:                        Cross Gallery
+tagline:                                Cross Gallery
+
+date:                                   2026-10-14
+last_modified:                          2026-11-22
+
+description: >
+                                        The xGallery module arranges images in
+                                        evenly aligned rows as a block. Each row in
+                                        such a block has the same height, but the
+                                        images inside it can have different widths.
+
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap
+
+categories:                             [ Tools ]
+tags:                                   [ xGallery ]
+
+image:
+  path:                                 /assets/image/module/attic/1920x1280/j1-user-guide.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             true
+permalink:                              /pages/public/xtools/xGallery/creator/
+
+resources:                              [
+                                          gallery, photoswipejs,
+                                          xVideo, videojs
+                                        ]
+resource_options:
+  - toccer:
+      collapseDepth:                    3
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          /assets/image/page/skipad/skipad-promo.0.jpg
+          alt:                          AI Generated
+          badge:
+            type:                       ai
+            author:                     AI Generated
+            href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-show.svg
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xGallery organizes images into evenly aligned rows. Each row has the same
+height, but the images within each row can have different widths.
+This layout style (masonry) is similar to what you see on photo sites like
+Flickr or Google Photos.
+
+[role="mb-4"]
+The photos you take are usually a mix of *landscape* and *portrait*
+orientations. A simple grid would have to crop them or leave gaps.
+J1 xGallery solves this by keeping each image in its original
+shape and adjusting the widths so every row fills the page neatly.
+
+
+== Creator Instance
+
+A creator instance of xGallery lets you create, load, and edit galleries
+with all available features. Usually, you set up *only one xGallery creator*
+(read-write instance) per website to handle playlist management.
+
+The Creator starts out empty. Everything you add appears in the browser and
+stays there using the browser’s localStorage, not in the site’s YAML files.
+This makes it a good place to try out the module without  changing any files.
+
+.Viewer instances
+[NOTE]
+====
+In contrast, all other xGallery instances are set up as read-only viewers.
+They can play gallery sources but cannot make any changes.
+====
+
+[role="mt-4"]
+.Creator Instance
+xGallery::galleryCreator[]
+
+
+// Include sub-documents
+// -----------------------------------------------------------------------------
+include::{documentdir}/100_setup_summary.asciidoc[]
+// include::{documentdir}/200_setup_guide.asciidoc[]
+

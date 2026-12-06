@@ -118,3 +118,8 @@ xGallery::galleryCreator[]
 include::{documentdir}/100_setup_summary.asciidoc[]
 // include::{documentdir}/200_setup_guide.asciidoc[]
 
+
+++++
+<style>
+</style>
+++++

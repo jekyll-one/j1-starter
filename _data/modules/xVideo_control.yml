@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # ~/_data/modules/xVideo_control.yml
-# User (control) configuration settings for the module J1 xplayer
+# User (control) configuration settings for the module J1 xVideo (Cross Video)
 # to setup per-player configuration options
 #
 # Product/Info:
@@ -16,9 +16,9 @@
 # Description
 #
 description:
-  title:                                J1 xPlayer
+  title:                                J1 xVideo
   scope:                                User control settings
-  location:                             _data/modules/xplayer_control.yml
+  location:                             _data/modules/xVideo_control.yml
 
 # ------------------------------------------------------------------------------
 # User control settings
@@ -458,14 +458,14 @@ settings:
             enabled:                    true
 
     # --------------------------------------------------------------------------
-    # Player 6 – Olivia Dean (Video)
+    # Player 6 – Olivia Dean (YouTube Video)
     #
     - player:
 
       # GENERAL settings
       #
       enabled:                          true
-      id:                               player_olivia_dean_video
+      id:                               OliviaDeanYoutube
       description:                      Olivia Dean - The Art Of Loving
 
       # PLAYLIST settings

@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # ~/_data/modules/xVideo.yml
-# User (global) configuration settings for the module J1 xplayer
+# User (global) configuration settings for the module J1 xVideo (Cross Video)
 # to setup settings for all players of your site.
 #
 # Product/Info:
@@ -16,15 +16,22 @@
 # Description
 #
 description:
-  title:                                J1 xPlayer
+  title:                                J1 xVideo
   scope:                                User global settings
-  location:                             _data/modules/xplayer.yml
+  location:                             _data/modules/xVideo.yml
 
 # ------------------------------------------------------------------------------
 # User global settings
 #
 settings:
-  enabled:                              false                                    # switching the module on
+  enabled:                              true                                    # switching the module on|off
+
+  # Dev-Tool: Monitor DOM changes for CSS styles to identify which
+  # JS component initiated CSS changes at runtime
+  #
+  style_monitor:
+    enabled:                            false                                   # switching the feature on|off
+    properties:                         [ background-color ]                    # [] = all
 
 # ------------------------------------------------------------------------------
 # END config

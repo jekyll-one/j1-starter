@@ -32,7 +32,7 @@ image:
 regenerate:                             false
 permalink:                              /pages/public/features/core_features/
 
-resources:                              [ lightbox, iconify ]
+resources:                              [ lightbox3, iconify ]
 resource_options:
   - toccer:
       collapseDepth:                    3
@@ -326,7 +326,7 @@ J1 sites are highly optimised. They aim for the best Google Lighthouse
 scores in performance, accessibility, best practices, and SEO — all in
 the green range.
 
-.Google Lighthouse Scores - Starter Web of version 2027.0.5
+.Google Lighthouse Scores - Starter Web of version 2027.0.6
 lightbox::images--google-lighthouse[ 1024, {data-images--google-lighthouse} ]
 
 [role="mt-5 mb-8"]

@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/defaults/gallery.yml (28)
-# Default configuration for the module J1 justifiedGallery
+# ~/_data/modules/defaults/xGallery.yml (29)
+# Default configuration for the module J1 xGallery
 #
 # Product/Info:
 # https://jekyll.one
@@ -15,17 +15,17 @@
 # Description
 #
 description:
-  title:                                Justified Gallery
+  title:                                xGallery
   scope:                                Default settings
-  location:                             _data/defaults/gallery.yml
+  location:                             _data/modules/defaults/xGallery.yml
 
 # ------------------------------------------------------------------------------
 # Move/Merge comments in the default config #1
-# This file is the ONE place where the J1 Gallery configuration is documented.
+# This file is the ONE place where the J1 xGallery configuration is documented.
 # The comments of the instance files
 #
-#   ~/_data/modules/gallery_control.yml   per-gallery configuration
-#   ~/_data/modules/gallery_media.yml     per-gallery media content
+#   ~/_data/modules/xGallery_control.yml   per-gallery configuration
+#   ~/_data/modules/xGallery_media.yml     per-gallery media content
 #
 # were moved here and consolidated: see the section "INSTANCE CONFIGURATION"
 # at the end of this file. The instance files keep their data, short trailing
@@ -39,8 +39,8 @@ description:
 # ------------------------------------------------------------------------------
 # Consolidated documentation of the two instance files, moved here from
 #
-#   ~/_data/modules/gallery_control.yml   (I)  per-gallery CONFIGURATION
-#   ~/_data/modules/gallery_media.yml     (M)  per-gallery MEDIA CONTENT
+#   ~/_data/modules/xGallery_control.yml   (I)  per-gallery CONFIGURATION
+#   ~/_data/modules/xGallery_media.yml     (M)  per-gallery MEDIA CONTENT
 #
 # Statements of the moved comments that had become wrong are corrected and
 # marked "CORRECTED"; open points are listed under "OPEN POINTS" at the end.
@@ -53,7 +53,7 @@ description:
 #    PhotoSwipeVideoPlugin plugin #4, Gallery modify drag-drop file
 #    calculation errors #1)
 #
-#   The former single file gallery.yml was split into a control file (I) and
+#   The former single file xGallery.yml was split into a control file (I) and
 #   a media file (M), modeled on the Masonry scaffold (masonry_control.yml,
 #   masonry_media.yml). Both use the same list structure
 #
@@ -172,14 +172,12 @@ description:
 # ------------------------------------------------------------------------------
 # 4. LIGHTBOX PER GALLERY (I)
 # ------------------------------------------------------------------------------
-#   lightbox.type     ps (PhotoSwipe) | lb | lg (lightGallery, default)
+#   lightbox.type     ps (PhotoSwipe) | lb (lightBox V3, default)
 #                     Only the override is stated; enabled: true inherits.
 #
 #   The PhotoSwipe and the lightGallery path read DIFFERENT subtrees. Keys of
 #   the other path are inert (merged, never serialised):
 #
-#     lightbox.type: lg   lightGallery.plugins|options|videojsOptions|
-#                         playerParams
 #     lightbox.type: ps   photoswipe.* -- serialised by gallery.html into the
 #                         container attributes data-pswp-video-options,
 #                         -fullscreen, -fullscreen-options, -caption,
@@ -209,13 +207,6 @@ description:
 #                                         net-new, button positions
 #     controlBar.zoomPlugin.showZoom|showMove|showRotate|gestureHandler
 #                                         net-new
-#   lightGallery.playerParams             net-new block for YouTube embeds:
-#                                         autoplay: 1 works only when muted
-#                                         (mute default = 1)
-#   lightGallery.options.addClass: lg-uno-thumbnails with
-#   appendThumbnailsTo: .lg-outer and allowMediaOverlap: true
-#                                         customized thumbnails (all three
-#                                         are required together)
 #
 # ------------------------------------------------------------------------------
 # 5. PHOTOSWIPE PER GALLERY (I)
@@ -289,7 +280,7 @@ description:
 #                                   CORRECTED: a note on jg_video_youtube_pswp
 #                                   claimed a gallery without fullscreenOptions
 #                                   "inherits the module-wide block of
-#                                   defaults/gallery.yml" with double tap ON.
+#                                   defaults/xGallery.yml" with double tap ON.
 #                                   This file states NO fullscreenOptions
 #                                   block, so nothing is inherited from here;
 #                                   the plugin defaults apply (double tap off).
@@ -320,6 +311,27 @@ description:
 #                                   and retries once, so the slide starts
 #                                   silently; read muted: false there as
 #                                   "un-muted where the browser permits it".
+#                                   xGallery, fix Photoswipe lightbox for
+#                                   (muted) video #1 -- CORRECTED: "REFUSED"
+#                                   was too strong. Chrome lets a top frame
+#                                   DELEGATE its (click) activation to an
+#                                   iframe that carries allow="autoplay",
+#                                   which the YouTube IFrame player does; a
+#                                   start with sound is then permitted. Most
+#                                   "refusals" seen so far were the probe
+#                                   timing out during the IFrame handshake
+#                                   and muting a permitted start. The probe
+#                                   now waits while the video loads (see
+#                                   autoplayProbeMaxWait) and mutes only a
+#                                   start that shows no progress.
+#     autoplayRestoreSound          true (default) | false. Unmute a muted
+#                                   FALLBACK start once it plays, if muted:
+#                                   false is configured; the browser's
+#                                   refusal re-mutes and resumes
+#                                   (xGallery, fix Photoswipe lightbox for
+#                                   (muted) video #2). Before this fix the key
+#                                   stated for xgVideoYoutube was read by
+#                                   nobody.
 #     preventDragOffset             56 for YouTube galleries (default 40):
 #                                   the YouTube control bar inside the iframe
 #                                   sits lower, a narrower strip lets a drag
@@ -427,6 +439,13 @@ description:
 #      the PhotoSwipe path; kept as disabled content.
 #   e) jg_video_youtube_pswp (M): the description of video 2 reads
 #      "Carpool Karaoke 2023" for a Tiny Desk Concert entry.
+#   xGallery, fix Photoswipe lightbox for (muted) video #2
+#   f) (I) xgVideoYoutube: videoFilters.options.persist.key is xgVideoHTML,
+#      so the YouTube gallery shares its stored filter values with the html5
+#      gallery. Inactive in practice (videoFilters skips the YouTube tech).
+#   g) (I) states id galleryCreator, (M) states id galleryManager: the
+#      ID-wise merge finds no media entry for the control entry. Harmless
+#      while the images key is empty, but the two ids should match.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -449,7 +468,7 @@ defaults:
   # a gallery is initialized by the JS adapter.
   #
   #   values:                           string
-  #   default:                          /assets/data/gallery
+  #   default:                          /assets/data/xGallery
   #
   # ----------------------------------------------------------------------------
   #
@@ -458,7 +477,7 @@ defaults:
   # ----------------------------------------------------------------------------
   # Global settings
   #
-  xhr_data_path:                        /assets/data/gallery
+  xhr_data_path:                        /assets/data/xGallery
   gallery_complete_timeout:             1000
 
   # ----------------------------------------------------------------------------
@@ -854,9 +873,9 @@ defaults:
   #
   filters:
     enabled:                            false
-    grayscale:                          1
-    contrast:                           0.8
-    brightness:                         0.4
+    grayscale:                          0
+    contrast:                           1
+    brightness:                         1
 
   # ----------------------------------------------------------------------------
   # justifiedGallery settings
@@ -870,7 +889,7 @@ defaults:
   #
   lightbox:
     enabled:                            true
-    type:                               lg                                      # ps | lb | lg
+    type:                               ps                                      # ps | lb
 
   # ----------------------------------------------------------------------------
   # PhotoSwipe settings
@@ -884,6 +903,22 @@ defaults:
   #   (<video muted>), which is the only spelling HTML accepts.
   #
   #   Remove it (or set `autoplay: false`) if videos should wait for a click.
+  #
+  #   xGallery, fix Photoswipe lightbox for (muted) video #1
+  #   CORRECTED. The paragraph above predates PhotoSwipeVideoPlugin #5 and #7
+  #   and no longer matches the shipped value below (`muted: false`):
+  #
+  #     muted: false   OMITS the attribute -> the first video of a session
+  #                    tries an UN-MUTED start. The click on the thumbnail is
+  #                    user activation, which Chrome, Edge and Firefox accept
+  #                    for sound. Where a browser still refuses (Safari, a
+  #                    page opened without a click, a YouTube frame without
+  #                    delegated autoplay), autoplayMutedFallback mutes and
+  #                    retries once.
+  #     muted: ''      writes <video muted>: always a SILENT start.
+  #
+  #   A video that started muted although `muted: false` is configured was
+  #   the defect of this fix; see autoplayProbeMaxWait below.
   #
   # videojs
   # ----------------------------------------------------------------------------
@@ -1034,6 +1069,60 @@ defaults:
   #     values:                         integer (ms)
   #     default:                        1200
   #
+  #   xGallery, fix Photoswipe lightbox for (muted) video #1
+  #   --------------------------------------------------------------------------
+  #   CORRECTED. The two paragraphs above describe a probe that produced the
+  #   defect "every video of xgVideoHTML and xgVideoYoutube starts MUTED":
+  #   the window counted from play(), i.e. from the moment the player was
+  #   built, and it ran for EVERY VideoJS slide. A start that was permitted
+  #   but needed longer than 1200 ms -- the YouTube handshake practically
+  #   always, an html5 file over a normal connection often -- was taken for
+  #   a refusal, muted and retried; the un-muted attempt then began to play
+  #   muted and the sound was never restored. `muted: false` below had no
+  #   effect on either gallery.
+  #
+  #   From this fix on (photoswipe-video-plugin.js):
+  #
+  #     html5 (Html5 tech)   NO timer. Only the browser's own refusal
+  #                          (NotAllowedError) triggers the muted retry, so a
+  #                          slow file starts WITH sound once loaded.
+  #     youtube              the clock starts when the IFrame player is ready;
+  #                          autoplayProbeTimeout is the INTERVAL of progress
+  #                          checks. While the video keeps loading the probe
+  #                          waits; only a check without progress mutes.
+  #
+  #   autoplayProbeMaxWait
+  #   --------------------------------------------------------------------------
+  #   NET-NEW. Ceiling of that progress-aware wait (silent techs only). Past
+  #   it the muted retry runs regardless. A value below autoplayProbeTimeout
+  #   is raised to it.
+  #
+  #     values:                         integer (ms)
+  #     default:                        8000
+  #
+  #   xGallery, fix Photoswipe lightbox for (muted) video #2
+  #   --------------------------------------------------------------------------
+  #   CORRECTED (youtube). The progress check above could not see a COLD
+  #   YouTube start: bufferedEnd (loaded fraction x duration) and currentTime
+  #   are both 0 until the video data of the IFrame player has arrived, so the
+  #   first check still read an accepted, loading start as refused and muted
+  #   it. Only the FIRST video of a session meets the probe (startOnFirst; all
+  #   others are started by the visitor's click), which is why exactly that
+  #   video of xgVideoYoutube played muted, whatever its index. The probe now
+  #   also reads the IFrame player state: BUFFERING = accepted, keep waiting.
+  #
+  #   autoplayRestoreSound
+  #   --------------------------------------------------------------------------
+  #   NET-NEW. After a muted fallback start that is PLAYING, unmute the player
+  #   when the configuration asked for sound (videoAttributes.muted: false).
+  #   A browser that refuses the sound (pauses the video or re-mutes it) gets
+  #   the muted start back at once; a pause by the visitor in that short
+  #   window is kept. No effect with `muted: ''`. `false` = a muted fallback
+  #   start stays muted until the visitor unmutes it (behaviour of fix #1).
+  #
+  #     values:                         boolean (false|true)
+  #     default:                        true
+  #
   # autoplay -- TWO NEW MODES
   # ----------------------------------------------------------------------------
   #   `autoplay` stops being a plain boolean. `true` still means what it always
@@ -1121,12 +1210,14 @@ defaults:
 
       autoplayMutedFallback:            true
       autoplayProbeTimeout:             1200
+      autoplayProbeMaxWait:             8000                                    # xGallery, fix Photoswipe lightbox for (muted) video #1
+      autoplayRestoreSound:             true                                    # xGallery, fix Photoswipe lightbox for (muted) video #2
 
       videoAttributes:
         controls:                       ''
         playsinline:                    ''
         preload:                        auto
-        muted:                          ''
+        muted:                          false                                   # default: '' = muted
 
       videojs:
         enabled:                        true
@@ -1176,60 +1267,6 @@ defaults:
               moveY:                    0
               rotate:                   0
               zoom:                     1
-
-  # ----------------------------------------------------------------------------
-  # lightGallery settings
-  #
-  lightGallery:
-    plugins:                            lgThumbnail, lgVideo
-
-    # --------------------------------------------------------------------------
-    # lightGallery options
-    #
-    options:
-      licenseKey:                       0000-0000-000-0000
-      download:                         false
-      alignThumbnails:                  left
-      animateThumb:                     true
-      autoplayFirstVideo:               true
-      videojs:                          false
-
-    # --------------------------------------------------------------------------
-    # VideoJS options
-    #
-    videojsOptions:
-      enabled:                          false
-
-      muted:                            false
-      preload:                          true
-
-      controls:                         true
-      controlBar:
-        playbackRates:                  [0.25, 0.5, 1, 1.5, 2]
-        remainingTimeDisplay:           true
-        pictureInPictureToggle:         false
-
-        volumePanel:
-          inline:                       false
-
-        hotkeysPlugin:
-          enabled:                      true
-          options:
-            volumeStep:                 0.2
-
-        skipButtonsPlugin:
-          enabled:                      true
-          options:
-            forward:                    15
-            backward:                   15
-
-        zoomPlugin:
-          enabled:                      true
-          options:
-            moveX:                      0
-            moveY:                      0
-            rotate:                     0
-            zoom:                       1
 
 # ------------------------------------------------------------------------------
 # END config

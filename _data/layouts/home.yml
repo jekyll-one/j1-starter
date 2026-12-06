@@ -234,7 +234,20 @@ lanes:
   #   the configuration for banners (banner.yml).
   #
   # ----------------------------------------------------------------------------
+
+  # ----------------------------------------------------------------------------
+  # CTA Teaser
+  #   Generate ad containers for Google Adsense on the 'home' page
   #
+  - lane:
+      enabled:                          false
+      id:                               cta
+      region:                           body-main
+      type:                             sync
+      base:                             _includes/custom
+      path:                             static
+      file:                             cta.html
+
   - lane:
       enabled:                          true
       id:                               banner_home_teaser

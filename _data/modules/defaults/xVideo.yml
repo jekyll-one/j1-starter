@@ -47,7 +47,7 @@ defaults:
   #
   # ----------------------------------------------------------------------------
   #
-  enabled:                              false
+  enabled:                              false                                   # switching the module on|off
   xhr_data_path:                        /assets/data/xVideo
   playlist_url_base:                    /assets/data/apps/xVideo/playlists/lists
 
@@ -59,6 +59,16 @@ defaults:
     on_pause:                           true
     same_page:                          false
     channel:                            j1.xVideo.crossPageSync
+
+  # Dev-Tool: Monitor DOM changes for CSS styles to identify which
+  # JS component initiated CSS changes at runtime
+  #
+  style_monitor:
+    enabled:                            false                                   # feature off by default
+    scope:                              auto                                    # players + module dialogs | all | CSS selector
+    properties:                         []                                      # [] = all
+    important_only:                     false
+    report_unchanged:                   false
 
   # AUDIO ONLY playback (YouTube entries only, see xVideo.yml for
   # the full note). Seeds the initial state of the title-bar switch of

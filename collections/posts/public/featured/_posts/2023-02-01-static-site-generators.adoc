@@ -22,7 +22,7 @@ fab_menu_id:                            open_toc
 comments:                               false
 regenerate:                             false
 
-resources:                              [ lightbox ]
+resources:                              [ lightbox3 ]
 resource_options:
   - attic:
       padding_top:                      630
@@ -138,7 +138,7 @@ static site generators used today.
 
 [role="mb-4"]
 Check the most popular site generators available at the
-{url-jamstack--generators}[Jamstack, {browser-window--new}]
+link:{url-jamstack--generators}[Jamstack, {browser-window--new}]
 site.
 
 .Top Ratings at Jamstack of October 2022

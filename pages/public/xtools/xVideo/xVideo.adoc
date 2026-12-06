@@ -26,7 +26,7 @@ image:
   width:                                1920
   height:                               1280
 
-regenerate:                             false
+regenerate:                             true
 permalink:                              /pages/public/xtools/xvideo/creator/
 
 resources:                              [
@@ -66,7 +66,7 @@ resource_options:
 
 // Attribute settings for section control
 //
-:xvideo-manual:                         /pages/public/manual/modules/xVideo/user_guide/
+:xvideo-manual:                         //jekyll.one/pages/public/manual/modules/xvideo/user_guide/
 
 // Images
 //
@@ -128,3 +128,8 @@ xVideo::xVideoCreator[role="mb-5"]
 // -----------------------------------------------------------------------------
 include::{documentdir}/100_setup_guide.asciidoc[]
 
+
+++++
+<style>
+</style>
+++++

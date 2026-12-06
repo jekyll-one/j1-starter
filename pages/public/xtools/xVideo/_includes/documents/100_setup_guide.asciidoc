@@ -28,13 +28,13 @@ everything else is taken from the file before it.
 |===
 |File |Use it for
 
-|`_data/modules/defaults/xVideo.yml`
+|`data/modules/defaults/xVideo.yml`
 |Reading only. Every setting with its default value and an explanation.
 
-|`_data/modules/xVideo.yml`
+|`data/modules/xVideo.yml`
 |Switching the module on, and settings for *all* players of your site.
 
-|`_data/modules/xVideo_control.yml`
+|`data/modules/xVideo_control.yml`
 |Your *players*: one entry per player.
 
 |===
@@ -50,7 +50,7 @@ all with a few lines of YAML.
 [role="mt-4"]
 === Step 1: Switch the module on
 
-In `_data/modules/xVideo.yml`:
+In *data/modules/xVideo.yml*
 
 [source, yaml, role="noclip"]
 ----
@@ -61,8 +61,8 @@ settings:
 [role="mt-4"]
 === Step 2: Create a player
 
-Add an entry to the `players` list in `_data/modules/xVideo_control.yml`.
-Choose a unique id -- letters, digits, `_` and `-` only.
+Add an entry to the players list in *data/modules/xVideo_control.yml*.
+Choose a unique id -- letters, digits, underscore and hyphen only.
 
 [source, yaml, role="noclip"]
 ----
@@ -84,9 +84,9 @@ settings:
 [role="mt-4"]
 === Step 3: Write a playlist file
 
-Save a file `my-first-list.json` in the playlist folder
-`/assets/data/apps/xVideo/playlists/lists`. Each item needs a unique
-`videoId` and the address of the media in `videoSrc`. Everything else is
+Save a file *my-first-list.json* in the playlist folder
+*/assets/data/apps/xVideo/playlists/lists*. Each item needs a unique
+*videoId* and the address of the media in *videoSrc*. Everything else is
 optional.
 
 [source, json, role="noclip"]
@@ -118,7 +118,7 @@ optional.
 [role="mt-4"]
 === Step 4: Put the player on a page
 
-On any AsciiDoc page, write the macro `xVideo::` followed by the player id:
+On any AsciiDoc page, write the macro *xVideo::* followed by the player id:
 
 [source, asciidoc, role="noclip"]
 ----
@@ -136,7 +136,7 @@ bar.
 [TIP]
 ====
 If you only see an empty box: check that the id in the macro is *exactly*
-the id in `xVideo_control.yml`, and that this player has `enabled: true`.
+the id in *xVideo_control.yml*, and that this player has *enabled: true*.
 The browser console names the missing player.
 ====
 
@@ -147,23 +147,23 @@ The browser console names the missing player.
 .Kinds of media
 [cols="3,5,4", options="header", width="100%", role="table-striped rtable"]
 |===
-|Kind |What to put into `videoSrc` |Good to know
+|Kind |What to put into videoSrc |Good to know
 
 |Audio
-|The address of an `mp3` file, for example `/assets/audio/song.mp3`.
-|Give it a `poster` (album cover). It stays on screen while the audio plays.
+|The address of an *mp3* file, for example */assets/audio/song.mp3*.
+|Give it a *poster* (album cover). It stays on screen while the audio plays.
 
 |Video
-|The address of an `mp4` file, for example `/assets/video/clip.mp4`.
+|The address of an *mp4* file, for example */assets/video/clip.mp4*.
 |Without a poster, xVideo grabs a frame from the video for you.
 
 |YouTube
-|A YouTube link, for example `https://youtu.be/abcXYZ12345`.
+|A YouTube link, for example *https://youtu.be/abcXYZ12345*.
 |The poster comes from YouTube. Can be played as *audio only*.
 
 |HLS stream
 |The address of an `.m3u8` file, for example
-`https://example.com/live/master.m3u8`.
+*https://example.com/live/master.m3u8*.
 |Live TV and long films. Offers a *quality menu* when switched on.
 
 |===
@@ -175,7 +175,7 @@ All four kinds can be mixed in one playlist.
 == Four ways to fill a playlist
 
 Preload a file::
-List one or more playlist files under `playlist.preload` of a player. They
+List one or more playlist files under *playlist.preload* of a player. They
 are loaded on every visit. This is *safe*: items the viewer already has --
 with their ratings and stop positions -- are never overwritten or doubled.
 
@@ -195,7 +195,7 @@ In the edit panel, pick a playlist from your server (*Import*), or load a
 ====
 *Dropped local files are not uploaded.* A browser cannot copy a file to your
 web server. xVideo uses the *name* of a dropped file to point to the same
-file on your server, below an address you set in the `drop` block (or in the
+file on your server, below an address you set in the *drop* block (or in the
 *...* menu of the drop area). The file must already be there. With the
 default settings, only links and playlist files are taken from a drop.
 
@@ -218,8 +218,8 @@ To share a playlist with all visitors, build it in the browser, press
 [role="mt-5"]
 == Common recipes
 
-Copy the keys you need into a player entry of `xVideo_control.yml` (for one
-player) or into `xVideo.yml` (for all players).
+Copy the keys you need into a player entry of *xVideo_control.yml* (for one
+player) or into *xVideo.yml* (for all players).
 
 [role="mt-4"]
 === A read-only player (viewer)
@@ -284,7 +284,7 @@ ui_elements:
   playlist_download_all_button:         true
 ----
 
-Only plain `mp3` and `mp4` files can be downloaded. YouTube items and streams
+Only plain *mp3* and *mp4* files can be downloaded. YouTube items and streams
 never show a download button.
 
 [role="mt-4"]
@@ -326,8 +326,8 @@ videoJS:
 === Several players on one page
 
 Give every player its own entry and its own id, and place each one with its
-own `xVideo::` line. The players do not share anything. Add this once to
-`xVideo.yml`, so the players do not compete for the keyboard:
+own *xVideo::* line. The players do not share anything. Add this once to
+*xVideo.yml*, so the players do not compete for the keyboard:
 
 [source, yaml, role="noclip"]
 ----
@@ -370,7 +370,7 @@ A key at the wrong level is ignored without any message. Copy keys together
 with the lines above them, exactly as in the examples.
 
 Lists are replaced::
-A list such as `values: [ 1, 2 ]` replaces the list of the defaults
+A list such as *values: [ 1, 2 ]* replaces the list of the defaults
 completely. It is never mixed with it.
 
 Files from other servers::

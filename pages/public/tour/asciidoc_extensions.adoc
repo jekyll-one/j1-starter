@@ -31,7 +31,7 @@ permalink:                              /pages/public/tour/asciidoc_extensions/
 
 resources:                              [
                                           gallery, iconify, lightbox3,
-                                          lightgallery, photoswipejs, videojs
+                                          photoswipejs, videojs
                                         ]
 resource_options:
   - attic:
@@ -437,14 +437,14 @@ together without big gaps.
 [source, no_template, role="noclip"]
 ----
 .Gallery title
-gallery::<gallery_id>[role="<additional CSS styles>"]
+xGallery::<gallery_id>[role="<additional CSS styles>"]
 ----
 
-.Image Gallery
-gallery::jg_old_times[role="mb-5"]
+.Image Gallery (xGallery)
+xGallery::xgMegaCities[role="mb-5"]
 
-.Video Gallery
-gallery::jg_video_html5[role="mb-5"]
+.Video Gallery (xGallery)
+xGallery::xgVideoHTML[role="mb-5"]
 
 
 [role="mt-5"]

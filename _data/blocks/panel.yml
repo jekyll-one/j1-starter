@@ -704,7 +704,7 @@ settings:
                                             posts, public, private,
                                             protected, featured, series
                                         ]
-        properties:                     pt-5 pb-5
+        properties:                     pt-5 pb-0                               # was: pb-5
 
         position:                       left                                    # left | center
         title:                          Blog

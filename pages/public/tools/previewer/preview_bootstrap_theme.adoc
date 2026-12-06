@@ -84,7 +84,7 @@ resource_options:
 :indicators:                            true
 :indicators_alerts:                     true
 :indicators_badges:                     true
-:scrollbars:                            true
+:scrollbars:                            false
 :progress:                              true
 :progress_basic:                        true
 :progress_contextual_alternatives:      true
@@ -781,28 +781,29 @@ options from a list of *fixed* choices.
 
 ++++
 <div class="doc-example mb-3">
-  <div class="checkbox">
-    <label>
-      <input type="checkbox">
-      Unchecked Checkbox
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+    <label class="form-check-label" for="flexCheckDefault">
+      Default checkbox
     </label>
   </div>
-  <div class="checkbox">
-    <label>
-      <input type="checkbox" checked>
-      Checked Checkbox
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
+    <label class="form-check-label" for="flexCheckChecked">
+      Checked checkbox
     </label>
   </div>
-  <div class="checkbox disabled">
-    <label>
-      <input type="checkbox" disabled>
-      Disabled Checkbox
+
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="flexCheckDisabled" disabled>
+    <label class="form-check-label" for="flexCheckDisabled">
+      Disabled checkbox
     </label>
   </div>
-  <div class="checkbox disabled">
-    <label>
-      <input type="checkbox" disabled checked>
-      Checked but disabled Checkbox
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDisabled" checked disabled>
+    <label class="form-check-label" for="flexCheckCheckedDisabled">
+      Disabled checked checkbox
     </label>
   </div>
 </div>
@@ -812,28 +813,28 @@ options from a list of *fixed* choices.
 .Example HTML code for Checkboxes
 [source, html]
 ----
-<div class="checkbox">
-  <label>
-    <input type="checkbox">
-    Unchecked Checkbox
+<div class="form-check">
+  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+  <label class="form-check-label" for="flexCheckDefault">
+    Default checkbox
   </label>
 </div>
-<div class="checkbox">
-  <label>
-    <input type="checkbox" checked>
-    Checked Checkbox
+<div class="form-check">
+  <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
+  <label class="form-check-label" for="flexCheckChecked">
+    Checked checkbox
   </label>
 </div>
-<div class="checkbox disabled">
-  <label>
-    <input type="checkbox" disabled>
-    Disabled Checkbox
+<div class="form-check">
+  <input class="form-check-input" type="checkbox" value="" id="flexCheckDisabled" disabled>
+  <label class="form-check-label" for="flexCheckDisabled">
+    Disabled checkbox
   </label>
 </div>
-<div class="checkbox disabled">
-  <label>
-    <input type="checkbox" disabled checked>
-    Checked but disabled checkbox
+<div class="form-check">
+  <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDisabled" checked disabled>
+  <label class="form-check-label" for="flexCheckCheckedDisabled">
+    Disabled checked checkbox
   </label>
 </div>
 ----
@@ -848,59 +849,59 @@ list of *fixed* choices.
 
 ++++
 <div class="doc-example mb-3">
-  <div class="radio">
-    <label>
-      <input type="radio" name="radio">
-      Unchecked Radio button
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+    <label class="form-check-label" for="flexRadioDefault1">
+      Default radio
     </label>
   </div>
-  <div class="radio">
-    <label>
-      <input type="radio" name="radio" checked>
-      Checked Radio button
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" checked>
+    <label class="form-check-label" for="flexRadioDefault2">
+      Default checked radio
     </label>
   </div>
-  <div class="radio">
-    <label>
-      <input type="radio" name="radio" disabled>
-      Disabled Radio button
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="flexRadioDisabled" id="flexRadioDisabled" disabled>
+    <label class="form-check-label" for="flexRadioDisabled">
+      Disabled radio
     </label>
   </div>
-  <div class="radio">
-    <label>
-      <input type="radio" disabled checked>
-      Checked but disabled Radio button
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="flexRadioDisabled" id="flexRadioCheckedDisabled" checked disabled>
+    <label class="form-check-label" for="flexRadioCheckedDisabled">
+      Disabled checked radio
     </label>
   </div>
-</div>
+</div>  
 ++++
 
 [role="mt-5"]
 .Example HTML code for Radio Buttons
 [source, html]
 ----
-<div class="radio">
-  <label>
-    <input type="radio" name="radio">
-    Unchecked Radio button
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+  <label class="form-check-label" for="flexRadioDefault1">
+    Default radio
   </label>
 </div>
-<div class="radio">
-  <label>
-    <input type="radio" name="radio" checked>
-    Checked Radio button
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" checked>
+  <label class="form-check-label" for="flexRadioDefault2">
+    Default checked radio
   </label>
 </div>
-<div class="radio">
-  <label>
-    <input type="radio" name="radio" disabled>
-    Disabled Radio button
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="flexRadioDisabled" id="flexRadioDisabled" disabled>
+  <label class="form-check-label" for="flexRadioDisabled">
+    Disabled radio
   </label>
 </div>
-<div class="radio">
-  <label>
-    <input type="radio" disabled checked>
-    Checked but disabled Radio button
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="flexRadioDisabled" id="flexRadioCheckedDisabled" checked disabled>
+  <label class="form-check-label" for="flexRadioCheckedDisabled">
+    Disabled checked radio
   </label>
 </div>
 ----
@@ -921,24 +922,28 @@ when you want visitors to pick *any number* of options from a list of
   <div class="switch">
     <label>
       <input type="checkbox">
+      <span class="bmd-switch-track"></span>
       Unchecked Switch
     </label>
   </div>
   <div class="switch">
     <label>
       <input type="checkbox" checked>
+      <span class="bmd-switch-track"></span>
       Checked Switch
     </label>
   </div>
   <div class="switch">
     <label>
       <input type="checkbox" disabled>
+      <span class="bmd-switch-track"></span>
       Disabled Switch
     </label>
   </div>
   <div class="switch">
     <label>
       <input type="checkbox" disabled checked>
+      <span class="bmd-switch-track"></span>
       Checked but disabled Switch
     </label>
   </div>
@@ -952,24 +957,28 @@ when you want visitors to pick *any number* of options from a list of
 <div class="switch">
   <label>
     <input type="checkbox">
+    <span class="bmd-switch-track"></span>
     Unchecked Switch
   </label>
 </div>
 <div class="switch">
   <label>
     <input type="checkbox" checked>
+    <span class="bmd-switch-track"></span>
     Checked Switch
   </label>
 </div>
 <div class="switch">
   <label>
     <input type="checkbox" disabled>
+    <span class="bmd-switch-track"></span>
     Disabled Switch
   </label>
 </div>
 <div class="switch">
   <label>
     <input type="checkbox" disabled checked>
+    <span class="bmd-switch-track"></span>
     Checked but disabled Switch
   </label>
 </div>

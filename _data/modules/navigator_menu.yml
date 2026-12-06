@@ -102,17 +102,17 @@
               href:                     /pages/public/xtools/xstream/de/player/
               icon:                     youtube-tv
 
-    - title:                            User Guides
-      icon:                             alpha-u-box
-      dropdown:
+    # - title:                            User Guides
+    #   icon:                             alpha-u-box
+    #   dropdown:
 
-        - title:                        xVideo
-          href:                         /pages/public/manual/modules/xVideo/user_guide/
-          icon:                         video
+    #     - title:                        xVideo
+    #       href:                         /pages/public/manual/modules/xVideo/user_guide/
+    #       icon:                         video
 
-        - title:                        xGallery
-          href:                         /pages/public/manual/modules/xGallery/user_guide/
-          icon:                         view-dashboard-variant
+    #     - title:                        xGallery
+    #       href:                         /pages/public/manual/modules/xGallery/user_guide/
+    #       icon:                         view-dashboard-variant
 
 
 # ------------------------------------------------------------------------------

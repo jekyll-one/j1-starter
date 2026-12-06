@@ -62,9 +62,8 @@ defaults:
         remainingTimeDisplay:           true
         pictureInPictureToggle:         true
         skipButtons:
-          forward:                      5
-          backward:                     5
-
+          forward:                      15
+          backward:                     15
 
   # ============================================================================
   # Player settings
@@ -121,7 +120,7 @@ defaults:
 
       options:
         autoPlay:                       true
-        muted:                          true
+        muted:                          false
         showinfo:                       true
         controls:                       true
 
@@ -134,7 +133,7 @@ defaults:
   #
   lightbox:
     enabled:                            false
-    type:                               ps                                      # ps | lb | lg
+    type:                               ps                                      # ps | lb
 
   # ----------------------------------------------------------------------------
   # PhotoSwipeVideoPlugin plugin Fix #13
@@ -213,27 +212,6 @@ defaults:
 
     videoOptions:
       enabled:                          false
-
-  # ----------------------------------------------------------------------------
-  # lightGallery lightbox
-  #
-  lightGallery:
-
-    plugins:                            lgFullscreen, lgRotate, lgThumbnail, lgZoom
-
-    options:
-      licenseKey:                       0000-0000-000-0000
-      download:                         false
-      alignThumbnails:                  left
-      animateThumb:                     true
-
-    # custom thumbnails
-    # --------------------------------------------------------------------------
-    # addClass:                         lg-uno-thumbnails                       # customized thumbnails
-    # appendThumbnailsTo:               .lg-outer                               # required for customized thumbnails
-    # animateThumb:                     false                                   # required for customized thumbnails
-    # allowMediaOverlap:                true                                    # required for customized thumbnails
-
 
   # ============================================================================
   # Masonry MODULE options

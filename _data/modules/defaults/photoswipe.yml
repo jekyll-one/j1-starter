@@ -674,6 +674,64 @@ defaults:
   #   values:                         integer (ms)
   #   default:                        1200
   #
+  # ----------------------------------------------------------------------------
+  # xGallery, fix Photoswipe lightbox for (muted) video #1
+  #
+  #   autoplayProbeTimeout (CORRECTED) / autoplayProbeMaxWait (NET-NEW)
+  #   --------------------------------------------------------------------------
+  #   The probe described above muted PERMITTED starts. Its window counted
+  #   from play() -- the moment the player was built -- and applied to every
+  #   VideoJS slide, so a video that needed more than 1200 ms to begin (the
+  #   YouTube handshake nearly always, a local mp4 often) was muted and
+  #   retried, then played without sound. That is why every video of the
+  #   xGallery galleries xgVideoHTML and xgVideoYoutube started muted although
+  #   `videoAttributes.muted: false` is set below.
+  #
+  #   Now:
+  #     Html5 tech      no timer; only a NotAllowedError from the browser
+  #                     mutes and retries
+  #     YouTube tech    the clock starts at player ready; autoplayProbeTimeout
+  #                     is the interval of PROGRESS checks; a check that finds
+  #                     the video further loaded waits on, one without
+  #                     progress mutes and retries
+  #
+  #   autoplayProbeMaxWait caps that wait. Past it the retry runs regardless.
+  #
+  #   values:                         integer (ms), never below
+  #                                   autoplayProbeTimeout
+  #   default:                        8000
+  #
+  # ----------------------------------------------------------------------------
+  # xGallery, fix Photoswipe lightbox for (muted) video #2
+  #
+  #   autoplayProbeTimeout (CORRECTED, YouTube)
+  #   --------------------------------------------------------------------------
+  #   The progress checks of fix #1 read bufferedEnd + currentTime. On the
+  #   YouTube tech both stay 0 for the whole COLD START of the IFrame player
+  #   (bufferedEnd = loaded fraction x duration, and the duration is 0 until
+  #   the video data has arrived), so the first check after 1200 ms still took
+  #   an accepted, loading start for a refusal and muted it. That is why the
+  #   FIRST video of an xgVideoYoutube session -- the only one that starts by
+  #   itself under `autoplay: startOnFirst`, the only one that meets the probe
+  #   -- played without sound, whichever thumbnail opened the lightbox.
+  #
+  #   Now a YouTube player that reports BUFFERING counts as "start accepted,
+  #   still loading" at every check, up to autoplayProbeMaxWait. A refused
+  #   start does not sit in BUFFERING and still falls back promptly.
+  #
+  #   autoplayRestoreSound (NET-NEW)
+  #   --------------------------------------------------------------------------
+  #   Safety net for every muted fallback start. When the muted retry is
+  #   playing and the configuration asked for sound (videoAttributes.muted:
+  #   false), the player is unmuted at once. If the browser refuses the sound
+  #   (it pauses the video, or the embedded player mutes itself again), the
+  #   video is muted again and resumed -- the result is never worse than a
+  #   muted start. A pause the visitor causes in that short window is kept.
+  #   No effect with `muted: ''` (there is no sound to restore).
+  #
+  #   values:                         boolean (false|true)
+  #   default:                        true
+  #
   # The block is commented out because the plugin already carries these
   # exact values as its own defaults; uncommenting changes nothing until
   # a value is edited. Keys omitted here keep the plugin default, so a
@@ -718,8 +776,10 @@ defaults:
     #
     autoplayMutedFallback:            true
     autoplayProbeTimeout:             1200
-
+    autoplayProbeMaxWait:             8000                                      # xGallery, fix Photoswipe lightbox for (muted) video #1
+    autoplayRestoreSound:             true                                      # xGallery, fix Photoswipe lightbox for (muted) video #2
     preventDragOffset:                40
+
     videoAttributes:
       controls:                       true
       playsinline:                    true

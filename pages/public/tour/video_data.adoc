@@ -70,11 +70,11 @@ resource_options:
 
 // Attribute settings for section control
 //
-:maGalleryVideoHTMLPs:                  false
-:jgGalleryVideoHTMLPs:                  true
+:maGalleryVideoHTML:                    false
+:maGalleryVideoYoutube:                 false
 
-:maGalleryVideoYoutubePs:               true
-:jgGalleryVideoYoutubePs:               false
+:xgGalleryVideoHTML:                    true
+:xgGalleryVideoYoutube:                 true
 
 
 //  Load Liquid procedures
@@ -183,7 +183,7 @@ videojs::/assets/video//html5/rolling_wild.mp4[poster="/assets/video/poster/html
 
 [role="mt-4"]
 [[videojs--youtube]]
-==== YouTube
+==== YouTube Video
 
 The J1 Template can also embed videos straight from YouTube. Just give
 the YouTube video ID and the player appears on your page. Sky Elements
@@ -196,12 +196,12 @@ youtube::brEXrQBIj68[poster="//img.youtube.com/vi/brEXrQBIj68/mqdefault.jpg" rol
 
 [role="mt-5"]
 [[j1-video]]
-== J1 Multi Player
+== J1 Cross Video
 
-xVideo is a playlist-friendly player built using VideoJS. It lets every
-video use the same attractive, customizable player and adds a full playlist
-feature. Viewers can search, sort, play, rate videos, and pick up right where
-they left off.
+J1 Cross Video (xVideo) is a playlist-friendly player built on VideoJS V8.
+It lets every video use the same attractive, customizable player and adds a
+full playlist feature. Viewers can search, sort, play, rate videos, and pick up
+right where they left off.
 
 When opened (click on button *Show playlist*/the *header bar*), the
 playlist panel shows:
@@ -233,8 +233,8 @@ in 2019 for her own songs. In 2023, she released her first album, "Messy."
 Her international career started in 2026 with the album "The Art of Loving."
 
 [role="mt-4"]
-.The Art Of Loving (2026)
-xVideo::player_olivia_dean_video[role="mb-4"]
+.Cross Video - The Art Of Loving (YouTube 2026)
+xVideo::OliviaDeanYoutube[role="mb-4"]
 
 
 [role="mt-5"]
@@ -243,27 +243,18 @@ xVideo::player_olivia_dean_video[role="mb-4"]
 
 A *video gallery* is a collection of videos shown together, often around
 a theme or topic. The gallery module in the J1 Template is called
-*lightGallery* -- a fast and modular plugin for building good-looking
-image and video galleries.
+*Cross Gallery* (xGallery) -- a fast and modular module for building
+good-looking image and video galleries.
 
-When you combine a gallery with a *lightbox*, your visitors can browse
+Cross Gallery combines a gallery with a *lightbox*, your visitors can browse
 the videos easily and watch them in a focused, full-screen view. You
 can place a video gallery anywhere -- on a regular page, in a blog
 post, or on a landing page. The J1 Template combines *justifiedGallery*
-(for the layout) with *lightGallery* (for the lightbox), making it
+(for the layout) with *Photosnipe lightbox* (for playing the video), making it
 easy to build a video gallery in just a few lines.
 
-[role="mt-4"]
-[CAUTION]
-====
-*lightGallery* is free for *private* use. If you want to use it on a
-*commercial* or *business* website, you need a paid license. See
-link:{url-light-gallery--license}[lightGallery Licenses, {browser-window--new}]
-for the current pricing and terms.
-====
-
-Below you will find two examples: a gallery of *local MP4 videos* and a
-gallery of *YouTube videos*.
+Below you will find examples: a xGallery instance for playing *local MP4 videos*
+and a Cross Gallery instance for playing *YouTube videos*.
 
 [role="mt-4"]
 [[gallery-video--local]]
@@ -282,47 +273,49 @@ modern MP4 encoder you can fit:
 * up to *10 minutes* of HD 720p video (1280 x 720 pixels).
 ====
 
-ifeval::[{maGalleryVideoHTMLPs} == true]
-.Masonry Gallery (lightGallery lightbox)
-masonry::maVideoHTMLPs[role="mb-4"]
+ifeval::[{maGalleryVideoHTML} == true]
+.Masonry Gallery
+masonry::maVideoHTML[role="mb-4"]
 endif::[]
 
-ifeval::[{jgGalleryVideoHTMLPs} == true]
-.Justified Gallery (PhotoSwipe lightbox)
-gallery::jgVideoHTMLPs[role="mb-4"]
+ifeval::[{xgGalleryVideoHTML} == true]
+.Cross Gallery (xGallery)
+xGallery::xgVideoHTML[role="mb-4"]
 endif::[]
 
 
 [role="mt-5"]
 [[gallery-video--youtube]]
-=== YouTube
+=== YouTube Video
 
 link:{url-youtube--home}[YouTube, {browser-window--new}] is the largest
 video platform on the Internet. With the J1 Template, you can pick a
 selection of YouTube videos and show them as a single gallery on your
 page -- great for music collections, tutorials, or interviews.
 
-ifeval::[{jgGalleryVideoYoutubePs} == true]
-.Justified Gallery (PhotoSwipe lightbox)
-gallery::jgVideoYoutubePs[role="mb-4"]
+ifeval::[{xgGalleryVideoYoutube} == true]
+.Cross Gallery (xGallery)
+xGallery::xgVideoYoutube[role="mb-4"]
 endif::[]
 
-ifeval::[{maGalleryVideoYoutubePs} == true]
-.Masonry Gallery (PhotoSwipe lightbox)
-masonry::maVideoYouTubePs[role="mb-4"]
+ifeval::[{maGalleryVideoYoutube} == true]
+.Masonry Gallery
+masonry::maVideoYouTube[role="mb-4"]
 endif::[]
 
 
 [role="mt-5"]
 == What next
 
-Images and videos are powerful visual tools, but on most websites, the most
-important element is still the text and how it looks. Many website templates
-have trouble making text work well on different screen sizes. They might
-resize boxes and images, but the text size often stays the same. The J1 Template 
-fixes this with responsive text, which automatically changes its size and
-line height so it is always easy to read on any device. In the J1 Template,
-typography is seen as a key part of your website’s branding.
+Images and videos are powerful visual multimedia elements, but on most
+websites, the most important element is still *the text* and *how it looks*.
+Many website templates have trouble making text work well on different
+*screen sizes*. They might resize boxes and images, but the text size often
+stays the same.
 
+The J1 Template fixes this with *responsive text*, which automatically changes
+its size and line height so it is always easy to read on any device. In the
+J1 Template, typography is seen as a key part of your website’s branding.
 Good typography gives your site a clear character, almost like a logo.
+
 Want to see how it works? Move on to link:{url-tour--typography}[Typography].

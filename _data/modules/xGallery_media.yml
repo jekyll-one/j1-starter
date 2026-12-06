@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/gallery_media.yml
-# User (media) configuration for the module J1 Justified Gallery
+# ~/_data/modules/xGallery_media.yml
+# User media configuration for the module J1 xGallery  (Cross Gallery)
 #
 # Product/Info:
 # https://jekyll.one
@@ -15,9 +15,9 @@
 # Description
 #
 description:
-  title:                                Justified Gallery
+  title:                                xGallery
   scope:                                User media settings
-  location:                             _data/gallery_media.yml
+  location:                             _data/modules/xGallery_media.yml
 
 # ==============================================================================
 # User configuration settings
@@ -51,7 +51,7 @@ settings:
     #
     - gallery:
 
-      id:                               jgMegaCities
+      id:                               xgMegaCities
 
       # ------------------------------------------------------------------------
       # Images
@@ -172,7 +172,7 @@ settings:
           poster_image:                 peck_pocketed.jpg
           pinterest_prefix:             Pin video
           tweet_prefix:                 Try video
-          caption:                 Peck Pocketed &middot; Student Academy Award winning Cartoon Clip
+          caption:                      Peck Pocketed &middot; Student Academy Award winning Cartoon Clip
           description: >
                                         <h2>Peck Pocketed by Kevin Herron | Disney Favorite</h2>
                                         <h3>Student Academy Award winning Cartoon Clip</h3>
@@ -203,7 +203,7 @@ settings:
           poster_image:                 rolling_wild.jpg
           pinterest_prefix:             Pin video
           tweet_prefix:                 Try video
-          caption:                 Rollin` Wild &middot; Short Funny animated video clip created at the Film Academy
+          caption:                      Rollin` Wild &middot; Short Funny animated video clip created at the Film Academy
           description: >
                                         <h2>Rollin` Wild</h2>
                                         <h3>Short Funny Animated Clip created at the Film Academy</h3>
@@ -216,10 +216,10 @@ settings:
     # --------------------------------------------------------------------------
 
     # --------------------------------------------------------------------------
-    # HTML5 VIDEO (jgVideoHTMLPs)
+    # HTML5 VIDEO (xgVideoHTML)
     #
     - gallery:
-      id:                               jgVideoHTMLPs
+      id:                               xgVideoHTML
 
       # ------------------------------------------------------------------------
       # Video settings
@@ -275,12 +275,12 @@ settings:
                                         <h3>Short Funny Animated Clip created at the Film Academy</h3>
 
     # --------------------------------------------------------------------------
-    # Online VIDEO (jgVideoYoutubePs)
+    # Online VIDEO (xgVideoYoutube)
     #
     - gallery:
       enabled:                          true
 
-      id:                               jgVideoYoutubePs
+      id:                               xgVideoYoutube
 
       # ------------------------------------------------------------------------
       # Video settings

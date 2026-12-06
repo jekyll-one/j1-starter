@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/gallery_control.yml
-# User (control) configuration settings for the module J1 Justified Gallery
+# ~/_data/modules/xGallery_control.yml
+# User control configuration for the module J1 xGallery (Cross Gallery)
 #
 # Product/Info:
 # https://jekyll.one
@@ -15,9 +15,9 @@
 # Description
 #
 description:
-  title:                                Justified Gallery
+  title:                                xGallery
   scope:                                User control settings
-  location:                             _data/gallery_control.yml
+  location:                             _data/modules/xGallery_control.yml
 
 # ==============================================================================
 # User configuration settings
@@ -46,7 +46,7 @@ settings:
       enabled:                          true
 
       # ------------------------------------------------------------------------
-      # GALLERY settings
+      # xGALLERY settings
       #
       id:                               galleryCreator
       type:                             image
@@ -99,7 +99,7 @@ settings:
       #
       enabled:                          true
 
-      id:                               jgMegaCities
+      id:                               xgMegaCities
       type:                             image
 
       image_base_url:                   /assets/image/module/gallery/mega_city
@@ -109,7 +109,7 @@ settings:
       #
       storage:
         enabled:                        true                                    # opt-in (default: false)
-        preload:                        false                                   # jgMegaCities.json
+        preload:                        false                                   # xgMegaCities.json
 
       manage:
         enabled:                        false                                    # opt-in (default: false)
@@ -121,22 +121,7 @@ settings:
       # LIGHTBOX settings
       #
       lightbox:
-        type:                           ps                                      # ps | lb | lg
-
-      # lightGallery:
-      #   plugins:                        lgFullscreen, lgRotate, lgThumbnail, lgZoom
-
-      #   options:
-      #     animateThumb:                 false                                   # override (default: true)
-      #     addClass:                     lg-uno-thumbnails                       # customized thumbnails
-      #     appendThumbnailsTo:           .lg-outer                               # required for customized thumbnails
-      #     allowMediaOverlap:            true                                    # required for customized thumbnails
-
-      # ------------------------------------------------------------------------
-      # CSS filter options
-      #
-      # filters:
-      #   grayscale:                      0                                       # override (default: 1)
+        type:                           ps                                      # ps | lb
 
 
     # ==========================================================================
@@ -144,12 +129,12 @@ settings:
     # --------------------------------------------------------------------------
 
     # --------------------------------------------------------------------------
-    # HTML5 VIDEO (jgVideoHTMLPs)
+    # HTML5 VIDEO (xgVideoHTML)
     #
     - gallery:
       enabled:                          true
 
-      id:                               jgVideoHTMLPs
+      id:                               xgVideoHTML
       type:                             video
       video:                            html5
       video_base_path:                  /assets/video/html5
@@ -157,7 +142,7 @@ settings:
       thumb_base_path:                  /assets/video/poster/html5
 
       # ------------------------------------------------------------------------
-      # Justified Gallery settings
+      # xGallery settings
       #
       gallery_options:
         rowHeight:                      250                                     # override (default: 150)
@@ -167,7 +152,7 @@ settings:
       # LIGHTBOX settings
       #
       lightbox:
-        type:                           ps                                      # ps | lb | lg
+        type:                           ps                                      # ps | lb
 
       # ------------------------------------------------------------------------
       # PhotoSwipe settings
@@ -177,31 +162,30 @@ settings:
         plugin:
           fullscreen:                   false                                   # per-gallery opt-in|out (site-wide default: defaults/photoswipe.yml)
           caption:                      true                                    # per-gallery opt-in|out (site-wide default: defaults/photoswipe.yml)
-
-        # captionOptions:
-        #   type:                       below
-        #   portraitPadding:            50
-
-        # fullscreenOptions:
-        #   enabled:                    true
-        #   fullscreenTitle:            Toggle fullscreen
-        #   fullscreenOnDoubleTap:      false                                   # opt-in (default: false)
-        #   doubleClickDelay:           300                                     # ms, 0..2000 (default: 300)
-
+ 
         videoOptions:
+          # xGallery, fix Photoswipe lightbox for (muted) video #1
+          # The trailing comment of `enabled` below carried the remains of a
+          # collapsed line ("false  # override (default: '' = muted)") that
+          # read like a `muted: false` setting. It was never one: the value
+          # comes from defaults/xGallery.yml (videoAttributes.muted: false).
+          # The muted start of this gallery was a plugin timing defect, fixed
+          # in photoswipe-video-plugin.js under this fix number; no key is
+          # needed here.
+          #
+          # Original (deprecated, preserved for reference):
+          # enabled:                    true                                    # opt-in (default: false)                    false                                   # override (default: '' = muted)
+          #
           enabled:                      true                                    # opt-in (default: false)
-
-          autoplay:                     startOnFirst                            # restated (default: startOnFirst)
-
-          videoAttributes:
-            muted:                      false                                   # override (default: '' = muted)
 
           videojs:
             plugins:
+
               skipButtons:
+                enabled:                true                                    # restated (default: true)              
                 options:
-                  forward:              5                                       # override (default: 15)
-                  backward:             5                                       # override (default: 15)
+                  forward:              10                                      # override (default: 15)
+                  backward:             10                                      # override (default: 15)
 
               zoomButtons:
                 enabled:                true                                    # restated (default: true)
@@ -211,55 +195,15 @@ settings:
                 options:
                   persist:
                     scope:              player                                  # override (default: page)
-                    key:                jgVideoHTMLPs                     # override (default: player id)
-
-
-      # ------------------------------------------------------------------------
-      # Lightbox|lightGallery settings
-      #
-      lightGallery:
-        options:
-          videojs:                      true                                    # override (default: false)
-          videojsTheme:                 vjs-theme-uno                           # net-new (not in defaults)
-
-        videojsOptions:
-          enabled:                      true                                    # override (default: false)
-          tracks:                       true                                    # net-new (not in defaults)
-
-          hotKeysPlugin:                                                        # net-new key/placement (default uses controlBar.hotkeysPlugin)
-            enabled:                    true
-            options:
-              volumeStep:               0.2
-
-          controlBar:
-            skipButtonsPlugin:
-              options:
-                forward:                5                                       # override (default: 15)
-                backward:               5                                       # override (default: 15)
-                backwardIndex:          0                                       # net-new
-                forwardIndex:           1                                       # net-new
-
-            zoomPlugin:
-              showZoom:                 true                                    # net-new
-              showMove:                 false                                   # net-new
-              showRotate:               false                                   # net-new
-              gestureHandler:           false                                   # net-new
-
-      # ------------------------------------------------------------------------
-      # CSS filter options
-      #
-      filters:
-        grayscale:                      0                                       # override (default: 1)
-        contrast:                       1                                       # override (default: 0.8)
-        brightness:                     1                                       # override (default: 0.4)
+                    key:                xgVideoHTML                             # override (default: player id)
 
     # --------------------------------------------------------------------------
-    # YOUTUBE VIDEO over PhotoSwipe (jgVideoYoutubePs)
+    # YOUTUBE VIDEO over PhotoSwipe (xgVideoYoutube)
     #
     - gallery:
       enabled:                          true
 
-      id:                               jgVideoYoutubePs
+      id:                               xgVideoYoutube
       type:                             video
       video:                            youtube
       image_base_path:                  //img.youtube.com/vi
@@ -279,8 +223,7 @@ settings:
         title:                          Local Video
         showItemTools:                  true
         dropSettingsMenu:               true                                    # toggle menu (top right) to change image_base_url|dropBasePath at runtime
-
-        dropBasePath:                                                           # relative to image_base_url
+#       dropBasePath:                                                           # relative to image_base_url
 
       # ------------------------------------------------------------------------
       # Justified Gallery settings
@@ -293,7 +236,7 @@ settings:
       # LIGHTBOX settings
       #
       lightbox:
-        type:                           ps                                      # ps | lb | lg
+        type:                           ps                                      # ps | lb
 
       # ------------------------------------------------------------------------
       # PhotoSwipe settings
@@ -304,30 +247,25 @@ settings:
           fullscreen:                   false                                   # per-gallery opt-in|out (site-wide default: defaults/photoswipe.yml)
           caption:                      true                                    # per-gallery opt-in|out (site-wide default: defaults/photoswipe.yml)
 
-        # captionOptions:
-        #   type:                       below
-        #   portraitPadding:            50
-
-        # fullscreenOptions:
-        #   enabled:                    true
-        #   fullscreenTitle:            Toggle fullscreen
-        #   fullscreenOnDoubleTap:      false                                   # opt-in (default: false)
-        #   doubleClickDelay:           300                                     # ms, 0..2000 (default: 300)
-
         videoOptions:
           enabled:                      true                                    # opt-in (default: false)
-
-          autoplay:                     startOnFirst                            # restated (default: startOnFirst)
-
-          videoAttributes:
-            muted:                      false                                   # override (default: '' = muted)
+          # xGallery, fix Photoswipe lightbox for (muted) video #2
+          # The key reached the plugin (data-pswp-video-options) but was read
+          # by nobody. It is now a real plugin option, default true in
+          # defaults/xGallery.yml, so the line below is a restatement.
+          #
+          # Original (deprecated, preserved for reference):
+          # autoplayRestoreSound:       true                                    # make to first video unmuted
+          autoplayRestoreSound:         true                                    # restated (default: true)
 
           videojs:
             plugins:
+
               skipButtons:
+                enabled:                true                                    # restated (default: true)
                 options:
-                  forward:              5                                       # override (default: 15)
-                  backward:             5                                       # override (default: 15)
+                  forward:              10                                       # override (default: 15)
+                  backward:             10                                       # override (default: 15)
 
               zoomButtons:
                 enabled:                true                                    # restated (default: true)
@@ -337,15 +275,7 @@ settings:
                 options:
                   persist:
                     scope:              player                                  # override (default: page)
-                    key:                jgVideoHTMLPs                     # override (default: player id)
-
-      # ------------------------------------------------------------------------
-      # CSS filter options
-      #
-      filters:
-        grayscale:                      0                                       # override (default: 1)
-        contrast:                       1                                       # override (default: 0.8)
-        brightness:                     1                                       # override (default: 0.4)
+                    key:                xgVideoHTML                             # override (default: player id)
 
 # ------------------------------------------------------------------------------
 # END config

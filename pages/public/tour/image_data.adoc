@@ -86,10 +86,10 @@ features the template offers for displaying image content on a web page:
 Behind the scenes, these features are powered by well-known open-source
 libraries:
 
-* *PhotoSwipeJS* -- the default lightbox,
-* *lightGallery* -- an alternative lightbox with extra features,
+* *Lightbox V3* -- the default lightbox,
+* *PhotoSwipeJS* -- an alternative lightbox with extra features,
 * *SwiperJS* -- the slider library,
-* *Masonry* and *Justified Gallery* -- for grid- and brickwork-style
+* *Masonry* and *Cross Gallery* -- for grid- and brickwork-style
   galleries.
 
 [subs=attributes]
@@ -112,36 +112,23 @@ rest of the page, so the picture gets all the attention. The trick was
 made popular by a JavaScript library called *Lightbox 2* in 2005, and
 the name has been used for similar tools ever since.
 
-The J1 Template offers three lightbox options:
+The J1 Template offers two lightbox options:
 
-* *PhotoSwipe Lightbox V5* (default)
-* *Lightbox V3* (optional)
-* *lightGallery* (optional)
+* *Lightbox V3* (default)
+* *PhotoSwipeJS V5*  (optional)
 
-The default is *PhotoSwipe Lightbox V5*. It is free for both private
-and business websites and works equally well on desktop computers and
-mobile devices. On a phone, you can swipe, pan, and pinch-to-zoom in
-the lightbox just as you would in a native app.
-
-*Lightbox V3* is a lighter, simpler option. It is a good choice for
-sites that mostly run on desktop computers, but it also supports
+*Lightbox V3* (default) is a light and simple option. It is a good choice
+for sites that mostly run on desktop computers, but it also supports
 swipe and pan on mobile.
 
-For more advanced cases -- for example, a thumbnail preview strip or a
-gallery that mixes images and videos -- you can use *lightGallery*.
+The optional lightbox is *PhotoSwipe Lightbox V5*. It is free for both
+private and business websites and works equally well on desktop computers
+and mobile devices. On a phone, you can swipe, pan, and pinch-to-zoom in
+the lightbox just as you would in a native app.
 
-[CAUTION]
-====
-*lightGallery* is free under the *GPLv3* license for *non-commercial*
-websites. If you plan to use it on a *business* or commercial website,
-you must buy a *commercial license*. See
-https://www.lightgalleryjs.com/license[lightGallery Licenses, {browser-window--new}]
-for the current pricing and terms.
-====
+Both lightboxes are fully integrated. You can use them on their own *or* let
+them work in the background for other modules such as galleries and carousels.
 
-All three lightboxes are fully integrated. You can use them on their
-own *or* let them work in the background for other modules such as
-galleries and carousels.
 
 [role="mt-5"]
 === Lightbox V3
@@ -395,12 +382,12 @@ orientations. A simple grid would have to crop them or leave gaps.
 JustifiedGallery solves this by keeping each image in its original
 shape and adjusting the widths so every row fills the page neatly.
 
-The J1 Template combines JustifiedGallery with the lightbox so visitors
+The J1 module *xGallery* combines a gallery with a lightbox so visitors
 can click any photo for an enlarged view. You will recognise this layout
 from many websites across the Internet.
 
 .Block Image Gallery
-gallery::jgMegaCities[]
+xGallery::xgMegaCities[]
 
 
 [role="mt-5"]

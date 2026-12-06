@@ -28,7 +28,7 @@ image:
 regenerate:                             false
 permalink:                              /pages/public/tour/themes/
 
-resources:                              [ lightbox ]
+resources:                              [ lightbox3 ]
 resource_options:
   - attic:
       slides:

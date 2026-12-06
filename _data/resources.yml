@@ -1058,15 +1058,15 @@ resources:
   # ----------------------------------------------------------------------------
   # Gallery
   # JS implementation for full-featured image galleries
-  # based on the Justified Gallery API
+  # based on the Justified Gallery API (xGallery)
   # See: https://miromannino.github.io/Justified-Gallery/
   #
-  - name:                               J1 Gallery
+  - name:                               J1 xGallery
     resource:
       enabled:                          true
 
       id:                               gallery
-      comment:                          Module Gallery
+      comment:                          Module xGallery
       region:                           head
       layout:                           [ home, page, post ]
       required:                         ondemand
@@ -1079,52 +1079,52 @@ resources:
                                           modules/justifiedGallery/css/justifiedGallery,
                                           modules/justifiedGallery/css/theme/uno
                                         ]
-        files:                          [ adapter/js/gallery.js ]
+        files:                          [ adapter/js/xGallery.js ]
         js:                             [ modules/justifiedGallery/js/justifiedGallery ]
-        init_function:                  [ j1.adapter.gallery.init ]
+        init_function:                  [ j1.adapter.xGallery.init ]
 
   # ----------------------------------------------------------------------------
-  # LightGallery
+  # LightGallery (removed)
   # JS implementaion for full-featured lightboxes based on
   # the JS API lightGallery v2.7.2, September 2023
   # See: https://www.lightgalleryjs.com/
   #
-  - name:                               J1 lightGallery
-    resource:
-      enabled:                          true
+  # - name:                               J1 lightGallery
+  #   resource:
+  #     enabled:                          true
 
-      id:                               lightgallery
-      comment:                          Module lightGallery
-      region:                           head
-      layout:                           [ home, page, post ]
-      required:                         ondemand
-      script_load:                      defer
-      dependencies:                     false
-      pass_init_data:                   false
+  #     id:                               lightgallery
+  #     comment:                          Module lightGallery
+  #     region:                           head
+  #     layout:                           [ home, page, post ]
+  #     required:                         ondemand
+  #     script_load:                      defer
+  #     dependencies:                     false
+  #     pass_init_data:                   false
 
-      data:
-        css:                            [
-                                          modules/lightGallery/css/lg-transitions,
-                                          modules/lightGallery/css/lightgallery-bundle,
-                                          modules/lightGallery/css/theme/uno/uno
-                                        ]
-        files:                          []
-        js:                             [
-                                          modules/lightGallery/js/parser/webvtt/parser,
-                                          modules/lightGallery/js/plugins/lg-autoplay,
-                                          modules/lightGallery/js/plugins/lg-comment,
-                                          modules/lightGallery/js/plugins/lg-fullscreen,
-                                          modules/lightGallery/js/plugins/lg-hash,
-                                          modules/lightGallery/js/plugins/lg-medium-zoom,
-                                          modules/lightGallery/js/plugins/lg-pager,
-                                          modules/lightGallery/js/plugins/lg-rotate,
-                                          modules/lightGallery/js/plugins/lg-share,
-                                          modules/lightGallery/js/plugins/lg-thumbnail,
-                                          modules/lightGallery/js/plugins/lg-video,
-                                          modules/lightGallery/js/plugins/lg-zoom,
-                                          modules/lightGallery/js/lightgallery
-                                        ]
-        init_function:                  []
+  #     data:
+  #       css:                            [
+  #                                         modules/lightGallery/css/lg-transitions,
+  #                                         modules/lightGallery/css/lightgallery-bundle,
+  #                                         modules/lightGallery/css/theme/uno/uno
+  #                                       ]
+  #       files:                          []
+  #       js:                             [
+  #                                         modules/lightGallery/js/parser/webvtt/parser,
+  #                                         modules/lightGallery/js/plugins/lg-autoplay,
+  #                                         modules/lightGallery/js/plugins/lg-comment,
+  #                                         modules/lightGallery/js/plugins/lg-fullscreen,
+  #                                         modules/lightGallery/js/plugins/lg-hash,
+  #                                         modules/lightGallery/js/plugins/lg-medium-zoom,
+  #                                         modules/lightGallery/js/plugins/lg-pager,
+  #                                         modules/lightGallery/js/plugins/lg-rotate,
+  #                                         modules/lightGallery/js/plugins/lg-share,
+  #                                         modules/lightGallery/js/plugins/lg-thumbnail,
+  #                                         modules/lightGallery/js/plugins/lg-video,
+  #                                         modules/lightGallery/js/plugins/lg-zoom,
+  #                                         modules/lightGallery/js/lightgallery
+  #                                       ]
+  #       init_function:                  []
 
   # ----------------------------------------------------------------------------
   # VideoJS

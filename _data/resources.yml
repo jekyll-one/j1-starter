@@ -1084,49 +1084,6 @@ resources:
         init_function:                  [ j1.adapter.xGallery.init ]
 
   # ----------------------------------------------------------------------------
-  # LightGallery (removed)
-  # JS implementaion for full-featured lightboxes based on
-  # the JS API lightGallery v2.7.2, September 2023
-  # See: https://www.lightgalleryjs.com/
-  #
-  # - name:                               J1 lightGallery
-  #   resource:
-  #     enabled:                          true
-
-  #     id:                               lightgallery
-  #     comment:                          Module lightGallery
-  #     region:                           head
-  #     layout:                           [ home, page, post ]
-  #     required:                         ondemand
-  #     script_load:                      defer
-  #     dependencies:                     false
-  #     pass_init_data:                   false
-
-  #     data:
-  #       css:                            [
-  #                                         modules/lightGallery/css/lg-transitions,
-  #                                         modules/lightGallery/css/lightgallery-bundle,
-  #                                         modules/lightGallery/css/theme/uno/uno
-  #                                       ]
-  #       files:                          []
-  #       js:                             [
-  #                                         modules/lightGallery/js/parser/webvtt/parser,
-  #                                         modules/lightGallery/js/plugins/lg-autoplay,
-  #                                         modules/lightGallery/js/plugins/lg-comment,
-  #                                         modules/lightGallery/js/plugins/lg-fullscreen,
-  #                                         modules/lightGallery/js/plugins/lg-hash,
-  #                                         modules/lightGallery/js/plugins/lg-medium-zoom,
-  #                                         modules/lightGallery/js/plugins/lg-pager,
-  #                                         modules/lightGallery/js/plugins/lg-rotate,
-  #                                         modules/lightGallery/js/plugins/lg-share,
-  #                                         modules/lightGallery/js/plugins/lg-thumbnail,
-  #                                         modules/lightGallery/js/plugins/lg-video,
-  #                                         modules/lightGallery/js/plugins/lg-zoom,
-  #                                         modules/lightGallery/js/lightgallery
-  #                                       ]
-  #       init_function:                  []
-
-  # ----------------------------------------------------------------------------
   # VideoJS
   # JS API
   #

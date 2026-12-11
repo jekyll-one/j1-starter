@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/defaults/xGallery.yml (29)
+# ~/_data/modules/defaults/xGallery.yml (30)
 # Default configuration for the module J1 xGallery
 #
 # Product/Info:
@@ -446,6 +446,20 @@ description:
 #   g) (I) states id galleryCreator, (M) states id galleryManager: the
 #      ID-wise merge finds no media entry for the control entry. Harmless
 #      while the images key is empty, but the two ids should match.
+#   xGallery, fix videojs plugin hotkeys never activated #1
+#   h) The three lightbox options of the hotkeys plugin (focusOnLateActivation,
+#      stopKeyPropagation, ignoreOffscreenPlayer) are switched on HERE, i.e.
+#      for xGallery only. The plugin defaults of photoswipe-video-plugin.js
+#      (defaultOptions.videojs.plugins.hotKeys.options) do not state them, so
+#      a PhotoSwipe video lightbox built WITHOUT this chain (Masonry, a
+#      manual PhotoSwipeVideoPlugin) keeps the old behaviour. Candidate: add
+#      the three keys there as well (file not part of this fix).
+#   xGallery, fix videojs plugin hotkeys never activated #2
+#      DONE. photoswipe-video-plugin.js now states all three as `true` in
+#      defaultOptions.videojs.plugins.hotKeys.options, so every PhotoSwipe
+#      video lightbox gets them. The keys below stay in this file to keep the
+#      setting visible; they have the same value as the plugin default. A
+#      gallery that wants the old behaviour states the key as `false`.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -860,6 +874,7 @@ defaults:
   #
   search:
     enabled:                            false
+
     placeholder:                        Search the gallery for items by title, description, category, type, or tag
     sort:                               true
     sortOptions:                        null                                    # null = all: none, addDate, addDateAsc, issueDate, issueDateAsc, title, category, description, rating, type
@@ -873,6 +888,7 @@ defaults:
   #
   filters:
     enabled:                            false
+
     grayscale:                          0
     contrast:                           1
     brightness:                         1
@@ -992,6 +1008,57 @@ defaults:
   #   it, the arrow keys move between slides -- and document-level capture would
   #   hand the arrow keys to the seek bar, leaving no way to reach the next
   #   video. Focusing the player still gives the full hotkey set.
+  #
+  #   xGallery, fix videojs plugin hotkeys never activated #1
+  #   CORRECTED. "Focusing the player still gives the full hotkey set" was
+  #   not true, and nothing ever focused the player either, so hotKeys was
+  #   switched on and activated (player.hotKeys() IS called by
+  #   applyVideoJsPlugins() in photoswipe-video-plugin.js) and still never
+  #   reacted to a key on xgVideoHTML or xgVideoYoutube:
+  #
+  #     1. The plugin acts on keys only while the PLAYER HAS FOCUS. A click
+  #        on a thumbnail leaves the focus on that thumbnail in the page
+  #        behind the lightbox; PhotoSwipe moves it into the lightbox only
+  #        when it is opened by keyboard.
+  #     2. The plugin's own "focus the player on the first play" listener
+  #        is registered in player.ready(), and the autoplay start
+  #        (startOnFirst) is issued before that, so the autoplayed video
+  #        never got focus.
+  #     3. With a focused player, Left|Right seeked AND moved to the next
+  #        slide: PhotoSwipe handles keydown on the document and ignores the
+  #        preventDefault() of the plugin. The arrow keys seemed to navigate
+  #        only.
+  #
+  #   Fixed in hotkeys.js by three NET-NEW plugin options, switched on below
+  #   for the PhotoSwipe path only (plugin defaults: false, so xVideo and the
+  #   lightGallery path are unchanged):
+  #
+  #     focusOnLateActivation  focus a player that was already playing when
+  #                            the plugin was activated (2.)
+  #     stopKeyPropagation     a key the plugin handled does not reach
+  #                            PhotoSwipe (3.); Escape, Tab, z are not
+  #                            hotkeys and still reach it
+  #     ignoreOffscreenPlayer  a player not on screen (the neighbour slides
+  #                            PhotoSwipe keeps in the DOM) leaves every key
+  #                            to the lightbox
+  #
+  #   RESULTING KEY OWNERSHIP in the lightbox:
+  #     • until a video plays, or the visitor clicks into it, the keys
+  #       belong to PhotoSwipe (Left|Right = previous|next slide)
+  #     • while the player of the current slide has focus, the full hotkey
+  #       set applies: Space, Left|Right seek (seekStep), Up|Down volume,
+  #       m, f, 0-9. Escape still closes the lightbox; a click on the
+  #       lightbox arrows or background gives the arrow keys back to
+  #       PhotoSwipe
+  #     • the autoplayed first video gets focus when it starts. To keep the
+  #       arrow keys with PhotoSwipe until the visitor clicks into a video,
+  #       state `skipInitialFocus: true` in the hotKeys options of a gallery
+  #       (DECISION FLAGGED FOR REVIEW: the shipped default follows the
+  #       upstream rule "a playing video owns the keys")
+  #
+  #   YouTube: once a click lands INSIDE the YouTube <iframe>, the keys go to
+  #   that cross-origin frame and no script of the page can see them. The
+  #   hotkeys work while focus is on the player element or its control bar.
   #
   #   NOTE on `zoomButtons`. Skipped for YouTube slides whatever this switch
   #   says: the YouTube tech renders into an <iframe> the plugin cannot
@@ -1221,6 +1288,7 @@ defaults:
 
       videojs:
         enabled:                        true
+
         theme:                          vjs-theme-uno
         customProgressBar:              true
 
@@ -1239,8 +1307,10 @@ defaults:
               inline:                   false
 
         plugins:
+
           hotKeys:
             enabled:                    true
+
             options:
               volumeStep:               0.2
               seekStep:                 15
@@ -1251,9 +1321,20 @@ defaults:
               enableHoverScroll:        true
               alwaysCaptureHotkeys:     false                                   # see NOTE above
               captureDocumentHotkeys:   false                                   # see NOTE above
+              # xGallery, fix videojs plugin hotkeys never activated #1
+              # xGallery, fix videojs plugin hotkeys never activated #2
+              # Comments only: "plugin default" split into the two plugins.
+              # Original (deprecated, preserved for reference):
+              # focusOnLateActivation:  true                                    # net-new: focus a player already playing on activation (plugin default: false)
+              # stopKeyPropagation:     true                                    # net-new: handled keys do not reach PhotoSwipe (plugin default: false)
+              # ignoreOffscreenPlayer:  true                                    # net-new: neighbour slides leave the keys to PhotoSwipe (plugin default: false)
+              focusOnLateActivation:    true                                    # net-new: focus a player already playing on activation (PhotoSwipe default: true, hotkeys.js: false)
+              stopKeyPropagation:       true                                    # net-new: handled keys do not reach PhotoSwipe (PhotoSwipe default: true, hotkeys.js: false)
+              ignoreOffscreenPlayer:    true                                    # net-new: neighbour slides leave the keys to PhotoSwipe (PhotoSwipe default: true, hotkeys.js: false)
 
           skipButtons:
             enabled:                    true
+
             options:
               forward:                  15
               backward:                 15
@@ -1262,6 +1343,7 @@ defaults:
 
           zoomButtons:
             enabled:                    true                                    # ignored for YouTube
+
             options:
               moveX:                    0
               moveY:                    0

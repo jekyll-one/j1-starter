@@ -33,5 +33,14 @@ settings:
     enabled:                            false                                   # switching the feature on|off
     properties:                         [ background-color ]                    # [] = all
 
+  # xVideo, playlist edit screen #1
+  # Present the playlist edit screen automatically when a player has no
+  # playlist (see defaults/xVideo.yml, playlist.open_editor_on_empty). Left
+  # commented: all players inherit the default (true). Uncomment and set to
+  # false to switch the auto-open off for ALL players of the site.
+  #
+  # playlist:
+  #   open_editor_on_empty:             true
+
 # ------------------------------------------------------------------------------
 # END config

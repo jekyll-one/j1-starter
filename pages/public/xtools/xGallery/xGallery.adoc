@@ -24,7 +24,7 @@ image:
   width:                                1920
   height:                               1280
 
-regenerate:                             true
+regenerate:                             false
 permalink:                              /pages/public/xtools/xGallery/creator/
 
 resources:                              [
@@ -93,12 +93,12 @@ shape and adjusting the widths so every row fills the page neatly.
 
 == Creator Instance
 
-A creator instance of xGallery lets you create, load, and edit galleries
-with all available features. Usually, you set up *only one xGallery creator*
-(read-write instance) per website to handle playlist management.
+A *creator* instance lets you create, load, and edit galleries with all
+*available features*. Usually, you set up *only one* creator instance
+per website to *manage* playlists.
 
-The Creator starts out empty. Everything you add appears in the browser and
-stays there using the browser’s localStorage, not in the site’s YAML files.
+The **x**Creator starts out empty. Everything you add appears in the browser
+ stays there using the browser’s localStorage, not in the site’s YAML files.
 This makes it a good place to try out the module without  changing any files.
 
 .Viewer instances
@@ -110,8 +110,7 @@ They can play gallery sources but cannot make any changes.
 
 [role="mt-4"]
 .Creator Instance
-xGallery::galleryCreator[]
-
+xGallery::xGalleryCreator[]
 
 // Include sub-documents
 // -----------------------------------------------------------------------------

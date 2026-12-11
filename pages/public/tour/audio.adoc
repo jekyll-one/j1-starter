@@ -23,7 +23,7 @@ image:
   width:                                1920
   height:                               1280
 
-regenerate:                             true
+regenerate:                             false
 personalization:                        true
 permalink:                              /pages/public/tour/audio_data/
 

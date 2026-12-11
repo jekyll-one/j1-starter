@@ -410,6 +410,6 @@ end
 
 module Jekyll
   module J1LunrSearch
-    VERSION = '2027.0.6'
+    VERSION = '2027.0.7'
   end
 end

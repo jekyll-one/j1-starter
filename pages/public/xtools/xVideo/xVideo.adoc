@@ -26,7 +26,7 @@ image:
   width:                                1920
   height:                               1280
 
-regenerate:                             true
+regenerate:                             false
 permalink:                              /pages/public/xtools/xvideo/creator/
 
 resources:                              [

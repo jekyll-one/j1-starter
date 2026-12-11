@@ -155,7 +155,7 @@ right where they left off.
 
 [role="mt-4"]
 .The Art Of Loving (2026)
-xVideo::player_olivia_dean_video[role="mb-4"]
+xVideo::OliviaDeanYoutube[role="mb-4"]
 
 
 [role="mt-5"]
@@ -419,11 +419,10 @@ rest of the page, so the picture gets all the attention. The trick was
 made popular by a JavaScript library called *Lightbox 2* in 2005, and
 the name has been used for similar tools ever since.
 
-The J1 Template offers three lightbox options:
+The J1 Template offers two lightbox options:
 
 * *PhotoSwipe Lightbox V5* (default)
 * *Lightbox V3* (optional)
-* *lightGallery* (optional)
 
 The default is *PhotoSwipe Lightbox V5*. It is free for both private
 and business websites and works equally well on desktop computers and
@@ -442,16 +441,6 @@ lightbox::lb-example--template-features[ 300, {data-lb-example--template-feature
 
 For more advanced cases — such as galleries with thumbnail previews or
 video support — you can use LightGallery instead.
-
-.Markup to place a LightGallery (Asciidoc)
-[source, apib, role="noclip"]
-----
-.LightGallery
-gallery::jg_old_times[ role="mb-4 wm-800" ]
-----
-
-.LightGallery
-gallery::jg_old_times[ role="mb-4 wm-800" ]
 
 
 [role="mt-5"]
@@ -478,7 +467,7 @@ swiper::swiper_text_base[role="mt-4 mb-5"]
 ----
 
 .Base Text Swiper
-swiper::swiper_text_base[role="mt-4 mb-5"]
+swiper::swiper_text_base[role="mt-4 mb-4"]
 
 A more eye-catching kind of *text* slider is the *parallax* text
 slider. If you want to *highlight* a strong message, this kind of
@@ -533,32 +522,13 @@ and vertical space — much like a mason fitting stones into a wall.
 [role="mt-4"]
 ==== Image Galleries
 
-*Masonry* is a great tool for J1 to build dynamic image galleries.
-Image galleries are popular on many websites, and Masonry is a useful
-way to build them.
-
-With the Masonry module, you can build a gallery that shows images of
-different sizes in a way that looks great and works well.
-
-.Grid of Images
-masonry::image_fixed_height_lb[role="mt-4 mb-5"]
-
-link:{url-justified-gallery--home}[JustifiedGallery, {browser-window--new}]
-is a great _jQuery_ plugin that builds responsive, infinite, and
-high-quality justified image galleries. J1 Template combines the
-gallery with the supported lightboxes, so visitors can click an image
-to enlarge it. See the gallery below in action — it is also fully
-responsive. Try resizing your browser window to see how the layout
-adjusts.
-
-// [role="mb-4"]
 The pictures you take are usually not all the same shape. They may
 share the same size (resolution), but some are landscape and others
 are portrait. To handle this well, you need a more advanced gallery
 that creates so-called justified views.
 
-.Gallery of Images + lightGallery
-gallery::jg_mega_cities[role="mt-4 mb-4"]
+.Block of Pictures
+xGallery::xgMegaCities[role="mt-4 mb-4"]
 
 Each image is placed in the best spot based on the available
 horizontal and vertical space — like a mason fitting stones into a
@@ -569,19 +539,19 @@ the web.
 ==== Video Galleries
 
 A video gallery is a collection of videos arranged around a topic,
-theme, or purpose. The gallery module (lightGallery) for J1 Template
+theme, or purpose. The gallery module (xGallery) for J1 Template
 is a fast, modular, and responsive plugin for building beautiful
 image and video galleries.
 
 .Markup to place the Video Gallery
 [source, apib, role="noclip"]
 ----
-.Justified Gallery (PhotoSwipe lightbox)
-gallery::jg_video_html5_pswp[role="mb-4"]
+.Cross Gallery (xGallery)
+xGallery::xgVideoHTML[role="mb-4"]
 ----
 
-.Justified Gallery (PhotoSwipe lightbox)
-gallery::jg_video_html5_pswp[role="mb-4"]
+.Cross Gallery (xGallery)
+xGallery::xgVideoHTML[role="mb-4"]
 
 
 [role="mt-5"]
@@ -913,3 +883,11 @@ from the visitor's device.
 // You can connect Google Adsense (GAD) through pure configuration.
 // Just turn on the provider, add your account details to the
 // configuration, and you are done.
+
+
+////
+++++
+<style>
+</style>
+++++
+////

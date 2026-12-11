@@ -23,7 +23,7 @@ One line on a content page puts the player there.
 The settings come from three files. Each file only needs what it *changes*;
 everything else is taken from the file before it.
 
-.The three configuration files
+.The configuration files
 [cols="5,7", options="header", width="100%", role="table-striped rtable"]
 |===
 |File |Use it for
@@ -82,7 +82,7 @@ settings:
 ----
 
 [role="mt-4"]
-=== Step 3: Write a playlist file
+=== Step 3: Write a playlist file (optional)
 
 Save a file *my-first-list.json* in the playlist folder
 */assets/data/apps/xVideo/playlists/lists*. Each item needs a unique
@@ -150,29 +150,31 @@ The browser console names the missing player.
 |Kind |What to put into videoSrc |Good to know
 
 |Audio
-|The address of an *mp3* file, for example */assets/audio/song.mp3*.
+|The address of an *mp3* file, for example: `+/assets/audio/song.mp3+`.
 |Give it a *poster* (album cover). It stays on screen while the audio plays.
 
 |Video
-|The address of an *mp4* file, for example */assets/video/clip.mp4*.
+|The address of an *mp4* file, for example: `+/assets/video/clip.mp4+`.
 |Without a poster, xVideo grabs a frame from the video for you.
 
 |YouTube
-|A YouTube link, for example *https://youtu.be/abcXYZ12345*.
+|A YouTube link, for example: `+https://youtu.be/abcXYZ12345+`.
 |The poster comes from YouTube. Can be played as *audio only*.
 
 |HLS stream
-|The address of an `.m3u8` file, for example
-*https://example.com/live/master.m3u8*.
+|The address of an *.m3u8* file, for example: 
+`+https://example.com/live/master.m3u8+`
 |Live TV and long films. Offers a *quality menu* when switched on.
 
 |===
 
-All four kinds can be mixed in one playlist.
-
+[NOTE]
+====
+All four kinds of video can be mixed in one playlist.
+====
 
 [role="mt-5"]
-== Four ways to fill a playlist
+== Ways to fill a playlist
 
 Preload a file::
 List one or more playlist files under *playlist.preload* of a player. They

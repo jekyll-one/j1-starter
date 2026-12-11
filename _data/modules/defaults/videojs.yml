@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/defaults/videojs.yml
+# ~/_data/modules/defaults/videojs.yml (1)
 # Default configuration settings for J1 VideoJS module
 #
 # Product/Info:
@@ -73,6 +73,39 @@ defaults:
     autoCaption:
       enabled:                          false
 
+    # xGallery, fix videojs plugin hotkeys never activated #1
+    # --------------------------------------------------------------------------
+    # SCOPE NOTE. Same as for zoomButtons and videoFilters below: this block
+    # ends up in j1.modules.videojs.options and is NOT read by J1 xGallery.
+    # A PhotoSwipe video gallery takes its hotKeys settings from its own
+    # chain (defaults/xGallery.yml <- xGallery_control.yml, key
+    # photoswipe.videoOptions.videojs.plugins.hotKeys), where the plugin is
+    # enabled. The `enabled: false` below is NOT why the gallery had no
+    # hotkeys; the cause was keyboard focus (see hotkeys.js, block
+    # "LIGHTBOX SUPPORT").
+    #
+    # hotkeys.js accepts three NET-NEW options for players inside a lightbox,
+    # all default false (upstream behaviour). Listed for reference only:
+    #
+    # focusOnLateActivation:            false                                   # focus a player already playing when the plugin is activated
+    # stopKeyPropagation:               false                                   # handled keys do not bubble to document-level handlers
+    # ignoreOffscreenPlayer:            false                                   # a player not on screen leaves all keys alone
+    #
+    # xGallery, fix videojs plugin hotkeys never activated #2
+    # The PhotoSwipe video plugin switches all three ON in its built-in
+    # defaults (photoswipe-video-plugin.js), so every PhotoSwipe video
+    # lightbox gets them, not only xGallery. Nothing changes for this block
+    # or for J1 xVideo, which keep the hotkeys.js defaults above.
+    #
+    # xVideo, fix videojs plugin hotkeys never activated #1
+    # J1 xVideo now CALLS the plugin (player.js) with the hotKeys block of
+    # its own chain (defaults/xVideo.yml <- xVideo.yml <- xVideo_control.yml);
+    # this block is still not read by xVideo. Two more opt-in options exist,
+    # both default false, listed for reference only:
+    #
+    # reclaimIframeFocus:               false                                   # hand focus back from a YouTube iframe to the player
+    # strictHoverScroll:                false                                   # enableHoverScroll wins over alwaysCaptureHotkeys for the wheel
+    #
     hotKeys:
       enabled:                          false
 

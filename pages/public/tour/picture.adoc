@@ -1,5 +1,5 @@
 ---
-title:                                  Image
+title:                                  Picture
 title_extention:                        Embed images
 tagline:                                Embed Images
 
@@ -14,9 +14,8 @@ description: >
                                         masonry-styled preview maps.
 keywords: >
                                         open source, free, template, jekyll, jekyllone, web,
-                                        sites, static, jamstack, bootstrap,
+                                        sites, static, jamstack, bootstrap, picture,
                                         image, lightbox, carousel, slider, gallery,
-                                        masterslider, lightgallery, justifiedgallery
 
 categories:                             [ Roundtrip ]
 tags:                                   [ Module, Lightbox, Image, Slider ]

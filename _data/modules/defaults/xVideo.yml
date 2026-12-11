@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# ~/_data/modules/defaults/xVideo.yml
+# ~/_data/modules/defaults/xVideo.yml (2)
 # Default configuration settings for J1 xVideo module
 #
 # Product/Info:
@@ -253,6 +253,25 @@ defaults:
   #   values:                           list | cards
   #   default:                          list
   #
+  #   xVideo, playlist edit screen #1
+  #   playlist.open_editor_on_empty
+  #   --------------------------------------------------------------------------
+  #   Presents the playlist edit screen (div#playlist_edit_screen_<player.id>)
+  #   automatically when the player has NO playlist: nothing stored in the
+  #   browser and nothing preloaded, or the last entry was just deleted. The
+  #   viewer sees the drop area, the link field and the import controls
+  #   right away instead of an empty player with a disabled playlist button.
+  #
+  #     - a configured playlist.preload is awaited first; the editor opens
+  #       only if the preloaded files bring no entries
+  #     - a viewer who closes the editor of a still empty playlist is left
+  #       alone (no re-open until the playlist is emptied again)
+  #     - players without an edit button (ui_elements.edit_playlist_button:
+  #       false, read-only viewers) never open the editor
+  #
+  #   values:                           true | false
+  #   default:                          true
+  #
   # ----------------------------------------------------------------------------
   #
   playlist:
@@ -274,6 +293,14 @@ defaults:
     # (or in the user settings xVideo.yml) if list mode is the wanted default.                                 # list | cards
     #
     type:                               list                                    # list | cards
+
+    # xVideo, playlist edit screen #1
+    # DESIGN DECISION (to be confirmed): shipped as `true` - every player WITH
+    # an edit button presents the playlist editor when its playlist is empty.
+    # Set false here (or per player in xVideo_control.yml) for the previous
+    # behaviour (editor opened by the viewer only).
+    #
+    open_editor_on_empty:               true                                    # true | false
 
     cards:
       perRow:                           2                                       # 1..6, cards per row in card mode
@@ -388,6 +415,26 @@ defaults:
       enabled:                          true
       values:                           [ 0.25, 0.5, 1, 1.5, 2 ]
 
+    # xVideo, fix default poster settings #1
+    # --------------------------------------------------------------------------
+    # POSTER settings (videoJS.poster.autoGenerate). A poster frame is
+    # captured from a native media file (mp4/webm/mp3) whose playlist entry
+    # carries no poster yet.
+    #
+    # This is the ONLY `poster:` key under videoJS. A key left out here falls
+    # back to the built-in value of player.js (NATIVE_POSTER_DEFAULTS):
+    #
+    #   enabled true, capturePosition 5, captureFraction 10, maxWidth 320,
+    #   mimeType webp, quality 0.60, generate_timeout 8000, backfillWait 10000
+    #
+    # Before this fix a SECOND `poster:` key further below replaced this block
+    # as a whole (YAML keeps only the last of two equal keys), so the built-in
+    # values above were used instead of the ones declared here. Effect of the
+    # fix on NEW captures: maxWidth 320 -> 540 px, quality 0.60 -> 0.8 (all
+    # other keys have the same value as the built-in ones). The captured image
+    # is stored in the playlist record (localStorage), so the stored records
+    # get larger. Posters already stored in a playlist are not captured again.
+    #
     poster:
       autoGenerate:
         enabled:                        true
@@ -395,7 +442,13 @@ defaults:
         captureFraction:                10                                      # default: 10,   start position (percent from duration)
         maxWidth:                       540                                     # default: 320,  pixel (4/3 ratio)
         mimeType:                       webp                                    # default: webp, image type (jpeg|png|webp)
-        quality:                        0.8                                     # default: 0.8,  0..1 encoder quality
+        quality:                        0.80                                    # default: 0.60,  0..1 encoder quality
+
+        # xVideo, fix default poster settings #1
+        # backfillWait moved here from the second (removed) `poster:` key
+        # further below, where the full note on it is kept. Value unchanged.
+        #
+        backfillWait:                   10000                                   # default: 10000 ms
 
     # --------------------------------------------------------------------------
     # Replaced YouTube player tech with native HTML5 video.js player.
@@ -535,6 +588,23 @@ defaults:
           retryDelay:                   1000                                    # default: 1000 ms, doubled per attempt
           progressReset:                10                                      # default: 10 s of playback restore the full budget
 
+    # xVideo, fix default poster settings #1
+    # --------------------------------------------------------------------------
+    # DUPLICATE KEY removed. The block below opened a SECOND `poster:` key
+    # under videoJS. YAML keeps only the LAST of two equal keys in a mapping
+    # (Ruby/Psych, as used by Jekyll, does this without a warning), so
+    # videoJS.poster.autoGenerate held `backfillWait` ONLY: enabled,
+    # capturePosition, captureFraction, maxWidth, mimeType and quality of the
+    # first block were silently dropped.
+    #
+    # The statement "the chain merges recursively" in the note below does
+    # not help here: the parser drops the first block while READING this
+    # file, before the chain defaults <- settings <- control is merged.
+    #
+    # backfillWait now lives in the first poster block (videoJS.poster.
+    # autoGenerate, above). The note below is kept for reference, the keys
+    # are commented out.
+    #
     # VideoJS - Extend plugin zoom #7
     # POSTER settings
     #
@@ -559,9 +629,11 @@ defaults:
     # captureFraction, maxWidth, mimeType, quality, generate_timeout) keeps
     # the value of the xVideo defaults; the chain merges recursively.
     #
-    poster:
-      autoGenerate:
-        backfillWait:                   10000                                   # default: 10000 ms
+    # xVideo, fix default poster settings #1
+    # Original (deprecated, preserved for reference):
+    # poster:
+    #   autoGenerate:
+    #     backfillWait:                   10000                                   # default: 10000 ms
 
       # ------------------------------------------------------------------------
       # The YouTube player used by J1 VideoPlayer now reads ALL its player 
@@ -570,6 +642,47 @@ defaults:
       # modules (e.g. Amplitude/YTP) that still reference it directly;
       # it is NO LONGER used by VideoPlayer's YouTube playback path.
       # ------------------------------------------------------------------------
+      #
+      # xVideo, fix default poster settings #1
+      # ------------------------------------------------------------------------
+      # MISPLACED BLOCK fixed. Because of the duplicate `poster:` key above,
+      # this `youtube:` block was read as videoJS.poster.youtube and NOT as
+      # videoJS.players.youtube. With the second `poster:` key commented out,
+      # the UNCHANGED indentation places it under videoJS.players again, next
+      # to `native:` - no line of the block itself is changed.
+      #
+      # CORRECTION of the note above: J1 xVideo (player.js) DOES read this
+      # block as videoJS.players.youtube:
+      #
+      #   createVideoJsPlayer()   privacy_enhanced, cc_load_policy, controls,
+      #                           disablekb, enablejsapi, fs, iv_load_policy,
+      #                           loop, modestbranding, rel, showinfo
+      #                           (handed to the YouTube tech as playerVars)
+      #   onReady (autoStart)     autoplay, controls
+      #   audio only, dark start  poster, default_poster (poster resolution)
+      #
+      # Until this fix all of these lookups found nothing (empty object).
+      #
+      # DESIGN DECISION (to be confirmed): the values below are kept exactly
+      # as declared. They take effect for the FIRST time, which changes what
+      # a viewer gets for YouTube media on every xVideo player:
+      #
+      #   privacy_enhanced: true   the embed runs from youtube-nocookie.com
+      #                            (before: youtube.com)
+      #   autoplay: true           with videoJS.autoStart: true a YouTube
+      #                            video is started on load the same way a
+      #                            native one is (before: no autoplay call
+      #                            for YouTube)
+      #   cc_load_policy ...       handed to the YouTube tech as playerVars
+      #   showinfo                 (before: cc_load_policy: 0 only). Whether
+      #                            the tech applies them depends on the
+      #                            videojs-youtube build in use.
+      #
+      # poster / default_poster give the same result as before (fallbacks
+      # maxresdefault.jpg and the module DEFAULT_POSTER).
+      #
+      # For the previous YouTube autoplay behaviour set autoplay: false here,
+      # or per player in xVideo_control.yml (videoJS.players.youtube).
       #
       youtube:
 
@@ -596,7 +709,7 @@ defaults:
         poster:                         false
         default_poster:                 /assets/image/icon/videojs/videojs-poster.png
         poster_base:                    //img.youtube.com/vi
-        poster_qualty:                  hqdefault                               # hqdefault|mqdefault, poster taken from poster_base at high quality resolution
+        poster_quality:                 hqdefault                               # hqdefault|mqdefault, poster taken from poster_base at high quality resolution
 
         # video settings
         #
@@ -663,6 +776,42 @@ defaults:
         enableNumbers:                  false
         enableVolumeScroll:             true
         skipInitialFocus:               false                                   # stops focusing the player on initial Play (default: false)
+
+        # xVideo, fix videojs plugin hotkeys never activated #1
+        # ----------------------------------------------------------------------
+        # ACTIVATION. Until this fix the block above was read by nobody: J1
+        # xVideo (player.js) resolved it but never called player.hotKeys().
+        # It is now handed over as it is (without `enabled`). NOTE: YAML
+        # cannot carry a function -- hotkeysFocusElementFilter above arrives
+        # as a STRING and is dropped by player.js; the plugin default
+        # (function () { return false }) applies, which is the same value.
+        #
+        # Two NET-NEW plugin options (hotkeys.js, both default false there):
+        #
+        # reclaimIframeFocus
+        #   A click on a YouTube picture moves the keyboard focus into the
+        #   YouTube <iframe>; from then on no key reaches the page and the
+        #   hotkeys are dead. With true, the focus is handed back to the
+        #   player right after the click (the click itself still plays or
+        #   pauses the video). Focus moved into the iframe with the Tab key
+        #   is left alone (keyboard navigation).
+        #
+        # strictHoverScroll
+        #   enableHoverScroll promises "the mouse wheel sets the volume only
+        #   over the volume control", but alwaysCaptureHotkeys: true overruled
+        #   it: every wheel turn over the player set the volume, the page
+        #   could not be scrolled over a video, and the wheel zoom of
+        #   zoomButtons.gestures (mp4) competed for the same turn. With true,
+        #   enableHoverScroll is honoured.
+        #
+        # DESIGN DECISION (to be confirmed): both are switched ON here for all
+        # xVideo players. For strictHoverScroll this keeps what a viewer saw
+        # so far (the plugin was not active, the wheel always scrolled the
+        # page). Set false (here or per player in xVideo_control.yml) for
+        # the upstream behaviour.
+        #
+        reclaimIframeFocus:             true                                    # plugin default: false
+        strictHoverScroll:              true                                    # plugin default: false
 
       skipButtons:
         enabled:                        true

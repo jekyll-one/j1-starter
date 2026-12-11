@@ -31,12 +31,8 @@ settings:
   #
   galleries:
 
-    # ==========================================================================
-    # Image Galleries
     # --------------------------------------------------------------------------
-
-    # --------------------------------------------------------------------------
-    # Gallery Manager
+    #  xGallery Creator
     #
     - gallery:
 
@@ -48,7 +44,7 @@ settings:
       # ------------------------------------------------------------------------
       # xGALLERY settings
       #
-      id:                               galleryCreator
+      id:                               xGalleryCreator
       type:                             image
       image_base_url:                   /assets/image                           # http://localhost:11000
 
@@ -64,7 +60,7 @@ settings:
       #
       manage:
         enabled:                        true
-        title:                          Gallery Creator
+        title:                          xGallery
         showItemTools:                  true
         dropSettingsMenu:               true
         dropBasePath:                   module/gallery
@@ -87,6 +83,11 @@ settings:
       #
       photoswipe:
         auto_detect_size:               true
+
+
+    # ==========================================================================
+    # Image Galleries
+    # --------------------------------------------------------------------------
 
     # --------------------------------------------------------------------------
     # Gallery Mega Cities
@@ -223,7 +224,6 @@ settings:
         title:                          Local Video
         showItemTools:                  true
         dropSettingsMenu:               true                                    # toggle menu (top right) to change image_base_url|dropBasePath at runtime
-#       dropBasePath:                                                           # relative to image_base_url
 
       # ------------------------------------------------------------------------
       # Justified Gallery settings
@@ -264,8 +264,8 @@ settings:
               skipButtons:
                 enabled:                true                                    # restated (default: true)
                 options:
-                  forward:              10                                       # override (default: 15)
-                  backward:             10                                       # override (default: 15)
+                  forward:              10                                      # override (default: 15)
+                  backward:             10                                      # override (default: 15)
 
               zoomButtons:
                 enabled:                true                                    # restated (default: true)

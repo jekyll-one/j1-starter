@@ -5,7 +5,7 @@
 # Product/Info:
 # https://jekyll.one
 #
-# Copyright (C) 2023-2026 Juergen Adams
+# Copyright (C) 2023-2027 Juergen Adams
 #
 # J1 Template is licensed under the MIT License.
 # See: https://github.com/jekyll-one-org/j1-template/blob/main/LICENSE
@@ -31,12 +31,13 @@ settings:
 
   # PLUGIN settings
   #
-  includedFileExtensions:               [
-                                          .htm,
-                                          .html,
-#                                         .xhtml,
-#                                         .pdf,
-#                                         .xml,
-                                        ]
+  includedFileExtensions:               [ .htm, .html ]
+
+  # Extend sitemap plugin config for excludes #1
+  # Files and folders to be ignored. REPLACES the default list. Entries
+  # that start with a wildcard (*) must be quoted.
+  #
+  exclude:                              [ '/assets/theme/j1/modules' ]
+
 # ------------------------------------------------------------------------------
 # END config

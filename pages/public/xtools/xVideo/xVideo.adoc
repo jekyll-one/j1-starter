@@ -4,7 +4,7 @@ title_extention:                        Creator Instance
 tagline:                                Creator Instance
 
 date:                                   2026-10-19
-last_modified:                          2026-11-25
+last_modified:                          2026-12-21
 
 description: >
                                         xVideo (spoken: Cross Video) is a complete player
@@ -26,13 +26,12 @@ image:
   width:                                1920
   height:                               1280
 
+comments:                               true
+personalization:                        true
 regenerate:                             false
 permalink:                              /pages/public/xtools/xvideo/creator/
 
-resources:                              [
-                                          gallery, photoswipejs,
-                                          xVideo, videojs
-                                        ]
+resources:                              [ comments, xVideo, videojs ]
 resource_options:
   - toccer:
       collapseDepth:                    2

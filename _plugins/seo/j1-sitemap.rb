@@ -6,7 +6,7 @@
 # https://jekyll.one
 #
 # Copyright (C) 2022 Ben Balter and Contributors
-# Copyright (C) 2023-2026 Juergen Adams
+# Copyright (C) 2023-2027 Juergen Adams
 #
 # J1 Template is licensed under the MIT License.
 # See: https://github.com/jekyll-one-org/j1-template/blob/main/LICENSE
@@ -68,6 +68,15 @@ module Jekyll
       @included_file_extensions         = normalize_extensions(@module_config['includedFileExtensions'])
       @included_file_extensions         = DEFAULT_INCLUDED_EXTENSIONS if @included_file_extensions.empty?
 
+      # Extend sitemap plugin config for excludes #1
+      # ------------------------------------------------------------------------
+      # Resolve the list of files and folders to be ignored. Configurable
+      # via `exclude` in sitemap.yml. An empty or missing list excludes
+      # nothing. As for `includedFileExtensions`, a list given in the
+      # user settings REPLACES the default list.
+      #
+      @exclude_patterns                 = normalize_excludes(@module_config['exclude'])
+
       @robots_source_path             ||= File.expand_path @robots_theme_name.to_s,  @template_source_folder
       @sitemap_source_path            ||= File.expand_path @sitemap_theme_name.to_s, @template_source_folder
 
@@ -78,6 +87,11 @@ module Jekyll
         Jekyll.logger.info "J1 Sitemap:", "enabled"
         Jekyll.logger.info "J1 Sitemap:", "generate sitemap files"
       end
+
+      # Extend sitemap plugin config for excludes #1
+      # Must run before the sitemap page is added and rendered.
+      #
+      exclude_pages_and_documents
 
       @site.pages << sitemap unless file_exists?("sitemap.xml")
       @site.pages << robots  unless file_exists?("robots.txt")
@@ -139,6 +153,71 @@ module Jekyll
         .freeze
     end
 
+    # Extend sitemap plugin config for excludes #1
+    # --------------------------------------------------------------------------
+    # Normalize the `exclude` list read from YAML config. Accepts nil, a
+    # single string, or an array. Blank entries and trailing slashes are
+    # dropped, a lone "/" is ignored (it would exclude the whole site).
+    #
+    def normalize_excludes(value)
+      Array(value)
+        .map  { |entry| entry.to_s.strip.sub(%r!/+\z!, '') }
+        .reject(&:empty?)
+        .uniq
+        .freeze
+    end
+
+    # Extend sitemap plugin config for excludes #1
+    # --------------------------------------------------------------------------
+    # Check a site path (relative to the site root) against `exclude`:
+    #
+    #   1. An entry WITHOUT a slash (log, '*.pdf') is compared with every
+    #      single file and folder name of the path, on any level. Whole
+    #      names are compared: 'log' does not match 'blog'.
+    #   2. An entry WITH a slash ('/assets/theme/j1/modules') starts at
+    #      the site root and matches that file, or that folder including
+    #      everything below.
+    #
+    # Wildcards are supported for both. The comparison is
+    # case-insensitive, as it is for the file extensions.
+    #
+    EXCLUDE_MATCH_FLAGS = File::FNM_PATHNAME | File::FNM_DOTMATCH | File::FNM_CASEFOLD
+
+    def excluded_path?(path)
+      segments = path.to_s.split('/').reject(&:empty?)
+      parents  = segments.each_index.map { |i| segments[0..i].join('/') }
+
+      @exclude_patterns.any? do |pattern|
+        candidates = pattern.include?('/') ? parents : segments
+        glob       = pattern.sub(%r!\A/+!, '')
+        candidates.any? { |candidate| File.fnmatch?(glob, candidate, EXCLUDE_MATCH_FLAGS) }
+      end
+    end
+
+    # Extend sitemap plugin config for excludes #1
+    # --------------------------------------------------------------------------
+    # Both the source path and the URL are checked, because they differ
+    # for pages and posts (permalinks).
+    #
+    def excluded?(item)
+      return false if @exclude_patterns.empty?
+
+      excluded_path?(item.relative_path) || excluded_path?(item.url)
+    end
+
+    # Extend sitemap plugin config for excludes #1
+    # --------------------------------------------------------------------------
+    # Pages and collection documents (posts) are read by the sitemap
+    # template directly from `site`, not from this plugin. They are
+    # excluded by the same flag that is used for the FRONT MATTER
+    # defaults in _config.yml: `sitemap: false`.
+    #
+    def exclude_pages_and_documents
+      (@site.pages + @site.documents).each do |item|
+        item.data['sitemap'] = false if excluded?(item)
+      end
+    end
+
     # Matches all whitespace that follows
     #
     #   1. A '>' followed by a newline or
@@ -153,8 +232,19 @@ module Jekyll
     # sitemap.yml). The comparison is case-insensitive, matching the
     # normalization applied in `normalize_extensions`.
     #
+    # Extend sitemap plugin config for excludes #1
+    # --------------------------------------------------------------------------
+    # NOTE: `site.static_files` contains the files of the project AND all
+    # assets of the theme gem (Jekyll::ThemeAssetsReader). That is why
+    # files are listed that do not exist in the project folder. The
+    # setting `exclude` in _config.yml has no effect on theme assets.
+    #
     def static_files
-      @site.static_files.select { |file| @included_file_extensions.include?(file.extname.to_s.downcase) }
+      # Original (deprecated, preserved for reference):
+      # @site.static_files.select { |file| @included_file_extensions.include?(file.extname.to_s.downcase) }
+      @site.static_files.select do |file|
+        @included_file_extensions.include?(file.extname.to_s.downcase) && !excluded?(file)
+      end
     end
 
     # Removed the `source_path` and `destination_path` private helpers -

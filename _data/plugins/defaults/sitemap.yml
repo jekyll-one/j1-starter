@@ -5,7 +5,7 @@
 #  Product/Info:
 #  https://jekyll.one
 #
-#  Copyright (C) 2023-2026 Juergen Adams
+#  Copyright (C) 2023-2027 Juergen Adams
 #
 #  J1 Template is licensed under the MIT License.
 #  See: https://github.com/jekyll-one-org/j1-template/blob/main/LICENSE
@@ -63,6 +63,31 @@ defaults:
   #   All file excludes for the sitemap (plugin) are configured in site config
   #   (_config.xml) in section "PAGE configuration" with "FRONT MATTER defaults".
   # 
+  #   Extend sitemap plugin config for excludes #1
+  #   --------------------------------------------------------------------------
+  #   In addition to the FRONT MATTER defaults, files and folders can be
+  #   excluded by the setting "exclude" below.
+  #
+  #   exclude
+  #   --------------------------------------------------------------------------
+  #   List of files and folders to be ignored for the sitemap. Applies to
+  #   static files (including the assets of the theme gem), pages and posts.
+  #
+  #     values:                         array of strings
+  #     default:                        see settings below
+  #
+  #     name                            file or folder of that name, on any
+  #                                     level (log matches /a/log/, not /blog/)
+  #     '/path/to/folder'               path from the site root, including
+  #                                     everything below
+  #     '*.pdf'                         wildcards * ? [] for names and paths
+  #
+  #   NOTE: Entries that start with a wildcard MUST be quoted. An unquoted
+  #         *.pdf is invalid YAML and stops the build.
+  #   NOTE: "exclude" wins over "includedFileExtensions". To list PDF files,
+  #         add .pdf there AND remove '*.pdf' here.
+  #   NOTE: A list in the user settings REPLACES the default list.
+  #
   # ----------------------------------------------------------------------------  
   #
   
@@ -79,6 +104,14 @@ defaults:
   includedFileExtensions:               [
                                           .htm,
                                           .html
+                                        ]
+
+  # Extend sitemap plugin config for excludes #1
+  #
+  exclude:                              [
+                                          log, vendor, node_modules,
+                                          '*.log', '*.ppt*', '*.pdf'                                          ,
+                                          '/assets/theme/j1/modules'
                                         ]
 
 # ------------------------------------------------------------------------------

@@ -64,6 +64,8 @@ settings:
         showItemTools:                  true
         dropSettingsMenu:               true
         dropBasePath:                   module/gallery
+        listUrl:                        '!index.json'
+        listUrlBase:                    /assets/data/apps/xGallery/playlists/lists
 
       # ------------------------------------------------------------------------
       # SEARCH settings
@@ -90,6 +92,61 @@ settings:
     # --------------------------------------------------------------------------
 
     # --------------------------------------------------------------------------
+    #  xgLeonaMia
+    #
+    - gallery:
+
+      # ------------------------------------------------------------------------
+      # GENERAL settings
+      #
+      enabled:                          true
+
+      # ------------------------------------------------------------------------
+      # xGALLERY settings
+      #
+      id:                               xgLeonaMia
+      type:                             image
+      image_base_url:                   http://localhost:11000
+
+      # ------------------------------------------------------------------------
+      # STORAGE settings
+      #
+      storage:
+        enabled:                        true
+        preload:                        false
+
+      # ------------------------------------------------------------------------
+      # UI settings
+      #
+      manage:
+        enabled:                        true
+        title:                          Leona Mia
+        showItemTools:                  true
+        dropSettingsMenu:               true
+        dropBasePath:                   module/gallery
+        listUrl:                        '!index.json'
+        listUrlBase:                    /assets/data/apps/xGallery/leona_mia/playlists/lists
+
+      # ------------------------------------------------------------------------
+      # SEARCH settings
+      #
+      search:
+        enabled:                        true
+        type:                           simpleSearch
+
+      # ------------------------------------------------------------------------
+      # LIGHTBOX settings
+      #
+      lightbox:
+        enabled:                        true
+        type:                           ps                                      # ps -> photoswipe
+
+      # LIGHTBOX options
+      #
+      photoswipe:
+        auto_detect_size:               true
+
+    # --------------------------------------------------------------------------
     # Gallery Mega Cities
     #
     - gallery:
@@ -102,7 +159,6 @@ settings:
 
       id:                               xgMegaCities
       type:                             image
-
       image_base_url:                   /assets/image/module/gallery/mega_city
 
       # ------------------------------------------------------------------------

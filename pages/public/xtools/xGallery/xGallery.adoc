@@ -27,10 +27,7 @@ image:
 regenerate:                             false
 permalink:                              /pages/public/xtools/xGallery/creator/
 
-resources:                              [
-                                          gallery, photoswipejs,
-                                          xVideo, videojs
-                                        ]
+resources:                              [ gallery, photoswipejs ]
 resource_options:
   - toccer:
       collapseDepth:                    3

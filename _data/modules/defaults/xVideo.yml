@@ -290,7 +290,7 @@ defaults:
     # now evaluated, keeping 'list' here would switch all those players
     # (player_1, player_2, multi_player, ...) to list mode on the next visit.
     # 'cards' keeps the behaviour a viewer has seen so far. Set 'list' here
-    # (or in the user settings xVideo.yml) if list mode is the wanted default.                                 # list | cards
+    # (or in the user settings xVideo.yml) if list mode is the wanted default.
     #
     type:                               list                                    # list | cards
 
@@ -709,7 +709,7 @@ defaults:
         poster:                         false
         default_poster:                 /assets/image/icon/videojs/videojs-poster.png
         poster_base:                    //img.youtube.com/vi
-        poster_quality:                 hqdefault                               # hqdefault|mqdefault, poster taken from poster_base at high quality resolution
+        poster_quality:                 hqdefault                               # maxersdefault|hdeqfault|mqdefault, poster taken from poster_base at high quality resolution
 
         # video settings
         #

@@ -1,0 +1,104 @@
+---
+title:                                  Leona Mia
+title_extention:                        Pictures and Videos
+tagline:                                Pictures and Videos
+
+date:                                   2026-12-13
+# last_modified:                        2026-12-22
+
+description: >
+                                        The xGallery module arranges ...
+
+keywords: >
+                                        open source, free, template, jekyll, jekyllone,
+                                        web, sites, static, jamstack, bootstrap
+
+categories:                             [ Tools ]
+tags:                                   [ xGallery ]
+
+image:
+  path:                                 http://localhost:11000/Leona%20Mia/images/01_outdoor_orgasm.jpg
+  width:                                1920
+  height:                               1280
+
+regenerate:                             false
+permalink:                              /pages/public/xxx/leona_mia/
+
+resources:                              [
+                                          gallery, photoswipejs,
+                                          xVideo, videojs
+                                        ]
+resource_options:
+  - toccer:
+      collapseDepth:                    3
+  - attic:
+      opacity:                          .7
+      padding_top:                      600
+      slides:
+        - url:                          http://localhost:11000/Leona%20Mia/images/01_outdoor_orgasm.jpg
+          alt:                          Nubiles - Leona Mia
+          #badge:
+          #  type:                       ai
+          #  author:                     AI Generated
+          #  href:                       //digital-strategy.ec.europa.eu/en/policies/artificial-intelligence
+---
+
+// Page Initializer
+// =============================================================================
+// Enable the Liquid Preprocessor
+:page-liquid:
+
+// Attribute settings for page content control (e.g includes)
+//
+:includedir:                            _includes
+:imagedir:                              _includes/images
+:tabledir:                              _includes/tables
+:documentdir:                           _includes/documents
+
+// Set page (local) attributes here
+// -----------------------------------------------------------------------------
+// :page--attr:                         <attr-value>
+
+// Images
+//
+:playlist-button--edit:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-edit.svg
+:playlist-button--show:                 /assets/theme/j1/modules/xVideo/icons/player/light/playlist-show.svg
+
+{% comment %} Liquid procedures
+-------------------------------------------------------------------------------- {% endcomment %}
+{% capture load_attributes %}themes/{{site.template.name}}/procedures/global/attributes_loader.proc{% endcapture %}
+
+// Load page attributes
+// -----------------------------------------------------------------------------
+{% include {{load_attributes}} scope="global" %}
+
+
+// Page content
+// -----------------------------------------------------------------------------
+[role="dropcap"]
+xGallery organizes images into evenly aligned rows. Each row has the same
+height, but the images within each row can have different widths.
+This layout style (masonry) is similar to what you see on photo sites like
+Flickr or Google Photos.
+
+== Pictures
+
+A *creator* instance lets you create, load, and edit galleries with all
+*available features*. Usually, you set up *only one* creator instance
+per website to *manage* playlists.
+
+[role="mt-4"]
+.Leona Mia
+xGallery::xgLeonaMia[]
+
+
+[role="mt-4"]
+== Videos
+
+A *creator* instance lets you create, load, and edit galleries with all
+*available features*. Usually, you set up *only one* creator instance
+per website to *manage* playlists.
+
+[role="mt-4"]
+.Leona Mia
+xVideo::xvLeonaMia[role="mb-5"]

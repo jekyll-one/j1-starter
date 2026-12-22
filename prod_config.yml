@@ -704,7 +704,7 @@ defaults:
 
       tts:                              true
       toc:                              true
-      canonical:                        false
+      canonical:                        true
       fab_menu_id:                      open_toc
       comments:                         false
       scrollbar:                        false

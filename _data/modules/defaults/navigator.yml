@@ -6,7 +6,7 @@
 # Product/Info:
 # https://jekyll.one
 #
-# Copyright (C) 2023-2026 Juergen Adams
+# Copyright (C) 2023-2027 Juergen Adams
 #
 # J1 Template is licensed under the MIT License.
 # See: https://github.com/jekyll-one-org/j1-template/blob/main/LICENSE
@@ -95,7 +95,7 @@ defaults:
     position:                           left
     bottom_line_height:                 1
     bottom_line_color:                  var(--md-gray-300)
-    background_color_full:              rgba(255, 255, 255, 0.8)                # darken-800
+    background_color_full:              var(--md-gray-100)                      # rgba(255, 255, 255, 0.8), darken-800
     background_color_scrolled:          var(--md-blue)
 
   # ----------------------------------------------------------------------------

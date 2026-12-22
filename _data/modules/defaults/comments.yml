@@ -5,7 +5,7 @@
 # Product/Info:
 # https://jekyll.one
 #
-# Copyright (C) 2023-2026 Juergen Adams
+# Copyright (C) 2023-2027 Juergen Adams
 #
 # J1 Template is licensed under the MIT License.
 # See: https://github.com/jekyll-one-org/j1-template/blob/main/LICENSE
@@ -63,30 +63,29 @@ defaults:
   # Base settings
   # ----------------------------------------------------------------------------
   comments_headline:
-    "en":                               Leave a comment
-    "bg":                               Оставите коментар
-    "de":                               Kommentieren
-    "dk":                               Efterlad en kommentar
-    "nl":                               Laat een reactie achter
-    "fr":                               Laissez un commentaire
+    "en":                               Rate and comment
+    "bg":                               Оценете и коментирайте
+    "de":                               Bewerten und kommentieren
+    "dk":                               Bedøm og kommenter
+    "nl":                               Beoordeel en reageer
+    "fr":                               Évaluez et commentez
     "gr":                               Αφήστε ένα σχόλιο
-    "hr":                               Ostavite komentar
-    "es":                               Deja un comentario
-    "it":                               Lascia un commento
-    "pt":                               Deixe um comentário
-    "se":                               Lämna en kommentar
-    "si":                               Zanechať komentár
-    "fi":                               Jätä kommentti
-    "no":                               Legg igjen en kommentar
-    "hu":                               Szólj hozzá
+    "hr":                               Ocijeni i komentiraj
+    "es":                               Califica y comenta
+    "it":                               Valuta e commenta
+    "pt":                               Avalie e comente
+    "se":                               Betygsätt och kommentera
+    "si":                               Ocenite in komentirajte
+    "fi":                               Arvostele ja kommentoi
+    "no":                               Vurder og kommenter
+    "hu":                               Értékelés és hozzászólás
     "cz":                               Zanechat komentář
-    "tr":                               Yorum yap
-    "ee":                               Jäta kommentaar
-    "lv":                               Atstājiet savu komentāru
-    "lt":                               Palikite komentarą
-    "pl":                               Zostaw komentarz
-    "ro":                               Lasa un comentariu
-    "ru":                               Оставить комментарий
+    "tr":                               Puanla ve Yorum Yap
+    "ee":                               Hinda ja kommenteeri
+    "lv":                               Novērtējiet un komentējiet
+    "lt":                               Įvertinkite ir pakomentuokite
+    "pl":                               Oceń i skomentuj
+    "ro":                               Evaluează și comentează
 
 # ------------------------------------------------------------------------------
 # END config

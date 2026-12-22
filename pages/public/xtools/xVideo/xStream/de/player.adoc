@@ -4,7 +4,7 @@ title_extention:                        Live TV
 tagline:                                German Broadcasters 
 
 date:                                   2026-11-19
-last_modified:                          2026-11-25
+last_modified:                          2026-12-21
 
 description: >
                                         xVideo (spoken: Cross Video) is a complete player
@@ -27,10 +27,7 @@ image:
 regenerate:                             false
 permalink:                              /pages/public/xtools/xstream/de/player/
 
-resources:                              [
-                                          gallery, photoswipejs,
-                                          xVideo, videojs
-                                        ]
+resources:                              [ xVideo, videojs ]
 resource_options:
   - toccer:
       collapseDepth:                    3
@@ -84,9 +81,6 @@ VideoJS (VJS). Starting with VJS version 7, HTTP Live Streaming (HLS) is
 supported by default. This means VJS based players can stream video using
 *m3u8 files* right away.
 
-[role="mt-4"]
-== German TV live
-
 In Germany, ARD, ZDF, and Deutschlandradio make up the public broadcasting
 system. This system is funded by the broadcasting fee and provides a wide
 variety of programs, including some for smaller audiences.
@@ -105,9 +99,21 @@ third programs, as well as phoenix, 3sat, and arte are available in
 around the clock.
 ====
 
+
+[role="mt-5"]
+== German TV Online
+
 German public broadcasters provide HLS endpoints so you can stream their
 programs live online. The player below loads a playlist, which lets you
 easily access all available providers.
 
-.Live TV Player
+.TV Live Streams
 xVideo::player_hls[role="mb-5"]
+
+.Program schedules
+[TIP]
+====
+The playlist displays all available channels. Each entry includes an info icon
+mdi:information[18px, md-blue] that can be used to view the program schedule
+for that specific channel.
+====

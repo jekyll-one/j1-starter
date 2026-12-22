@@ -849,7 +849,7 @@ defaults:
     listUrl:                            000_index.json
     listUrlBase:                        /assets/data/apps/multiGallery/playlists/lists
     screenMinHeight:                    320
-    manageScreenHeight:                 535px
+    manageScreenHeight:                 525px
     itemRating:                         true
     itemEdit:                           true
     showItemTools:                      false                                   # hide|show rate andedit buttons (item tools) on every gallery tile
